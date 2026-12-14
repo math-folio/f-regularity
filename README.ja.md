@@ -1,0 +1,113 @@
+[English](README.md) · **日本語**
+
+# 弱 F 正則だが強 F 正則でない局所整域とその応用
+
+**ChatGPT-6 Pro、GPT-6.2、GPT-6.3、Tomoya Kobayashi** · 2026年12月14日
+
+[日本語版 PDF](japanese/f-regularity.pdf) · [日本語版 TeX](japanese/f-regularity.tex) · [英語版 PDF](english/f-regularity-en.pdf) · [Lean での主定理](formalization/FRegularity/FRegPaperMain.lean#L235)
+
+**すべてのイデアルが自分自身の tight closure と一致する環を考えます。一つの元を逆にするだけで、この性質は失われるでしょうか。** 本論文では、どの素標数でも実際に失われる例を構成します。この局所環は弱 F 正則ですが、強 F 正則ではありません。次元は4で、excellent な局所環での反例としては[最小の次元](japanese/f-regularity.tex#L127)です。
+
+この構成から、[Hochster の第2問〜第6問](https://sites.lsa.umich.edu/hochster/wp-content/uploads/sites/1337/2024/10/tcms.pdf#page=18)の正標数の場合と、[Brenner の問題 8.1〜8.3](https://arxiv.org/pdf/0901.3051v1#page=19)に否定的な答えが得られます。たとえば Hochster の第2問と Brenner の問題 8.1 は同じ問いです。以下では重複する定式化をまとめ、どの環で何が起きるかを整理しました。
+
+**AI の利用について**　主定理の反例を発見したのは ChatGPT-6 Pro です。GPT-6.2 と GPT-6.3 が Lean 4 での証明の形式化と論文の執筆・改訂を担当しました。専門家による査読はまだ受けておらず、各結果の先取性も未確認です。
+
+## 一つの元を逆にすると何が変わるか
+
+素数 $p$ を任意に取ります。[主定理（定理 1.2）](japanese/f-regularity.tex#L141)で構成する $R$ は、$\mathbb F_p$ 上本質的有限型の4次元 Cohen–Macaulay 局所整域です。埋め込み次元は7で、F 有限かつ excellentです。イデアル $J$ の tight closure を $J^\ast$ と書くと、$R$ ではすべての $J$ について $J^\ast=J$ が成り立ちます。これが**弱 F 正則性**です。
+
+ところが $R_t=R[1/t]$ とおくと、ある具体的なイデアル $I$ について、tight closure を取る順序で結果が変わります。
+
+$$
+I^\ast R_t=IR_t\ \subsetneq\ (IR_t)^\ast=IR_t+X^2R_t.
+$$
+
+左辺は先に tight closure を取り、右辺は先に $t$ を逆にしています。違いは $X^2$ の類だけです。$K=\mathbb F_p(t)$ 上で $R_t/IR_t$ の基底は $1,X,X^2$ ですが、$R_t/(IR_t)^\ast$ に移ると $X^2$ だけが消えます。高さ3の素イデアル $\mathfrak p$ で局所化しても同じことが起こります。
+
+[この差が生じる理由](japanese/f-regularity.tex#L154)は、分母を払うのに必要な $t$ の冪にあります。ある固定した $\delta\ne 0$ に対し、$q=p^e$ ごとに $s_q$ を選べば $t^{s_q}\delta X^{2q}\in I^{[q]}$ が成り立ちます。$R_t$ ではその都度 $t^{s_q}$ を消せます。一方、$R$ ではどの $N\ge 0$ に対しても $t^N X^2\notin I^\ast$ です。実際、[構成に使う次数付き環での最小の指数](japanese/f-regularity.tex#L964)は、十分大きな $q$ に対して $q^{3/2}$ の正の定数倍以上になります。
+
+## どの問題に答えたか
+
+[Brenner と Monsky（572頁）](https://annals.math.princeton.edu/wp-content/uploads/annals-v171-n1-p15-p.pdf#page=4)は、標数2で tight closure と局所化が可換でない例を与えたうえで、二つの制限を別々に考えました。今回の例では「もとの環のすべてのイデアルが tight closure で変わらない」と「逆にする元は一つだけ」を同時に満たしても、局所化と可換になりません。
+
+### 局所環とその局所化
+
+| 問いと出典 | 今回の例で起きること |
+| --- | --- |
+| 弱 F 正則性は局所化で保たれるか。[Hochster 第2問](https://sites.lsa.umich.edu/hochster/wp-content/uploads/sites/1337/2024/10/tcms.pdf#page=18)、[Hochster Open Question 6.7](https://sites.lsa.umich.edu/hochster/wp-content/uploads/sites/1337/2024/10/TightClosureStrongFeg.pdf#page=12)、[Brenner 8.1](https://arxiv.org/pdf/0901.3051v1#page=19) | [定理 1.2](japanese/f-regularity.tex#L141) の $R$ は弱 F 正則ですが、$R_t$ と $R_{\mathfrak p}$ はどちらも弱 F 正則性を失います。したがって $R$ は F 正則でもありません。 |
+| 一つの元を逆にする操作と tight closure は可換か。[Brenner 8.2](https://arxiv.org/pdf/0901.3051v1#page=20) | [定理 7.1](japanese/f-regularity.tex#L928) で両者の差を計算します。$X^2$ の類が張る $K$ 上1次元の空間です。 |
+| 弱 F 正則なら強 F 正則か。[Hochster 第4問](https://sites.lsa.umich.edu/hochster/wp-content/uploads/sites/1337/2024/10/tcms.pdf#page=18)、[Aberbach–Huneke–Polstra 予想 1.1](https://arxiv.org/pdf/2301.02202v2#page=1)、[Schwede–Tucker 予想 5.10](https://arxiv.org/pdf/1104.2000v2#page=17) | 通常の Frobenius 写像は分裂します。一方、[一つの非零元 $\delta$](japanese/f-regularity.tex#L154) に対し、どの $e\ge 1$ でも $F_{\ast}^e\delta$ を $1$ に送る $R$ 線形写像 $F_{\ast}^e R\to R$ は存在しません。 |
+| 弱 F 正則なら semi F 正則か。[Epstein 命題 4.20 の直前](https://arxiv.org/pdf/2206.11949v5#page=16) | 主開集合 $D(t)$ で弱 F 正則性が破れます。[系 8.3](japanese/f-regularity.tex#L1010) では、連接イデアル層の tight closure が準連接でなくなることも示します。 |
+| finitistic test ideal と big test ideal は一致するか。[Schwede–Tucker 予想 5.14](https://arxiv.org/pdf/1104.2000v2#page=17) | [定理 9.1](japanese/sec-tests.tex#L27) により $\tau_{\mathrm{fg}}(R)=R$、$\tau_b(R)=\mathfrak p$ です。$t$ を逆にした環で計算すると両方とも $\mathfrak p R_t$ になります。 |
+| F-signatureを実現するイデアルの組はあるか。[Schwede–Tucker 問 8.37](https://arxiv.org/pdf/1104.2000v2#page=30) | 極大イデアルを根基とするイデアルのどの真の包含に対しても、正規化した Hilbert–Kunz 重複度の差は正です。[下限は $s(R)=0$](japanese/sec-tests.tex#L167) で、どの組でも達成されません。 |
+| 局所環が splinter なら強 F 正則か。[Bhatt らの Remark 6.16 での見通し](https://arxiv.org/pdf/2012.15801v3#page=67) | $R$ の有限整域拡大はすべて $R$ 加群として分裂しますが、強 F 正則性は破れます。さらに [系 9.7](japanese/sec-tests.tex#L253) の3次元局所環 $R_{\mathfrak p}$ は splinter でありながら弱 F 正則性も満たしません。 |
+
+**「F 正則なら強 F 正則か」については、この例からは結論できません。** F 正則性はすべての局所化で弱 F 正則であることを要求し、今回の $R$ はその仮定を満たさないためです。[第1.4節](japanese/f-regularity.tex#L225)で既知の肯定的な結果と比較しています。
+
+### 完備化
+
+$R$ の完備化を $T=\widehat R$、その極大イデアルを $\mathfrak n$ とします。$T$ も弱 F 正則です。$L=IT$ は準素イデアルで、$\dim T/L=1$ です。
+
+| 問いと出典 | 今回の例で起きること |
+| --- | --- |
+| $q$ によらない定数 $b$ を選んで、$\mathfrak n^{bq}$ で局所コホモロジー $H^0_{\mathfrak n}(T/L^{[q]})$ を消せるか。[Hochster 第3問](https://sites.lsa.umich.edu/hochster/wp-content/uploads/sites/1337/2024/10/tcms.pdf#page=18) | [零化に必要な最小の指数](japanese/sec-completion.tex#L61) は、十分大きな $q$ に対し $q^{3/2}$ の正の定数倍以上になります。 |
+| パラメータ系をうまく選べば、Koszul コホモロジーの核が安定する段を $q$ によらず選べるか。[Hochster 第5問](https://sites.lsa.umich.edu/hochster/wp-content/uploads/sites/1337/2024/10/tcms.pdf#page=18) | [どの標準イデアルとパラメータ系を選んでも](japanese/sec-completion.tex#L154)、[安定する段](japanese/sec-completion.tex#L211) は十分大きな $q$ に対して $\sqrt q$ の正の定数倍以上になります。 |
+| Artin 加群の tight closure は有限生成部分加群を調べれば分かるか。[Lyubeznik–Smith 予想 8.1](https://sites.lsa.umich.edu/kesmith/wp-content/uploads/sites/1309/2024/07/finaltest.pdf#page=28) | $D=T/L$ とすると、$D[1/t]/D$ では [非零元 $X^2/t$ の類](japanese/sec-completion.tex#L95) が零部分加群の tight closure に入ります。どの有限生成部分加群でも零部分加群の tight closure は零です。 |
+| 一組の $\mathfrak n$ 準素イデアルで F-signatureや全次数の分裂数を実現できるか。[Polstra–Tucker 問 7.2・7.3](https://arxiv.org/pdf/1608.02678v2#page=30) | [系 10.2](japanese/sec-completion.tex#L34) で二つの等式がいずれも実現できないことを示します。$s(T)=0$ ですが、真の包含をなす各組の Hilbert–Kunz 重複度の差は正です。 |
+
+### 体上の有限生成代数
+
+標数 $p$ の完全体 $k$ に対し、係数環を $k[t]$ に替えて同じ構成を行い、得られる環を $C$ とします。
+
+| 問いと出典 | 今回の例で起きること |
+| --- | --- |
+| 弱 F 正則な点の集合は開集合か。[Hochster 第6問](https://sites.lsa.umich.edu/hochster/wp-content/uploads/sites/1337/2024/10/tcms.pdf#page=18) | ある直線上で弱 F 正則なのは[原点だけ](japanese/sec-affine.tex#L87) です。代数閉体上で閉点だけに限っても開集合になりません。 |
+| 有限体上有限型の整域で tight closure と plus closure は一致するか。[Brenner 8.3](https://arxiv.org/pdf/0901.3051v1#page=20) | $k=\mathbb F_p$ とし、イデアルを $C[1/t]$ に拡大したものを $J$ とすると、[$X^2\in J^\ast\setminus J^+$](japanese/sec-affine.tex#L135) です。どの有限整域拡大でも $X^2$ は拡大イデアルに入りません。 |
+
+**先行研究との関係**　[Hexagon 2611.00204v1 の定理 B・C](https://hexagonmath.org/pdf/2611.00204v1#page=2) にも、3次元の splinter の例と、テストイデアルが一致しない例があります。今回は剰余体が $\mathbb F_p$ である Cohen–Macaulay 環で $\tau_{\mathrm{fg}}(R)=R$ となる場合に不一致を示しました。局所コホモロジーの零化指数については、[Trung–Truong の定理 A(1)](https://arxiv.org/pdf/2611.12008v1#page=2) が標数2、商の次元が2の場合に線形の上界がない例を報告しています。今回の例は任意の素標数で商の次元が1です。
+
+## 論文の各節に対応する Lean ファイル
+
+[定理 1.2](japanese/f-regularity.tex#L141) に対応するのは [`FRegularity.PaperMain.closed_vertex_main`](formalization/FRegularity/FRegPaperMain.lean#L235) です。環、素イデアル、イデアル、元を共通に取って、主定理の各項を一つの定理にまとめています。
+
+Lean ファイルの内訳は、数学的な結果と補題が249件、検査用が2件、[ライブラリの入口](formalization/FRegularity.lean) が1件です。[検証報告](verification/2026-12-14-f-regularity-fresh-replay.md) では、主定理の証明で使うファイルと、応用や補足に使うファイルを区別しています。
+
+| 論文 | Lean ソースと検証記録 |
+| --- | --- |
+| [第1.4節](japanese/f-regularity.tex#L225) | [反標準代数](formalization/FRegularity/Anticanonical) |
+| [第2〜3節](japanese/f-regularity.tex#L319) | [環の構成](formalization/FRegularity/Construction)、[F 正則性の判定](formalization/FRegularity/Foundations) |
+| [第4〜5節](japanese/f-regularity.tex#L509) | [補間](formalization/FRegularity/Interpolation)、[Frobenius 写像](formalization/FRegularity/Frobenius) |
+| [第6〜8節](japanese/f-regularity.tex#L792) | [一般ファイバー](formalization/FRegularity/GenericFiber)、[局所化](formalization/FRegularity/Localization)、[イデアル層](formalization/FRegularity/Sheaves) |
+| [第9節](japanese/sec-tests.tex) | [テストイデアルとテスト指数](formalization/FRegularity/TestIdeals)、[F-signature と Hilbert–Kunz 重複度](formalization/FRegularity/HilbertKunz) |
+| [第10節](japanese/sec-completion.tex) | [完備化と局所コホモロジー](formalization/FRegularity/Completion)、[Koszul コホモロジー](formalization/FRegularity/Koszul) |
+| [第11節](japanese/sec-affine.tex) | [弱 F 正則な点の集合と plus closure](formalization/FRegularity/Affine) |
+| [付録 A](japanese/f-regularity.tex#L1036) | [公理への依存の検査](formalization/FRegularity/FRegPaperAuditFull.lean)、[検証報告](verification/2026-12-14-f-regularity-fresh-replay.md)、[初回のカーネル検証記録](verification/2026-12-14-f-regularity-kernel-ledger.tsv) |
+
+## 証明の再検証
+
+elan が使える環境で、リポジトリのルートから実行します。Lean は 4.36.0 で、mathlib のリビジョンも固定しています。
+
+```sh
+cd formalization
+lake exe cache get
+lake build FRegularity
+```
+
+主定理とその依存先に絞る場合、最後の行は `lake build FRegularity.FRegPaperMain` です。各モジュールを個別にカーネルで再検証するには、[検証報告の手順](verification/2026-12-14-f-regularity-fresh-replay.md#rechecking-this-repository) を参照してください。
+
+フォルダ整理後も、対象の251モジュールすべてでカーネルによる個別の再検証に成功しました。別に行った公理依存の検査では、246モジュールの5,783宣言と、個別に指定した4宣言が依存する公理は `propext`、`Classical.choice`、`Quot.sound` のみでした。[検証報告](verification/2026-12-14-f-regularity-fresh-replay.md) には、検査の範囲外で文献公理を使っている旧版の補助結果も記載しています。
+
+## 原稿のビルド
+
+各言語の原稿は、親ファイルが各節の TeX ファイルを順に読み込む構成です。[英語版](english/main.tex) には pdfLaTeX、[日本語版](japanese/f-regularity.tex) には LuaLaTeX と `jlreq` を使います。それぞれリポジトリのルートから実行します。
+
+```sh
+(cd english && latexmk -pdf main.tex)
+(cd japanese && latexmk -lualatex f-regularity.tex)
+```
+
+## 利用条件
+
+英語版の論文とその TeX ソースは [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) で利用できます。再利用の際は著者名とライセンスへのリンクを示し、変更した場合はその旨を明記してください。
+
+[AdicNoetherian.lean](formalization/FRegularity/Upstream/AdicNoetherian.lean) には、[Apache License 2.0](formalization/FRegularity/Upstream/LICENSE-TauCeti) の下で Tau Ceti から取り入れて改変した証明が含まれます。

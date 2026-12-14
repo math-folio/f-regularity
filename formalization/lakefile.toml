@@ -1,5 +1,5 @@
-name = "lifting-problem"
-defaultTargets = ["LiftingProblem"]
+name = "f-regularity"
+defaultTargets = ["FRegularity"]
 
 [[require]]
 name = "mathlib"
@@ -7,4 +7,4 @@ scope = "leanprover-community"
 rev = "v4.36.0"
 
 [[lean_lib]]
-name = "LiftingProblem"
+name = "FRegularity"

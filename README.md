@@ -1,42 +1,113 @@
+**English** · [日本語](README.ja.md)
+
 # Weakly F-regular local domains that are not strongly F-regular
 
 **ChatGPT-6 Pro, GPT-6.2, GPT-6.3, and Tomoya Kobayashi** · December 14, 2026
 
-[English paper (PDF)](english/f-regularity-en.pdf) · [TeX source](english/main.tex) · [日本語版 PDF](papers/f-regularity/f-regularity.pdf) · [日本語版 TeX](papers/f-regularity/f-regularity.tex)
+[Read the paper](english/f-regularity-en.pdf) · [English TeX](english/main.tex) · [Japanese PDF](japanese/f-regularity.pdf) · [Main theorem in Lean](formalization/FRegularity/FRegPaperMain.lean#L235)
 
-The paper constructs a four-dimensional local domain in each prime characteristic in which every ideal is tightly closed. After one element is inverted, the tight closure of a particular ideal grows by exactly one dimension over the fraction field of the coefficient ring.
+**If every ideal of a ring is tightly closed, can inverting just one element change that?** Yes, in every prime characteristic. Our example is weakly F-regular and fails to be strongly F-regular. Its dimension is four, the [smallest possible for such an excellent local ring](english/introduction.tex#L34).
 
-## Use of AI
+A single construction gives negative answers to [Hochster’s Questions 2–6](https://sites.lsa.umich.edu/hochster/wp-content/uploads/sites/1337/2024/10/tcms.pdf#page=18) in positive characteristic and [Brenner’s Problems 8.1–8.3](https://arxiv.org/pdf/0901.3051v1#page=19). Hochster’s Question 2 and Brenner’s Problem 8.1 ask the same question. The tables below group equivalent formulations and distinguish results about the local ring from those about its completion and its affine model.
 
-ChatGPT-6 Pro discovered the counterexample in Theorem 1.2. GPT-6.2 and GPT-6.3 formalized the proofs in Lean 4 and wrote and revised the manuscript. The paper has not undergone expert peer review, and priority has not been established.
+**Use of AI.** ChatGPT-6 Pro found the counterexample in Theorem 1.2. GPT-6.2 and GPT-6.3 formalized the proofs in Lean 4 and wrote and revised the paper. The manuscript has not undergone expert peer review. Priority has not been established.
 
-## Lean verification
+## What changes when we invert one element?
 
-[Main theorem](formalization/LiftingProblem/FRegPaperMain.lean) · [Audit module](formalization/LiftingProblem/FRegPaperAuditFull.lean) · [Verification report](research/runs/2026-12-14-f-regularity-fresh-replay.md) · [Kernel replay ledger](research/runs/2026-12-14-f-regularity-kernel-ledger.tsv)
+Fix a prime $p$. The [main theorem](english/introduction.tex#L43) constructs a four-dimensional excellent, F-finite Cohen–Macaulay local domain $R$ of embedding dimension seven, essentially of finite type over $\mathbb F_p$. It is **weakly F-regular**, meaning $J^\ast=J$ for every ideal $J$, where $J^\ast$ denotes tight closure.
 
-With elan installed, run these commands from the repository root to build the audit module and its dependencies.
+Put $R_t=R[1/t]$ and $K=\mathbb F_p(t)$. For one explicit ideal $I$, the order of the two operations matters.
+
+$$
+I^\ast R_t=IR_t\ \subsetneq\ (IR_t)^\ast=IR_t+X^2R_t.
+$$
+
+The quotient $R_t/IR_t$ has basis $1,X,X^2$ over $K$. Passing to $R_t/(IR_t)^\ast$ kills exactly the class of $X^2$. The same calculation works at a height-three prime $\mathfrak p$ of $R$.
+
+[Why does this happen?](english/introduction.tex#L61) For each Frobenius power $q=p^e$, a fixed nonzero $\delta$ satisfies $t^{s_q}\delta X^{2q}\in I^{[q]}$ for some $s_q$. In $R_t$ we can cancel a different power of $t$ for each $q$. In $R$, no fixed $N$ gives $t^N X^2\in I^\ast$. In fact the [least exponent in the graded construction](english/generic.tex#L249) grows at least as fast as a positive multiple of $q^{3/2}$.
+
+## Which questions does this answer?
+
+[Brenner and Monsky, p. 572](https://annals.math.princeton.edu/wp-content/uploads/annals-v171-n1-p15-p.pdf#page=4), gave a counterexample to localization in characteristic two. They asked about two restrictions separately. Our counterexample meets both restrictions at once. Every ideal is tightly closed to begin with, and only one element is inverted.
+
+### The local ring and its localizations
+
+| Question and source | What happens here |
+| --- | --- |
+| Does weak F-regularity survive localization? [Hochster Q2](https://sites.lsa.umich.edu/hochster/wp-content/uploads/sites/1337/2024/10/tcms.pdf#page=18), [Open Question 6.7](https://sites.lsa.umich.edu/hochster/wp-content/uploads/sites/1337/2024/10/TightClosureStrongFeg.pdf#page=12), [Brenner 8.1](https://arxiv.org/pdf/0901.3051v1#page=19) | [Theorem 1.2](english/introduction.tex#L43) gives a weakly F-regular $R$ for which both $R_t$ and $R_{\mathfrak p}$ fail to be weakly F-regular. Thus $R$ fails to be F-regular. |
+| Does tight closure commute with inverting one element? [Brenner 8.2](https://arxiv.org/pdf/0901.3051v1#page=20) | [Theorem 7.1](english/generic.tex#L196) computes the difference exactly. The class of $X^2$ spans a one-dimensional space over $K$. |
+| Does weak F-regularity imply strong F-regularity? [Hochster Q4](https://sites.lsa.umich.edu/hochster/wp-content/uploads/sites/1337/2024/10/tcms.pdf#page=18), [Aberbach–Huneke–Polstra, Conj. 1.1](https://arxiv.org/pdf/2301.02202v2#page=1), [Schwede–Tucker, Conj. 5.10](https://arxiv.org/pdf/1104.2000v2#page=17) | Ordinary Frobenius splits, yet [the same nonzero $\delta$](english/introduction.tex#L61) obstructs splitting for every $e\ge 1$. No $R$-linear map $F_{\ast}^e R\to R$ sends $F_{\ast}^e\delta$ to $1$. |
+| Does weak F-regularity imply semi F-regularity? [Epstein, before Prop. 4.20](https://arxiv.org/pdf/2206.11949v5#page=16) | Failure on the principal open set $D(t)$ rules this out. [Corollary 8.3](english/generic.tex#L303) also gives a coherent ideal sheaf whose tight closure fails to be quasi-coherent. |
+| Do the finitistic and big test ideals agree? [Schwede–Tucker, Conj. 5.14](https://arxiv.org/pdf/1104.2000v2#page=17) | [Theorem 9.1](english/sec-tests.tex#L26) gives $\tau_{\mathrm{fg}}(R)=R$ and $\tau_b(R)=\mathfrak p$. After inverting $t$, both test ideals equal $\mathfrak p R_t$. |
+| Must a pair of ideals attain the F-signature? [Schwede–Tucker, Q8.37](https://arxiv.org/pdf/1104.2000v2#page=30) | For every strict inclusion of ideals primary to the maximal ideal, the normalized Hilbert–Kunz multiplicity difference is positive. [Their infimum](english/sec-tests.tex#L158) is $s(R)=0$. |
+| Does a local splinter have to be strongly F-regular? [Bhatt et al., expectation in Remark 6.16](https://arxiv.org/pdf/2012.15801v3#page=67) | Every module-finite domain extension of $R$ splits as an $R$-module. Yet strong F-regularity fails. [Corollary 9.7](english/sec-tests.tex#L239) also gives a three-dimensional splinter $R_{\mathfrak p}$ where even weak F-regularity fails. |
+
+The question whether **F-regularity** implies **strong F-regularity** remains outside the scope of this example. F-regularity requires weak F-regularity at every localization. See [§1.4](english/introduction.tex#L129).
+
+### The completion
+
+Let $T=\widehat R$ with maximal ideal $\mathfrak n$. It is still weakly F-regular. The ideal $L=IT$ is primary and $\dim T/L=1$.
+
+| Question and source | What happens here |
+| --- | --- |
+| Can a single constant $b$ make $\mathfrak n^{bq}$ annihilate $H^0_{\mathfrak n}(T/L^{[q]})$ for every $q$? [Hochster Q3](https://sites.lsa.umich.edu/hochster/wp-content/uploads/sites/1337/2024/10/tcms.pdf#page=18) | The [least annihilating exponent](english/sec-completion.tex#L58) is at least a positive multiple of $q^{3/2}$ for all sufficiently large $q$. |
+| Can one choose parameters so the Koszul cohomology kernels stabilize at a common stage? [Hochster Q5](https://sites.lsa.umich.edu/hochster/wp-content/uploads/sites/1337/2024/10/tcms.pdf#page=18) | [For every canonical ideal and system of parameters](english/sec-completion.tex#L150), the [stabilization stage](english/sec-completion.tex#L204) grows at least as fast as a positive multiple of $\sqrt q$. |
+| Can finitely generated submodules detect tight closure in an Artinian module? [Lyubeznik–Smith, Conj. 8.1](https://sites.lsa.umich.edu/kesmith/wp-content/uploads/sites/1309/2024/07/finaltest.pdf#page=28) | Set $D=T/L$. In $D[1/t]/D$, [the nonzero class of $X^2/t$](english/sec-completion.tex#L93) lies in the tight closure of zero. In each finitely generated submodule, the tight closure of zero is zero. |
+| Can a fixed pair of $\mathfrak n$-primary ideals recover the F-signature or all splitting numbers? [Polstra–Tucker, Q7.2 and Q7.3](https://arxiv.org/pdf/1608.02678v2#page=30) | [Corollary 10.2](english/sec-completion.tex#L32) rules out both proposed formulas. Every strict pair has positive Hilbert–Kunz difference, whereas $s(T)=0$. |
+
+### The affine model
+
+Use $k[t]$ as the coefficient ring in the same construction, with $k$ a perfect field of characteristic $p$. Write $C$ for the resulting algebra.
+
+| Question and source | What happens here |
+| --- | --- |
+| Is the weakly F-regular locus open? [Hochster Q6](https://sites.lsa.umich.edu/hochster/wp-content/uploads/sites/1337/2024/10/tcms.pdf#page=18) | Along a line, [only the origin](english/sec-affine.tex#L87) is weakly F-regular. Openness fails even on closed points over an algebraically closed field. |
+| Do tight closure and plus closure agree in a domain of finite type over a finite field? [Brenner 8.3](https://arxiv.org/pdf/0901.3051v1#page=20) | Take $k=\mathbb F_p$ and extend the ideal to $J$ in $C[1/t]$. Then [$X^2\in J^\ast\setminus J^+$](english/sec-affine.tex#L131). No module-finite domain extension puts $X^2$ in the extended ideal. |
+
+**Related examples.** [Hexagon 2611.00204v1, Theorems B and C](https://hexagonmath.org/pdf/2611.00204v1#page=2), also reports a three-dimensional splinter and a ring with unequal test ideals. Here the test ideals differ in a Cohen–Macaulay ring with residue field $\mathbb F_p$ and $\tau_{\mathrm{fg}}(R)=R$. [Trung–Truong, Theorem A(1)](https://arxiv.org/pdf/2611.12008v1#page=2), report superlinear annihilation in characteristic two with a two-dimensional quotient. Here the quotient has dimension one in every prime characteristic.
+
+## From the paper to Lean
+
+[Theorem 1.2](english/introduction.tex#L43) is formalized as [`FRegularity.PaperMain.closed_vertex_main`](formalization/FRegularity/FRegPaperMain.lean#L235). The statement uses the same ring, prime, ideal and elements throughout.
+
+The repository contains 249 Lean files for mathematical results and supporting lemmas, two audit files and one [library entry point](formalization/FRegularity.lean). The [dependency report](verification/2026-12-14-f-regularity-fresh-replay.md) distinguishes the modules used by the main proof from those for its applications.
+
+| Paper | Lean sources |
+| --- | --- |
+| [§1.4](english/introduction.tex#L129) | [Anticanonical algebra](formalization/FRegularity/Anticanonical) |
+| [§§2–3](english/construction.tex) | [Construction of the ring](formalization/FRegularity/Construction) and [criteria for F-regularity](formalization/FRegularity/Foundations) |
+| [§§4–5](english/interpolation.tex) | [Interpolation](formalization/FRegularity/Interpolation) and [Frobenius maps](formalization/FRegularity/Frobenius) |
+| [§§6–8](english/generic.tex) | [Generic fiber](formalization/FRegularity/GenericFiber), [localization](formalization/FRegularity/Localization) and [the ideal subsheaf](formalization/FRegularity/Sheaves) |
+| [§9](english/sec-tests.tex) | [Test ideals and test exponents](formalization/FRegularity/TestIdeals), [F-signature and Hilbert–Kunz multiplicity](formalization/FRegularity/HilbertKunz) |
+| [§10](english/sec-completion.tex) | [Completion and local cohomology](formalization/FRegularity/Completion) and [Koszul cohomology](formalization/FRegularity/Koszul) |
+| [§11](english/sec-affine.tex) | [Weakly F-regular locus and plus closure](formalization/FRegularity/Affine) |
+| [Appendix A](english/appendices.tex) | [Full audit](formalization/FRegularity/FRegPaperAuditFull.lean), [verification report](verification/2026-12-14-f-regularity-fresh-replay.md) and [original kernel replay ledger](verification/2026-12-14-f-regularity-kernel-ledger.tsv) |
+
+## Checking the proofs
+
+With elan installed, run the following commands from the repository root. The project pins Lean 4.36.0 and the mathlib revision.
 
 ```sh
 cd formalization
 lake exe cache get
-lake build LiftingProblem.FRegPaperAuditFull
+lake build FRegularity
 ```
 
-Appendix A describes the correspondence between the paper and the formal statements. The recorded run used Lean 4.36.0 and checked 251 modules individually with `leanchecker`. The separate axiom audit covered all declarations in 246 modules and four selected earlier declarations. Some historical auxiliary declarations outside that scope use literature axioms.
+To build just the main theorem and its imports, use `lake build FRegularity.FRegPaperMain` for the last step. For the separate kernel checks, see the [replay instructions](verification/2026-12-14-f-regularity-fresh-replay.md#rechecking-this-repository).
 
-[AdicNoetherian.lean](formalization/LiftingProblem/Upstream/AdicNoetherian.lean) contains proofs adapted from Tau Ceti under the [Apache License 2.0](formalization/LiftingProblem/Upstream/LICENSE-TauCeti).
+The kernel replay succeeded for all 251 targets after the files were grouped by topic. The separate axiom audit covered 5,783 declarations in 246 modules and four additional named declarations. Their dependencies used only `propext`, `Classical.choice` and `Quot.sound`. The [report](verification/2026-12-14-f-regularity-fresh-replay.md) identifies the earlier auxiliary results that use literature assumptions outside this scope.
 
 ## Building the manuscripts
 
-The English edition uses pdfLaTeX. The Japanese edition uses LuaLaTeX and `jlreq`. Run each command from the repository root.
+Each edition has one root file that loads the sections in order. The [English root](english/main.tex) uses pdfLaTeX. The [Japanese root](japanese/f-regularity.tex) uses LuaLaTeX and `jlreq`. Run each command from the repository root.
 
 ```sh
 (cd english && latexmk -pdf main.tex)
-(cd papers/f-regularity && latexmk -lualatex f-regularity.tex)
+(cd japanese && latexmk -lualatex f-regularity.tex)
 ```
 
-## 日本語版
+## Reuse
 
-[弱 F 正則だが強 F 正則でない局所整域とその応用](papers/f-regularity/f-regularity.pdf)
+The English paper and its TeX sources are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Give credit to the authors, link to the license and indicate any changes.
 
-任意の素標数で、すべてのイデアルが自身の tight closure に等しい4次元局所整域を構成します。一つの元を逆にすると、あるイデアルの tight closure が係数体上でちょうど1次元分だけ大きくなります。主定理は第1.2節、AIの使用については第1.8節、Leanの検証範囲は付録Aに記載しています。
+[AdicNoetherian.lean](formalization/FRegularity/Upstream/AdicNoetherian.lean) includes proofs adapted from Tau Ceti under the [Apache License 2.0](formalization/FRegularity/Upstream/LICENSE-TauCeti).
