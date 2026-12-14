@@ -106,6 +106,10 @@ lake build FRegularity
 (cd japanese && latexmk -lualatex f-regularity.tex)
 ```
 
+## 修正履歴
+
+**2026年12月14日**　[第1.4節](japanese/f-regularity.tex#L225-L228)で、4次元の局所環に関する [Bhatt らの系 M](https://arxiv.org/pdf/2012.15801v3#page=8) の仮定 $p>5$ を明記しました。本論文の反例はすべての素標数で成り立ちます。
+
 ## 利用条件
 
 英語版の論文とその TeX ソースは [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.ja) で利用できます。再利用の際は著者名とライセンスへのリンクを示し、変更した場合はその旨を明記してください。

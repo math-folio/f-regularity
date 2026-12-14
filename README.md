@@ -106,6 +106,10 @@ Each edition has one root file that loads the sections in order. The [English ro
 (cd japanese && latexmk -lualatex f-regularity.tex)
 ```
 
+## Revision history
+
+**December 14, 2026.** [§1.4](english/introduction.tex#L129-L132) now states the hypothesis $p>5$ in the four-dimensional result of [Bhatt et al., Corollary M](https://arxiv.org/pdf/2012.15801v3#page=8). Our counterexample holds in every prime characteristic.
+
 ## Reuse
 
 The English paper and its TeX sources are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Give credit to the authors, link to the license and indicate any changes.
