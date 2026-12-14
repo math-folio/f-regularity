@@ -1,0 +1,12 @@
+.DS_Store
+.lake/
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+.tmp/
+/english/f-regularity-hexagon.zip
+/papers/f-regularity/README.md

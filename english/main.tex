@@ -1,0 +1,86 @@
+% Compile with pdfLaTeX. Run twice more to resolve cross-references.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=26mm,includefoot]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,enumitem,xcolor,tikz}
+\usepackage[unicode,colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdfauthor={ChatGPT-6 Pro, GPT-6.2, GPT-6.3, and Tomoya Kobayashi},pdftitle={Weakly F-regular local domains that are not strongly F-regular}}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\setlist[enumerate]{label=(\arabic*),leftmargin=2.6em,labelsep=.5em,itemsep=2pt,topsep=4pt}
+\newcommand{\term}[1]{\emph{#1}}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Fe}{F^e_*}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\ia}{\mathfrak a}
+\newcommand{\BK}{B_K}
+\newcommand{\SK}{S_K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Hom}{Hom}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\title{Weakly $F$-regular local domains\\ that are not strongly $F$-regular\\[.45em]
+{\large Applications to localization at one element, test ideals,\\
+ and uniformity for Frobenius powers}}
+\author{ChatGPT-6 Pro \quad GPT-6.2 \quad GPT-6.3 \quad Tomoya Kobayashi}
+\date{December 14, 2026}
+
+% Keep the printed contents on the title page and the full outline in the PDF.
+\hypersetup{bookmarksdepth=2,linktoc=all}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.1em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{2.1em}{2.6em}}
+\makeatother
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For each prime $p$ we construct a four-dimensional local domain $R$ essentially of finite type over $\Fp$ in which every ideal is tightly closed.
+For a particular ideal $I$ and a single element $t$, the extension of $I$ to $R_t=R[1/t]$ is no longer tightly closed.
+The quotient $(IR_t)^*/IR_t$ is one-dimensional over $\Fp(t)$, with basis the class of $X^2$.
+Thus $R$ is excellent, $F$-finite, and weakly $F$-regular, yet it is neither $F$-regular nor strongly $F$-regular.
+This answers questions of Hochster in the negative and disproves a conjecture of Aberbach, Huneke, and Polstra.
+The two test ideals are $\tau_{\mathrm{fg}}(R)=R$ and $\tau_b(R)=\pp$, where $\pp$ is a prime of height three.
+The $F$-signature vanishes, and the infimum of the normalized differences of Hilbert--Kunz multiplicities is not attained.
+Over the completion we give lower bounds for annihilation exponents in local cohomology and for the stages at which kernels stabilize in Koszul cohomology.
+Returning to rings of finite type, we obtain a weakly $F$-regular locus that is not open and an example over a finite field in which tight closure differs from plus closure.
+\end{abstract}
+
+{\small\centering
+\textbf{Use of AI.} ChatGPT-6 Pro discovered the counterexample in Theorem~\ref{thm:main}.
+See \S\ref{sec:ai} for details.\par}
+
+\begingroup
+\hypersetup{linkcolor=black}
+\small
+\setlength{\baselineskip}{12.9pt}
+\tableofcontents
+\medskip
+\noindent Lean 4 formalization and verification records\quad
+\url{https://github.com/math-folio/f-regularity}\par
+\endgroup
+\clearpage
+
+\input{introduction}
+\input{construction}
+\input{interpolation}
+\input{generic}
+\input{sec-tests}
+\input{sec-completion}
+\input{sec-affine}
+\input{appendices}
+\input{references}
+\end{document}

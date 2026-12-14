@@ -1,0 +1,1130 @@
+% 組版：latexmk -lualatex f-regularity.tex（LuaLaTeX、TeX Live 2026 で確認）
+\documentclass[lualatex,paper=a4,fontsize=10.5pt,line_length=42zw,number_of_lines=38]{jlreq}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,xcolor}
+\usepackage{needspace}
+\usepackage{tikz}
+\usepackage{fontspec}
+\directlua{luaotfload.add_fallback("leanfallback",{"STIX Two Math:mode=harf;"})}
+\newfontfamily\leanfont{DejaVuSansMono.ttf}[Scale=0.78,RawFeature={fallback=leanfallback}]
+\usepackage[unicode,colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdfauthor={ChatGPT-6 Pro, GPT-6.2, GPT-6.3, and Tomoya Kobayashi},pdftitle={弱 F 正則だが強 F 正則でない局所整域とその応用}}
+
+\newtheoremstyle{jthm}{.8\baselineskip}{.8\baselineskip}{\normalfont}{0pt}{\gtfamily\sffamily\bfseries}{.}{1\zw}{}
+\theoremstyle{jthm}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\newtheorem{question}[theorem]{問題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{remark}[theorem]{注意}
+\newtheorem{example}[theorem]{例}
+\makeatletter
+\renewenvironment{proof}[1][証明]{\par\pushQED{\qed}\normalfont\topsep4pt\relax
+  \trivlist\item[\hskip\labelsep{\gtfamily\sffamily\bfseries #1.}]\hspace{.5\zw}\ignorespaces}
+  {\popQED\endtrivlist\@endpefalse}
+\makeatother
+\numberwithin{equation}{section}
+\setlist[enumerate]{label=(\arabic*),leftmargin=2.6\zw,labelsep=.5\zw,itemsep=2pt,topsep=4pt}
+\usepackage{fancyvrb}
+\DefineVerbatimEnvironment{lean}{Verbatim}{xleftmargin=1\zw,formatcom=\ltjsetparameter{jacharrange={-3}}\leanfont\footnotesize}
+
+\newcommand{\term}[1]{{\gtfamily\sffamily\bfseries #1}}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Fe}{F^e_*}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\ia}{\mathfrak a}
+\newcommand{\BK}{B_K}
+\newcommand{\SK}{S_K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Hom}{Hom}
+
+\title{弱 $F$ 正則だが強 $F$ 正則でない局所整域とその応用\\[.3em]
+  {\large 一元局所化、テストイデアル、Frobenius 冪の一様性}}
+\author{ChatGPT-6 Pro \quad GPT-6.2 \quad GPT-6.3 \quad Tomoya Kobayashi}
+\date{2026年12月14日 改訂}
+
+% 目次は表題ページに収め、PDF のしおりには全小節を含める。
+\hypersetup{bookmarksdepth=2,linktoc=all}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.1em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{2.1em}{2.6em}}
+\makeatother
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+任意の素数 $p$ に対し、$\Fp$ 上本質的有限型の4次元局所整域 $R$ を構成する。
+$R$ ではすべてのイデアルが自身の tight closure に等しい。
+ところが一つの元 $t$ を逆にすると、あるイデアル $I$ の tight closure は
+剰余類 $\overline{X^2}$ の張る $\Fp(t)$ 上の1次元だけ大きくなる。
+従ってこの excellent かつ $F$ 有限な環は弱 $F$ 正則であるが、$F$ 正則でも強 $F$ 正則でもない。
+この例は Hochster の問いと Aberbach--Huneke--Polstra の予想に否定的に答える。
+二つのテストイデアルは $\tau_{\mathrm{fg}}(R)=R$ と $\tau_b(R)=\pp$ であり、$\pp$ は高さ3の素イデアルである。
+さらに $F$-signature は零であり、正規化した Hilbert--Kunz 重複度の差の下限は達成されない。
+完備化では局所コホモロジーの零化指数と Koszul コホモロジーの核の安定段に下界を与える。
+有限型環に戻ると、弱 $F$ 正則な点の集合が開でない例と、
+有限体上で tight closure と plus closure が異なる例を得る。
+\end{abstract}
+
+{\small\centering
+\term{AI の使用}\quad 定理 \ref{thm:main} の反例は ChatGPT-6 Pro が発見した。各モデルの役割は第\ref{sec:ai}節に記す。\par}
+
+\begingroup
+\hypersetup{linkcolor=black}
+\small
+\setlength{\baselineskip}{12.9pt}
+\tableofcontents
+\medskip
+\noindent Lean 4 による形式化と検証記録\quad
+\url{https://github.com/math-folio/f-regularity}\par
+\endgroup
+\clearpage
+
+\section{序論}
+
+\subsection{局所化に関する二つの問い}
+
+ある環では、どのイデアルを選んでも tight closure をとる操作が何も変えないとする。
+その環の元を一つ逆にしただけで、この操作が新たな元を加えることはあるだろうか。
+本稿では、どの素標数でもこれが起こることを示す。
+
+Brenner と Monsky \cite[p.\,572]{BM} は標数 $2$ で tight closure と局所化が一般には
+交換しないことを示し、同じ頁で二つの問いを区別した。
+局所化する前にすべてのイデアルが閉じているときにも問題が起こるか。
+また、逆にする元を一つに限れば閉包は局所化と交換するか。
+最初の条件は元の環に、二つ目の条件は許す分母に制約を課す。
+定理 \ref{thm:main} は両方の制約の下で同時に反例を与える。
+
+$p$ を素数とし、$E$ を標数 $p$ の Noether 整域とする。$q=p^e$ に対し、イデアル $\ia$ の Frobenius 冪を $\ia^{[q]}=(f^q:f\in\ia)$ と書く。Hochster と Huneke \cite{HH90} は、元 $w$ が $\ia$ の \term{tight closure} $\ia^*$ に属することを、ある $0\ne c\in E$ が十分大きなすべての $q$ で $cw^q\in\ia^{[q]}$ を満たすことと定めた。すべてのイデアル $\ia$ で $\ia^*=\ia$ となる環を\term{弱 $F$ 正則}という。
+
+すべての局所化が弱 $F$ 正則であるとき、$E$ を \term{$F$ 正則}という。
+従って弱 $F$ 正則性が局所化で保たれるかという問いは、弱 $F$ 正則性から
+$F$ 正則性が従うかという問いと同じである
+(\cite[Epilogue, Question 2]{Ho94}, \cite[Open question 6.7]{Ho22},
+\cite[Problem 8.1]{Br})。
+
+さらに $E$-加群 $\Fe E$ を、$E$ を加法群とし、$E$ の作用を $r\cdot\Fe h=\Fe(r^qh)$ で定めたものとする。
+$E$ が\term{強 $F$ 正則}であるとは、任意の $0\ne c\in E$ に対して、ある $e\ge1$ があり、
+$E$-線形写像 $E\to\Fe E$, $1\mapsto\Fe c$ が純であることをいう (\cite[\S1]{AHP})。
+ここで純とはどの加群とテンソルしても単射であることをいう。
+$\Fe E$ が有限生成なら余核は有限表示であり、純性は分裂と同値である。
+すなわち $\Fe c$ を $1$ に送る $E$-線形写像 $\Fe E\to E$ が存在すればよい。
+強 $F$ 正則性は局所化で保たれ、弱 $F$ 正則性を導く。
+Hochster は $F$ 有限な場合に弱から強への逆向きを問うた
+(\cite[Epilogue, Question 4]{Ho94})。同じ含意は
+\cite[Conjecture 5.10]{ST} に、また次の形で \cite{AHP} に現れる。
+
+\begin{question}[{\cite[Conjecture 1.1]{AHP}}]\label{q:AHP}
+$R$ が素標数 $p>0$ の excellent な弱 $F$ 正則環ならば、$R$ は強 $F$ 正則か。
+\end{question}
+
+次元 $3$ 以下では答えは肯定的である (Williams \cite{Wi}、
+\cite[Epilogue, Question 4]{Ho94}、\cite[Conjecture 1.1 直後]{AHP})。
+従って本稿の次元 $4$ は反例の最小次元である。
+体上の標準次数付き環、Gorenstein 環、穿孔スペクトル上で $\mathbb Q$-Gorenstein な場合の
+肯定結果については \cite[Remark 1.3 直後]{AHP} と \cite{LS,HH94,Mac} を参照されたい。
+
+% ページ末では jlreq が目次のリンク先を作る前に見出しのスペースを確保する。
+\Needspace{5\baselineskip}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
+\subsection{主定理}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
+
+本稿では、問題 \ref{q:AHP} の答えが否定的であることを示す。
+
+\begin{theorem}\label{thm:main}
+$p$ を任意の素数とし、$A=\Fp[t]_{(t)}$, $K=\Fp(t)$ とおく。$\Fp$ 上本質的有限型の4次元 Cohen--Macaulay 局所整域 $R\supset A$ であって、$F$ 有限かつ excellent で、埋め込み次元が $7$ であり、次を満たすものが存在する。
+\begin{enumerate}
+\item $R$ は弱 $F$ 正則である。
+\item $R$ は強 $F$ 正則でない。より詳しく、ある $0\ne\delta\in R$ について、どの $e\ge1$ に対しても $R\to\Fe R$, $1\mapsto\Fe\delta$ は純でない。特に、$\Fe\delta$ を $1$ に送る $R$-線形写像 $\Fe R\to R$ は存在しない。
+\item $R$ の高さ $3$ の素イデアル $\pp\not\ni t$、イデアル $I$、元 $X$ であって、$R/I\cong A[X]/(X^3)$ となるものがある。$R$ は弱 $F$ 正則なので $I^*=I$ である。一方、$E=R[1/t]$ または $E=R_\pp$ とすると、$E/IE\cong K[X]/(X^3)$ であり、
+\[
+ (IE)^*=IE+X^2E\ne IE
+\]
+となる。特に $R[1/t]$ と $R_\pp$ は弱 $F$ 正則でなく、$I^*R[1/t]\ne(IR[1/t])^*$ である。
+\end{enumerate}
+\end{theorem}
+
+\subsection{一つの剰余類が果たす役割}\label{subsec:consequences}
+
+$R_t=R[1/t]$ と書く。第\ref{sec:ring}節で $I$ を局所化の前に定義するときも、
+その $R$ への拡大を同じ文字 $I$ で表す。(3) の内容を、閉包と局所化の順序を変えて並べると
+\begin{equation}\label{eq:gap}
+  I^*R_t=IR_t\ \subsetneq\ (IR_t)^*=IR_t+X^2R_t,\qquad
+  (IR_t)^*/I^*R_t=K\cdot\overline{X^2}
+\end{equation}
+となる。$R/I$ は $1,X,X^2$ を基底とする自由 $A$-加群である。
+$R_t/IR_t$ では三つとも基底に残る。そこから $R_t/(IR_t)^*$ に移ると
+$X^2$ だけが新たに零になる。
+この差を生む計算は次の二行である。
+\begin{equation}\label{eq:witness-intro}
+ \begin{aligned}
+ &t^N X^2\notin I=I^* &&\text{すべての }N\ge0,\\
+ &t^{s_q}\delta X^{2q}\in I^{[q]} &&\text{各 }q=p^e\text{ に対し、ある }s_q\ge0.
+ \end{aligned}
+\end{equation}
+$\delta$ は共通であり、$s_q$ は $q$ とともに変わる。
+もし $s_q\le Nq$ が固定した $N$ で十分大きい全 $q$ について成り立てば、
+$\delta(t^N X^2)^q\in I^{[q]}$、従って $t^N X^2\in I^*$ となり、第一行に反する。
+ところが $R_t$ では $q$ ごとにどんな $t$ の冪でも払える。
+局所化が個々の所属を保つことと、無限個の所属に共通の分母を選べることの差がここに現れる。
+
+この二行から強正則性の失敗も直接読める。ある $e$ で $\Fe\delta$ を $1$ に送る写像があれば、
+これを $t$ で局所化し、第二行から $t^{s_q}$ を除いた式に作用させて $X^2\in IR_t$ を得る。
+これは第一行と矛盾する。すなわち同じ $\delta$ が全指数で分裂を妨げる。
+ここで非純なのは $1\mapsto\Fe\delta$ であり、通常の Frobenius 写像 $1\mapsto\Fe1$ ではない。
+後者はすべての $e\ge1$ で分裂する（補題 \ref{lem:exact-traces} の $\psi_0$）。
+
+この例から得られる帰結を表 \ref{tab:applications} にまとめる。
+Hochster の第4問と問題 \ref{q:AHP} には、同じ環の弱正則性と分裂の失敗で答える。
+第2問と弱正則性の局所化問題は定義から同じ問いである。
+これに対し、一元局所化の問題は一つのイデアルだけを調べても反例を示せる。
+本稿の例の特徴は、局所化前の\emph{すべて}のイデアルが閉じていることと、
+局所化後の差を式 \eqref{eq:gap} のように計算できることが同時に成り立つ点にある。
+
+Hochster はさらに、完備局所環についての二つの一様性が、それぞれ成り立てば
+正則性の問題に肯定的な答えを与えると指摘した
+(\cite[Epilogue, Questions 3, 5]{Ho94})。
+第\ref{sec:complete}節では、この二つの一様性が完備化 $\widehat R$ でどう破れるかを測る。
+また第\ref{sec:affine}節では、弱 $F$ 正則な点の集合を一本の直線上で決定し、
+同論文の第6問に素標数で答える。
+
+\begin{table}[htbp]
+\centering
+\caption{同じ構成から得られる帰結。$T=\widehat R$、$C$ は係数環を $k[t]$ に戻した環である。}
+\label{tab:applications}
+\small
+\renewcommand{\arraystretch}{1.22}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lp{25\zw}l@{}}
+\toprule
+対象 & 結論 & 本文\\
+\midrule
+$R$ & 弱 $F$ 正則だが、semi $F$ 正則、$F$ 正則、強 $F$ 正則のいずれでもない。 & 第\ref{subsec:epstein}節\\
+$R/tR$ & $t$ を零にすると強 $F$ 正則になる。 & 注意 \ref{rem:special-fibre}\\
+$\operatorname{Spec}R$ & 連接イデアル層の tight closure が準連接性を失う。 & 系 \ref{cor:sheaf}\\
+$R$, $R_t$ & $\tau_{\mathrm{fg}}(R)=R$, $\tau_b(R)=\pp$。$R_t$ では両者が一致する。 & 定理 \ref{thm:tests}\\
+$R$ & $d\ne0$ に対し、$d,I$ のテスト指数が存在するのは $d\notin\pp$ のときに限る。 & 系 \ref{cor:test-exponent}\\
+$R_\pp$ & 有限整域拡大はすべて加群として分裂するが、弱 $F$ 正則性は破れる。 & 系 \ref{cor:splinter}\\
+$R$, $T$ & $F$-signature は零。極大イデアルを根基とする $L\subsetneq N$ では $e_{\mathrm{HK}}(L)>e_{\mathrm{HK}}(N)$。 & 系 \ref{cor:signature}, \ref{cor:pt}\\
+$T$ & 局所コホモロジーの零化指数は少なくとも $q^{3/2}$ の定数倍になる。 & 定理 \ref{thm:lc}\\
+$T$ & Artin 加群の閉包に、どの有限生成部分加群でも検出できない元がある。 & 命題 \ref{prop:artin}\\
+$T$ & 標準イデアルの Koszul コホモロジーの核が安定する段は少なくとも $\sqrt q$ の定数倍になる。 & 定理 \ref{thm:koszul}, 系 \ref{cor:kernel-rate}\\
+$C$ & ある直線上で弱 $F$ 正則な点は原点だけである。 & 定理 \ref{thm:locus}\\
+$C[1/t]$ & $k=\Fp$ で $X^2$ が tight closure に入り、plus closure に入らない。 & 定理 \ref{thm:plus}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{既知の肯定結果との境界}
+
+\cite[Conjecture 1.1 直後]{AHP} によれば、次元 $4$ の excellent な $F$ 正則環は
+強 $F$ 正則である。本稿では高さ $3$ の $\pp$ で弱 $F$ 正則性が破れており、この仮定を満たさない。
+また $R$ は正規である (\cite[Theorem 3.4(c)]{HHbase})。
+正則局所環の商なので標準加群をもち、その逆の因子類を表す反標準イデアルが取れる。
+従って \cite[Theorem B]{AHP} の対偶から、反標準代数は穿孔スペクトル上の
+少なくとも一点で Noether でない。特に $R$ は $\mathbb Q$-Gorenstein でない。
+実際、反標準イデアル $H$ について $H^{(n)}=(h)$ ならば、高さ1で比較することで
+$H^{(kn+r)}=h^kH^{(r)}$ $(0\le r<n)$ となり、代数の有限生成性が従う。
+強 $F$ 正則性を仮定する同論文の予想1.4はこの議論の対象外である。
+
+定理 \ref{thm:main} の $R$ は次のように作る。$S=A[x,y,z]$, $\Delta=xyz$ とし、
+\[
+ D_x=y^3-tz^3,\quad D_y=z^3-tx^3,\quad D_z=x^3-ty^3,\qquad J_\sigma=(\sigma,D_\sigma)S\quad(\sigma\in\{x,y,z\})
+\]
+とおく。$4n$ 次の斉次多項式で $J_x^n\cap J_y^n\cap J_z^n$ に属するもの全体を $B_n$ とし、$B=\bigoplus_{n\ge0}B_n$ を $(t)+B_+$ で局所化したものが $R$ である。$\pp=B_+R$ であり、$I$ は $B$ の6個の生成元から作る (第\ref{sec:ring}節)。$B_0=A$ は離散付値環なので、体上の標準次数付き環についての結果 \cite{LS} も直接には適用されない。
+
+\begin{remark}\label{rem:geometry}
+次の見方は証明では使わない。標数が $3$ でないとき、$K$ の代数閉包上で
+$\lambda^3=t$ の3根に対応して、各辺には
+$[0:\lambda:1]$, $[1:0:\lambda]$, $[\lambda:1:0]$
+の形の3点がある。合わせて9点が座標三角形 $xyz=0$ の上にあり、
+$B[1/t]$ の次数 $n$ の成分は、$K$ 係数の $4n$ 次形式で、代数閉包に係数を拡張すると
+この9点すべてで少なくとも $n$ 位消えるものからなる。
+この構成の着想は、射影平面の9点のブローアップを扱う Ajit と Lee の予備稿 \cite{AL} から得た。
+同稿の結論は本稿では仮定しない。
+\end{remark}
+
+\subsection{証明の考え方}\label{subsec:idea}
+
+弱 $F$ 正則性と強 $F$ 正則性の違いは、量化の順序に現れる。第\ref{sec:reduction}節で、$R$ の弱 $F$ 正則性が次の条件から従うことを示す(命題 \ref{prop:criterion})。$\delta=\Delta^4\in B$ とする。任意の $\ell,M\ge1$ に対し、いくらでも大きな $q=p^e$ について、$\Fe\delta^\ell$ を $1$ に送る $B$-線形写像
+\[
+ \Phi\colon\Fe B\longrightarrow B/t^MB
+\]
+が存在する。ここで $q$ は $M$ に依存してよい。tight closure の定義に現れる元 $c$ は $\delta$ の冪に取り替えられ、$\Phi$ を使うと $w\in\ia+t^MR$ が得られる。$M$ を動かして Krull の交叉定理を使えば $w\in\ia$ となる。強 $F$ 正則性を示すには、一つの $q$ で、$R/t^MR$ ではなく $R$ 自身に値をとる写像が要る。
+
+写像 $\Phi$ は、$S$ 上の Frobenius の跡 $\Tr$ を使って $\Fe h\mapsto\Tr\bigl(\Fe(t^{q-1}Gh)\bigr)\bmod t^M$ の形に作る(第\ref{sec:frobenius}節)。値が $B$ に入るには、$G$ が $t^{Mq}$ を法として各 $J_\sigma^{q-1-3\ell}$ に属せばよい。また $\Phi(\Fe\delta^\ell)$ を単元にするには、$G\equiv\Delta^{q-1-4\ell}\pmod t$ であればよい。ところが $\Delta^{q-1-4\ell}$ は $J_\sigma^{q-1-4\ell}$ にしか属さず、冪が $\ell$ だけ足りない。そこで、$\Delta^{3L}$ を、法 $t$ で $\Delta^{3L}$ に等しく、$t^{\Gamma_H}$ を法として $J_\sigma^{3L+1}$ に属する多項式 $P_H$ で置き換える(第\ref{sec:interpolation}節)。$P_H$ の項は平面 $i+j+l=0$ の格子点で番号付けられ、$J_\sigma$ の冪への所属は、格子の各行の多項式が $D_\sigma$ のある冪で割り切れることと言い換えられる。各点は三つの方向の行に属するので条件は絡み合うが、各項に掛ける $t$ の冪(重み)をうまく選ぶと、連立一次方程式の係数行列が法 $t$ で三角になり、$A$ 上で解ける。精度 $\Gamma_H$ は $q^{3/2}$ の程度で増え、必要な $Mq$ を上回る。
+
+一方、$t$ を逆にした環 $\BK=B[1/t]$ では、すべての $q$ で $\delta X^{2q}\in I^{[q]}\BK$ が成り立つ(定理 \ref{thm:generic})。証明では、$J_\sigma$ の冪に属する形式を座標三角形の各辺に制限し、$D_\sigma$ の冪で割った二変数形式の組を調べる。この組は三つの頂点で整合条件を満たす。$X^2\notin IR_\pp$ なので、この所属は $\Fe\delta$ を $1$ に送る写像の存在と両立しない。$t$ を逆にする前の環では、$t^s\delta X^{2q}\in I^{[q]}B$ となる最小の $s$ は少なくとも $q^{3/2}$ の程度で増える(命題 \ref{prop:denominator})。法 $t^M$ では写像が作れても $R$ に値をとる写像が作れないことを、この増大が量的に表している。
+
+\subsection{記号}
+
+本稿で使う主な記号を表 \ref{tab:notation} にまとめる。$\sigma$ は $x,y,z$ のいずれかを表し、$x\to y\to z\to x$ の巡回置換を単に巡回置換と呼ぶ。
+
+\begin{table}[htbp]
+\centering
+\caption{主な記号}\label{tab:notation}
+\renewcommand{\arraystretch}{1.15}
+\small
+\begin{tabular}{lll}
+\toprule
+記号 & 意味 & 定義箇所\\
+\midrule
+$A$, $K$ & $\Fp[t]_{(t)}$, $\Fp(t)$ & 第\ref{sec:ring}節\\
+$S$, $\SK$ & $A[x,y,z]$, $K[x,y,z]$(次数は $x,y,z$ の全次数) & 第\ref{sec:ring}節\\
+$\Delta$, $D_\sigma$, $J_\sigma$ & $xyz$;\ $D_x=y^3-tz^3$ と巡回置換;\ $(\sigma,D_\sigma)$ & 第\ref{sec:ring}節\\
+$B_n$, $B$, $\BK$ & $(J_x^n\cap J_y^n\cap J_z^n)_{4n}$, $\bigoplus_nB_n$, $B[1/t]$ & 定義 \ref{def:ring}\\
+$\mm$, $R$, $\pp$ & $tB+B_+$, $B_\mm$, $B_+R$ & 定義 \ref{def:ring}\\
+$a,b,c$;\ $X,Y,Z$ & $x\Delta,y\Delta,z\Delta$;\ $X=x(z^3-tx^3+t^2y^3)$ と巡回置換 & 命題 \ref{prop:structure}\\
+$\eta$, $\delta$, $u$, $v$, $I$ & $1+t^3$, $abc$, $X-Y$, $Y-Z$, $(a,b,c,u,v)$ & 命題 \ref{prop:structure}\\
+$q$, $\Fe$, $\ia^{[q]}$, $\ia^*$ & $p^e$, Frobenius 押し出し, Frobenius 冪, tight closure & 第\ref{sec:reduction}節\\
+$T_j$, $\kappa(n)$, $g(n)$, $\mu(n)$, $\varphi(n)$ & 三角数と重みの関数 & 第\ref{subsec:weights}節\\
+$H$, $N$, $L$, $\Gamma_H$ & $N=T_{H-1}$, $L=T_H$, $\Gamma_H=3\binom H3$ & 命題 \ref{prop:PH}\\
+$\Lambda_\sigma(n)$, $w_\lambda$, $b_\lambda$ & 選ぶ格子点, その重み, 係数 & 第\ref{subsec:points}節\\
+$\Tr$ & $\Fe S\to S$, $\Fe\bigl((txyz)^{q-1}\bigr)$ の係数 & 第\ref{sec:frobenius}節\\
+$V(d,m)$, $W(d,s)$, $\rho_m$ & 一般ファイバーの形式, 辺の上の形式の組, 制限写像 & 第\ref{sec:generic}節\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{構成と検証の状況}
+
+第\ref{sec:ring}節で環 $R$ を構成し、第\ref{sec:reduction}節から第\ref{sec:frobenius}節で
+補間多項式を用いて弱 $F$ 正則性を証明する。第\ref{sec:generic}節で $\BK$ での所属を示し、
+第\ref{sec:closure}節で局所化後の tight closure を決定して定理 \ref{thm:main} を証明する。
+応用を先に読むには、系 \ref{cor:properties} で環とイデアルを確認して第\ref{sec:further}節に進めばよい。
+そこで式 \eqref{eq:witness-intro} の分母の増大と $\pp$ の不変性を証明する。
+第\ref{sec:tests}節では $R$ に値をとる写像を調べる。第\ref{sec:complete}節では完備化に移って
+分母の増大を二つの指数の下界に結びつけ、第\ref{sec:affine}節では係数環を多項式環に戻して
+アフィン直線に沿う弱正則性を調べる。
+
+定理 \ref{thm:main} と本稿の諸結果について、
+証明支援系 Lean 4 で検証した対応命題と検証範囲を付録 \ref{app:lean} に記す。
+専門家の査読は受けておらず、先取性は確定していない。
+関連する先行報告との仮定の違いは注意 \ref{rem:prior} と定理 \ref{thm:lc} の後で述べる。
+引用の定理番号は、文献表に版を明記したものについてはその版による。
+
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
+\subsection{AI の使用について}\label{sec:ai}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
+ChatGPT-6 Pro が定理 \ref{thm:main} の反例を発見した。
+GPT-6.2 と GPT-6.3 が Lean 4 による証明の形式化と原稿の執筆・改訂を担当した。
+
+\section{環 \texorpdfstring{$R$}{R} の構成}\label{sec:ring}
+
+この節を通して $p$ を素数とし、
+\[
+ A=\Fp[t]_{(t)},\qquad K=\Fp(t),\qquad S=A[x,y,z],\qquad \SK=K[x,y,z],\qquad \Delta=xyz
+\]
+とおく。$S$ と $\SK$ は $x,y,z$ の全次数で次数付けし、$A$ と $K$ は次数 $0$ にあるとする。次数 $d$ の斉次成分を $S_d$, $(\SK)_d$ と書く。$D_\sigma$ と $J_\sigma$ は序論のとおりとする。巡回置換は $D_x\to D_y\to D_z$, $J_x\to J_y\to J_z$ と移す。
+
+\begin{definition}\label{def:ring}
+$n\ge0$ に対して $B_n=J_x^n\cap J_y^n\cap J_z^n\cap S_{4n}$ とおき、
+\[
+ B=\bigoplus_{n\ge0}B_n,\qquad \mm=tB+B_+,\qquad R=B_\mm,\qquad \pp=B_+R,\qquad \BK=B[1/t]
+\]
+と定める。ここで $B_+=\bigoplus_{n\ge1}B_n$ である。
+\end{definition}
+
+$B_nB_m\subset B_{n+m}$ なので、$B$ は $S$ の $A$-部分代数であり、$B_n$ を次数 $n$ の成分とする次数付き環である。$B/B_+=A$, $B/\mm=\Fp$ なので、$B_+$ は素イデアル、$\mm$ は極大イデアルである。
+
+\begin{lemma}\label{lem:monic}
+$n\ge0$ とし、$f\in S$ を $f=\sum_\alpha x^\alpha f_\alpha$ $(f_\alpha\in A[y,z])$ と書く。$f\in J_x^n$ であるための必要十分条件は、$\alpha<n$ を満たすすべての $\alpha$ で $f_\alpha$ が $D_x^{n-\alpha}$ で割り切れることである。したがって $S/J_x^n$ は自由 $A$-加群であり、$\alpha<n$, $\beta<3(n-\alpha)$ を満たす単項式 $x^\alpha y^\beta z^\gamma$ の像が基底をなす。$\SK$ についても同じことが成り立つ。
+\end{lemma}
+
+\begin{proof}
+$J_x^n$ は $x^\alpha D_x^{n-\alpha}$ $(0\le\alpha\le n)$ で生成される。$f=\sum_{\alpha'<n}x^{\alpha'}D_x^{n-\alpha'}g_{\alpha'}+x^ng$ $(g_{\alpha'}\in S)$ と書くと、$\alpha<n$ のとき $x^\alpha$ の係数は $D_x^{n-\alpha'}$ $(\alpha'\le\alpha)$ の倍元の和なので、$D_x^{n-\alpha}$ で割り切れる。逆は明らかである。$D_x$ は $y$ について次数 $3$ のモニック多項式なので、$D_x^{n-\alpha}$ による割り算の余りは $y$ について次数 $3(n-\alpha)$ 未満の多項式として一意に定まる。これから基底についての主張が従う。
+\end{proof}
+
+\begin{lemma}\label{lem:split}
+$n\ge0$ とする。列
+\begin{equation}\label{eq:split}
+ 0\longrightarrow B_n\longrightarrow S_{4n}\longrightarrow\bigoplus_{\sigma\in\{x,y,z\}}(S/J_\sigma^n)_{4n}\longrightarrow0
+\end{equation}
+は完全であり、$A$ 上分裂する。$B_n$ は階数 $(7n^2+3n+2)/2$ の自由 $A$-加群である。さらに、$M\ge1$ に対して次が成り立つ。
+\begin{enumerate}
+\item $f\in S_{4n}$ がすべての $\sigma$ で $f\in J_\sigma^n+t^MS$ を満たせば、$f\in B_n+t^MS_{4n}$ である。
+\item $B_n\cap t^MS=t^MB_n$ である。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+核が $B_n$ であることは定義による。右端の写像が全射であることを示す。両辺は有限生成自由 $A$-加群なので、中山の補題により、法 $t$ で全射であればよい。法 $t$ では $D_x\equiv y^3$ であり、補題 \ref{lem:monic} の基底は、$J_x^n$ に属さない単項式全体に等しく、写像は単項式の座標への射影になる。$\alpha+\beta+\gamma=4n$ のとき、条件 $\beta<3(n-\alpha)$ は $\gamma>n+2\alpha$ と同値である。よって三つの剰余の基底をなす単項式は、それぞれ
+\[
+ \alpha<n,\ \gamma>n+2\alpha;\qquad
+ \beta<n,\ \alpha>n+2\beta;\qquad
+ \gamma<n,\ \beta>n+2\gamma
+\]
+を満たす。最初の二つを同時に満たすと $\alpha<n<\alpha$ となるので、これらは互いに交わらない。したがって、各基底元を単項式一つで同時に実現でき、法 $t$ で全射である。右辺は自由なので列は分裂する。
+
+$S/J_x^n$ の $4n$ 次の基底の個数は $\sum_{\alpha<n}3(n-\alpha)=3n(n+1)/2$ である($\alpha+\beta\le3n-2\alpha-1<4n$ なので $z$ の指数は負にならない)。よって
+\[
+ \rank_AB_n=\binom{4n+2}2-\frac{9n(n+1)}2=\frac{7n^2+3n+2}2.
+\]
+
+(1) $f$ の右辺での像は $t^M\bigl(\bigoplus_\sigma(S/J_\sigma^n)_{4n}\bigr)$ に属する。全射性により、それは $t^Mf'$ $(f'\in S_{4n})$ の像に等しく、$f-t^Mf'\in B_n$ となる。
+
+(2) 分裂により $S_{4n}=B_n\oplus C$ と書ける。$b=t^Ms\in B_n$ $(s\in S_{4n})$ ならば、$s$ の $C$ 成分 $s_C$ は $t^Ms_C=0$ を満たし、$C$ は捩れをもたないので $s_C=0$ である。よって $b\in t^MB_n$ である。
+\end{proof}
+
+次の6個の4次式を考える。
+\begin{equation}\label{eq:generators}
+\begin{gathered}
+ a=x\Delta,\qquad b=y\Delta,\qquad c=z\Delta,\\
+ X=x(z^3-tx^3+t^2y^3),\qquad Y=y(x^3-ty^3+t^2z^3),\qquad Z=z(y^3-tz^3+t^2x^3).
+\end{gathered}
+\end{equation}
+巡回置換は $a\to b\to c$, $X\to Y\to Z$ と移す。$\eta=1+t^3\in A^\times$ とおく。
+
+\begin{proposition}\label{prop:structure}
+\eqref{eq:generators} の6元について次が成り立つ。
+\begin{enumerate}
+\item $a,b,c,X,Y,Z\in B_1$ であり、次の関係式が成り立つ。
+\begin{gather}
+ Za+tXc=\eta b^2,\qquad Xb+tYa=\eta c^2,\qquad Yc+tZb=\eta a^2,\label{eq:quadratic}\\
+ XYZ+t(X^2a+Y^2b+Z^2c)=\eta^2abc.\label{eq:cubic}
+\end{gather}
+\item $\mathcal E=\{1,a,b,c,ab,bc,ca\}$ とする。各 $n\ge0$ に対し、$e\in\mathcal E$ と $X,Y,Z$ の単項式 $X^iY^jZ^l$ の積で、次数 $\deg e+i+j+l$ が $n$ のもの全体は、$B_n$ の $A$-基底をなす。
+\item $B$ は $A$-代数として $a,b,c,X,Y,Z$ で生成され、その関係式のイデアルは \eqref{eq:quadratic}, \eqref{eq:cubic} の4本で生成される。
+\item $X,Y,Z$ は $A$ 上代数的に独立であり、$B$ は $A[X,Y,Z]$ 上の自由加群で、$\mathcal E$ を基底にもつ。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $a,b,c$ は $x,y,z$ のすべてで割り切れるので、各 $J_\sigma$ に属する。$X$ は $x$ で割り切れるので $J_x$ に属する。また $X\equiv xD_y\pmod y$, $X\equiv-txD_z\pmod z$ なので、$X\in J_y\cap J_z$ である。巡回置換により $Y,Z$ も同様である。
+
+$Za+tXc=x^2yz^2\bigl((y^3-tz^3+t^2x^3)+t(z^3-tx^3+t^2y^3)\bigr)=(1+t^3)x^2y^4z^2=\eta b^2$ である。残りの二つの2次式は巡回置換で得られる。3次式を示す。
+\[
+ \Theta=\begin{pmatrix}Z&-\eta b&tX\\ tY&X&-\eta c\\ -\eta a&tZ&Y\end{pmatrix}
+\]
+とおくと、\eqref{eq:quadratic} は $\Theta\,(a,b,c)^{\mathrm T}=0$ を意味する。$B$ は整域で $a\ne0$ なので $\det\Theta=0$ である。展開すると
+\[
+ \det\Theta=(1+t^3)XYZ+t\eta(X^2a+Y^2b+Z^2c)-\eta^3abc
+ =\eta\bigl(XYZ+t(X^2a+Y^2b+Z^2c)-\eta^2abc\bigr)
+\]
+となり、\eqref{eq:cubic} を得る。
+
+(2) 挙げた元の個数は
+\[
+ \binom{n+2}2+3\binom{n+1}2+3\binom n2=\frac{7n^2+3n+2}2=\rank_AB_n
+\]
+である。補題 \ref{lem:split} により $B_n/tB_n\to S_{4n}/tS_{4n}$ は単射なので、これらの元の法 $t$ での像が $\Fp$ 上一次独立であることを示せば、中山の補題により $B_n$ の基底になる。法 $t$ では
+\[
+ X\equiv xz^3,\quad Y\equiv x^3y,\quad Z\equiv y^3z,\quad a=x^2yz,\quad b=xy^2z,\quad c=xyz^2
+\]
+であり、挙げた元はすべて単項式になる。単項式 $x^\alpha y^\beta z^\gamma$ $(\alpha+\beta+\gamma=4n)$ に整数 $3\alpha+\beta-3n$ を対応させると、これは積について加法的であり、$X,Z$ では $0$、$Y$ では $7$、$a,b,c$ ではそれぞれ $4,2,1$ になる。よって $1,a,b,c,ab,bc,ca$ に対する値を $7$ で割った余りは $0,4,2,1,6,3,5$ であり、すべて異なる。したがって $e$ が異なれば単項式も異なる。また、$xz^3,x^3y,y^3z$ の指数ベクトル $(1,0,3),(3,1,0),(0,3,1)$ を並べた行列式は $28\ne0$ なので、$e$ が同じで $(i,j,l)$ が異なれば単項式も異なる。
+
+(3) (2) により $B$ は6元で生成される。$\mathcal Q$ を6変数多項式環を4本の関係式で割った環とする。$a^2,b^2,c^2$ を含む単項式は \eqref{eq:quadratic} で書き換えると $a,b,c$ についての次数が1下がり、$abc$ を含む単項式は \eqref{eq:cubic} で書き換えると2以上下がる。よって $\mathcal Q$ の次数 $n$ の成分は (2) の元で張られる。それらの $B_n$ での像は基底なので、$\mathcal Q\to B$ は同型である。
+
+(4) (2) から直ちに従う。
+\end{proof}
+
+\begin{corollary}\label{cor:properties}
+$\delta=abc=\Delta^4$, $u=X-Y$, $v=Y-Z$, $I=(a,b,c,u,v)B$ とおく。
+\begin{enumerate}
+\item $B/I\cong A[X]/(X^3)$ であり、これは局所環である。したがって $R/IR\cong A[X]/(X^3)$ である。また $E=\BK$, $R[1/t]$, $R_\pp$ のいずれに対しても $E/IE\cong K[X]/(X^3)$ である。
+\item $B[1/\delta]=A[a^{\pm1},b^{\pm1},c^{\pm1}]$ である。
+\item $R$ は $\Fp$ 上本質的有限型の Noether 局所整域であり、$F$ 有限、excellent、Cohen--Macaulay である。$\dim R=4$, $\dim R_\pp=3$ であり、$R$ の埋め込み次元は $7$ である。また $t\notin\pp$ である。
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) 関係式で $a=b=c=0$ とおくと、\eqref{eq:quadratic} は自明になり、\eqref{eq:cubic} は $XYZ=0$ になる。よって $B/(a,b,c)=A[X,Y,Z]/(XYZ)$ であり、さらに $X=Y=Z$ とおいて $B/I=A[X]/(X^3)$ を得る。$X$ は冪零なので、これは極大イデアル $(t,X)$ をもつ局所環であり、$\mm$ の像は $(t,X)$ である。よって $R/IR=(B/I)_\mm=B/I$ となる。$t$ を逆にすると $K[X]/(X^3)$ になる。$\pp$ の像は素イデアル $(X)$ であり、$(X)$ の外の元は $A$ の $0$ でない元を定数項にもつので、$(X)$ で局所化しても $K[X]/(X^3)$ になる。
+
+(2) $\delta=\Delta^4$ なので $B[1/\delta]\subset S[1/\Delta]$ である。$B[1/\delta]$ の元の次数は $4$ の倍数だから、$B[1/\delta]$ は $A$ 上の Laurent 単項式 $x^\alpha y^\beta z^\gamma$ $(\alpha+\beta+\gamma\in4\mathbb Z)$ で張られる環に含まれる。$a,b,c$ の指数ベクトル $(2,1,1),(1,2,1),(1,1,2)$ を並べた行列式は $4$ であり、指数の和が $4$ の倍数である格子も $\mathbb Z^3$ の中で指数 $4$ をもつ。よって二つの格子は一致し、その Laurent 単項式は $a,b,c$ の Laurent 単項式である。逆に $a^{-1}=bc/\delta$ などから $A[a^{\pm1},b^{\pm1},c^{\pm1}]\subset B[1/\delta]$ である。
+
+(3) $B$ は $A$ 上有限生成な整域なので、$R$ は $\Fp$ 上本質的有限型の Noether 局所整域である。$\Fp$ 上有限型の環とその局所化は $F$ 有限かつ excellent である(\cite[Tag 07QU, Tag 07QW]{Stacks}; Kunz \cite[Theorem 2.5]{Kunz} も参照)。命題 \ref{prop:structure}(4) により、$B$ は正則環 $A[X,Y,Z]$ 上の有限自由加群なので Cohen--Macaulay であり、$A[X,Y,Z]\subset B$ は整かつ平坦である。よって上昇定理と下降定理が成り立ち、$B$ の素イデアルの高さは $A[X,Y,Z]$ への制限の高さに等しい。$\mm$ の制限は $(t,X,Y,Z)$、$B_+$ の制限は $(X,Y,Z)$ なので、$\dim R=4$, $\dim R_\pp=3$ である。$B_+\cap A=0$ なので $t\notin\pp$ である。最後に、$R$ は7変数多項式環 $\Fp[t,a,b,c,X,Y,Z]$ の $(t,a,b,c,X,Y,Z)$ での局所化を4本の関係式で割ったものであり、関係式はすべてこの極大イデアルの2乗に属する。よって埋め込み次元は $7$ である。
+\end{proof}
+
+\begin{remark}\label{rem:special-fibre}
+この注意も以下の証明では使わない。補題 \ref{lem:split} と法 $t$ での計算から、$B/tB$ は、単項式 $x^\alpha y^\beta z^\gamma$ であって
+\[
+ \alpha+\beta+\gamma=4n,\qquad 3\alpha+\beta\ge3n,\quad 3\beta+\gamma\ge3n,\quad 3\gamma+\alpha\ge3n\qquad(n\ge0)
+\]
+を満たすもので張られる $\Fp[x,y,z]$ の部分環 $D$ に同型である。これは有理多面錐と
+格子の共通部分からなる正規なアフィン半群環である。ここでは強 $F$ 正則性を直接示す。
+
+$0\ne f\in D$ から係数の非零な単項式を一つ選び、その指数を
+$a=(a_1,a_2,a_3)$、全次数を $|a|=4n$ とする。$q=p^e$ を、$3|a|$ と
+$f$ のどの単項式の各変数の指数よりも大きく取る。まず $\Fe D$ の元から、
+全次数が $4n$ と法 $4q$ で合同な項だけを残す。次に、指数が $qb+a$ の項の係数を
+指数 $b$ の項に移し、他を零にする Frobenius 基底の係数射影を行う。
+$D$ の単項式は全次数が $4$ の倍数なので、最初の選別は $D$ の元の $q$ 乗による
+積と可換であり、合成は $D$-線形である。
+
+残った指数 $qb+a$ に対し、次数の合同式から $|b|=4m$ と書ける。
+上の不等式を $qb+a$ に適用すると、巡回する各添字 $i$ について
+\[
+ q(3b_i+b_{i+1}-3m)\ \ge\ 3n-(3a_i+a_{i+1})\ >\ -q
+\]
+となる。左辺は $q$ の倍数なので $3b_i+b_{i+1}\ge3m$ となり、射影の値は $D$ に入る。
+$f$ からこの射影で残るのは選んだ一項だけなので、非零係数の逆数を掛ければ
+$\Fe f$ は $1$ に移る。これで $B/tB$ は強 $F$ 正則である。
+$R/tR$ は $B/tB$ の頂点での局所化なので強 $F$ 正則であるが、$R$ 自身は強 $F$ 正則でない。
+半群環の一般論については \cite{Ho72,HH89}、$F$ 正則性が変形で保たれない例については
+\cite{Si} を参照されたい。
+\end{remark}
+
+\section{弱 \texorpdfstring{$F$}{F} 正則性の帰着}\label{sec:reduction}
+
+この節では、$E$ を標数 $p$ の Noether 整域とし、$q=p^e$ とする。$\Fe E$ は序論のとおりとし、$\Fe E$ が有限生成 $E$-加群であるとき $E$ は \term{$F$ 有限}であるという。次の性質を断りなく使う。
+\begin{enumerate}
+\item $E$-線形写像 $\psi\colon\Fe E\to E'$ と $f,h\in E$ に対して $\psi\bigl(\Fe(f^qh)\bigr)=f\,\psi(\Fe h)$ である。したがって $\psi\bigl(\Fe(\ia^{[q]})\bigr)\subset\ia E'$ である。
+\item 積閉集合 $W\subset E$ に対して、$W^{-1}(\Fe E)\cong\Fe(W^{-1}E)$ である。対応は $s^{-1}\cdot\Fe h\mapsto\Fe(h/s^q)$ で与えられる。
+\item $w\in\ia^*$ ならば、局所化 $W^{-1}E$ で $w\in(\ia W^{-1}E)^*$ である。
+\end{enumerate}
+
+\begin{lemma}\label{lem:delta}
+$E$ を $B$ の局所化とし、$\ia\subset E$ をイデアル、$w\in\ia^*$ とする。このとき、ある $\ell\ge1$ と $q_0$ があり、$q\ge q_0$ を満たすすべての $q$ で $\delta^\ell w^q\in\ia^{[q]}$ となる。
+\end{lemma}
+
+\begin{proof}
+$0\ne c_0\in E$ と $q_0$ を、$q\ge q_0$ で $c_0w^q\in\ia^{[q]}$ となるように取る。系 \ref{cor:properties}(2) により $B[1/\delta]$ は多項式環 $P=\Fp[t,a,b,c]$ の局所化であり、$E[1/\delta]$ も $P$ の局所化 $W^{-1}P$ である。$c_0=f/s$ $(0\ne f\in P,\ s\in W)$ と書き、$f$ に現れる各変数の指数より大きな $q'=p^{e'}$ を取る。$\Fp$ は完全体なので、$F^{e'}_*P$ は、各変数の指数が $q'$ 未満の単項式 $\nu$ についての $F^{e'}_*\nu$ を基底とする自由 $P$-加群である。$f$ に係数 $\kappa_0\ne0$ で現れる単項式 $\nu_0$ を一つ選び、$F^{e'}_*\nu_0$ の係数を取って $\kappa_0$ で割る射影を $\pi\colon F^{e'}_*P\to P$ とすると、$\pi(F^{e'}_*f)=1$ である。$\pi$ を局所化し、$\psi_0(F^{e'}_*h)=\pi(F^{e'}_*(sh))$ と定めると、$\psi_0\colon F^{e'}_*E[1/\delta]\to E[1/\delta]$ は線形で $\psi_0(F^{e'}_*c_0)=1$ を満たす。
+
+$E$ は $F$ 有限なので $F^{e'}_*E$ は有限表示であり、
+\[
+ \Hom_{E[1/\delta]}\bigl(F^{e'}_*E[1/\delta],E[1/\delta]\bigr)=\Hom_E(F^{e'}_*E,E)[1/\delta]
+\]
+が成り立つ。よって、ある $\ell\ge1$ と $\psi\in\Hom_E(F^{e'}_*E,E)$ で $\psi=\delta^\ell\psi_0$ となるものがある。$q\ge q_0$ のとき $c_0w^{q'q}\in\ia^{[q'q]}$ に $\psi$ を施すと、左辺は $\psi\bigl(F^{e'}_*(c_0(w^q)^{q'})\bigr)=w^q\delta^\ell$ になり、右辺は $\ia^{[q]}$ に入る。
+\end{proof}
+
+\begin{proposition}\label{prop:criterion}
+任意の $\ell,M\ge1$ と $q_0$ に対して、$q=p^e\ge q_0$ と $B$-線形写像 $\Phi\colon\Fe B\to B/t^MB$ で $\Phi(\Fe\delta^\ell)=1$ となるものが存在すると仮定する。このとき $R$ は弱 $F$ 正則である。
+\end{proposition}
+
+\begin{proof}
+$\ia\subset R$ をイデアル、$w\in\ia^*$ とする。補題 \ref{lem:delta} により $\ell$ と $q_0$ を取る。$M\ge1$ を任意に固定し、仮定の $q\ge q_0$ と $\Phi$ を取る。$\Phi$ を $\mm$ で局所化すると、$R$-線形写像 $\Phi_\mm\colon\Fe R\to R/t^MR$ で $\Phi_\mm(\Fe\delta^\ell)=1$ となるものを得る。$\delta^\ell w^q\in\ia^{[q]}$ に $\Phi_\mm$ を施すと、$w\in\ia+t^MR$ を得る。$M$ は任意で、$t$ は $R$ の極大イデアルに属するので、$R/\ia$ に Krull の交叉定理を使うと $w\in\ia$ となる。
+\end{proof}
+
+\begin{remark}
+命題 \ref{prop:criterion} では $q$ が $M$ に依存してよい。$\delta\in\pp$ なので、命題 \ref{prop:p-compatible} により、$R$ では $\Fe\delta^\ell$ を $1$ に送る $R$ 値の写像は存在しない。第\ref{sec:frobenius}節の構成でも、$Mq\le\Gamma_H$ となるように $q$ を $M$ に応じて大きく取る。
+\end{remark}
+
+\section{補間多項式}\label{sec:interpolation}
+
+\subsection{目標}
+
+$j\ge0$ に対して三角数を $T_j=j(j+1)/2$ と書く。この節の目標は次の命題である。
+
+\begin{proposition}\label{prop:PH}
+$H\ge1$ を整数とし、$N=T_{H-1}$, $L=T_H$, $\Gamma_H=3\binom H3$ とおく。$S$ の $9L$ 次斉次元 $P_H$ であって、
+\begin{equation}\label{eq:PH}
+ P_H\equiv\Delta^{3L}\pmod{tS},\qquad P_H\in J_\sigma^{3L+1}+t^{\Gamma_H}S\quad(\sigma=x,y,z)
+\end{equation}
+を満たすものが存在する。
+\end{proposition}
+
+$\Delta^{3L}$ は各 $J_\sigma^{3L}$ に属するが、$x^{3L}$ の係数 $(yz)^{3L}$ が $D_x$ で割り切れないので $J_x^{3L+1}$ には属さない(補題 \ref{lem:monic})。$P_H$ は、$\Delta^{3L}$ に $t$ の倍元を加えて、この不足を $t^{\Gamma_H}$ を法として補うものである。$L$ は $H$ の2次式、$\Gamma_H$ は $H$ の3次式であり、この差が第\ref{sec:frobenius}節で任意の精度を生む。
+
+$P_H$ は、整数 $i,j,l$ $(i+j+l=0)$ についての
+\[
+ x^{3L+3i}y^{3L+3j}z^{3L+3l}=\Delta^{3L}\cdot x^{3i}y^{3j}z^{3l}
+\]
+の $A$-係数の一次結合として探す。$J_x^{3L+1}$ への所属は、補題 \ref{lem:monic} により、$x$ の指数 $3L+3i$ を固定した部分(格子の一つの「行」)ごとに、$D_x$ のある冪で割り切れることと言い換えられる。
+
+\Needspace{8\baselineskip}
+\subsection{重み}\label{subsec:weights}
+
+$n\ge0$ に対して、$T_{\kappa-1}\le n<T_\kappa$ を満たす正の整数 $\kappa=\kappa(n)$ と、$r=r(n)=n-T_{\kappa-1}$ $(0\le r<\kappa)$ を取り、
+\[
+ g(n)=3\binom\kappa3+\Bigl\lfloor\frac{3r(\kappa-1)}2\Bigr\rfloor,\qquad
+ \mu(n)=g(n)+2n,\qquad
+ \varphi(n)=g(n)+3n
+\]
+とおく。$n\le10$ での値は次のとおりである。
+\[
+\renewcommand{\arraystretch}{1.1}
+\begin{array}{c|ccccccccccc}
+ n&0&1&2&3&4&5&6&7&8&9&10\\ \hline
+ \kappa(n)&1&2&2&3&3&3&4&4&4&4&5\\
+ g(n)&0&0&1&3&6&9&12&16&21&25&30\\
+ \mu(n)&0&2&5&9&14&19&24&30&37&43&50
+\end{array}
+\]
+
+\begin{lemma}\label{lem:weights}
+関数 $g$, $\varphi$ は次を満たす。
+\begin{enumerate}
+\item $g$ は広義単調増加であり、$g(T_{H-1})=\Gamma_H$ である。
+\item $n\ge0$, $\kappa=\kappa(n)$ に対して
+\begin{equation}\label{eq:gamma-phi}
+ g(n+\kappa)\le\varphi(n)<g(n+\kappa+1).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $\kappa$ を固定すると、$g$ は $r$ について広義単調増加である。$g$ の式で $r=\kappa$ とおくと $3\binom\kappa3+3\binom\kappa2=3\binom{\kappa+1}3$ となり、次の区間の初項 $g(T_\kappa)$ に等しい。よって $g$ は全体で広義単調増加である。$\kappa(T_{H-1})=H$, $r=0$ から $g(T_{H-1})=3\binom H3$ である。
+
+(2) $n=T_{\kappa-1}+r$ とする。$n+\kappa=T_\kappa+r$, $n+\kappa+1=T_\kappa+r+1$ であり、$r+1\le\kappa$ なので、どちらも $\kappa(\cdot)=\kappa+1$ の区間にある。$3\binom{\kappa+1}3-3\binom\kappa3=3T_{\kappa-1}$ を使うと、三つの値から $3\binom{\kappa+1}3$ を引いたものはそれぞれ
+\[
+ \Bigl\lfloor\frac{3r\kappa}2\Bigr\rfloor,\qquad
+ \Bigl\lfloor\frac{3r(\kappa-1)}2\Bigr\rfloor+3r=\Bigl\lfloor\frac{3r(\kappa+1)}2\Bigr\rfloor,\qquad
+ \Bigl\lfloor\frac{3(r+1)\kappa}2\Bigr\rfloor
+\]
+になる。最初の不等式は明らかである。後の二つの床を取る前の差は $3(\kappa-r)/2\ge3/2>1$ なので、2番目の不等式も成り立つ。
+\end{proof}
+
+\subsection{格子の行と選ぶ点}\label{subsec:points}
+
+$\Pi=\{(i,j,l)\in\mathbb Z^3:i+j+l=0\}$ とする。$n\ge0$ に対して、$\Pi$ の部分集合
+\[
+ \{i=-n\},\qquad \{j=-n\},\qquad \{l=-n\}
+\]
+をそれぞれ $x$ 方向、$y$ 方向、$z$ 方向の\term{第 $n$ 行}と呼ぶ。行の点の\term{座標}は、$x$ 方向では $j$、$y$ 方向では $l$、$z$ 方向では $i$ とする。写像 $\tau(i,j,l)=(l,i,j)$ は、$x$ 方向の第 $n$ 行を座標を保って $y$ 方向の第 $n$ 行に移し、$y$ 方向を $z$ 方向に、$z$ 方向を $x$ 方向に移す。これは変数の巡回置換に対応する。
+
+\begin{definition}\label{def:points}
+$\sigma$ 方向の第 $n$ 行の点で、座標 $s$ が
+\[
+ -n-\kappa(n)\le s\le2n-\kappa(n)
+\]
+を満たすもの全体を $\Lambda_\sigma(n)$ とし、$\lambda\in\Lambda_\sigma(n)$ の\term{重み}を $w_\lambda=\mu(n)-s$ と定める。$\Lambda_\sigma(n)$ は $3n+1$ 点からなる。$H\ge1$ を固定し、
+\[
+ \Lambda=\bigcup_{\sigma\in\{x,y,z\}}\ \bigcup_{0\le n\le N}\Lambda_\sigma(n)
+\]
+とおく。原点を $O$ と書き、$w_O=0$ とする。
+\end{definition}
+
+たとえば $\Lambda_x(0)=\{(0,-1,1)\}$ でその重みは $1$ であり、$\Lambda_x(1)$ は $(-1,s,1-s)$ $(s=-3,\dots,0)$ の4点で、重みは $5,4,3,2$ である(図 \ref{fig:lattice})。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.42]
+\foreach \i in {-6,...,6}{
+ \foreach \j in {-6,...,6}{
+  \pgfmathtruncatemacro{\l}{-\i-\j}
+  \ifnum\l<7 \ifnum\l>-7
+   \fill[black!22] ({0.866*(\l-\j)},{1.5*\i}) circle (1.5pt);
+  \fi\fi
+ }}
+\fill[black] (0,0) circle (3.2pt);
+\node[font=\scriptsize,anchor=south] at (0,0.15) {$0$};
+\foreach \i/\j/\l/\w in {0/-1/1/1, -1/-3/4/5, -1/-2/3/4, -1/-1/2/3, -1/0/1/2, -2/-4/6/9, -2/-3/5/8, -2/-2/4/7, -2/-1/3/6, -2/0/2/5, -2/1/1/4, -2/2/0/3}{
+ \fill[blue!70!black] ({0.866*(\l-\j)},{1.5*\i}) circle (3.2pt);
+ \node[font=\scriptsize,blue!70!black,anchor=north] at ({0.866*(\l-\j)},{1.5*\i-0.12}) {$\w$};}
+\foreach \i/\j/\l/\w in {1/0/-1/1, 4/-1/-3/5, 3/-1/-2/4, 2/-1/-1/3, 1/-1/0/2, 6/-2/-4/9, 5/-2/-3/8, 4/-2/-2/7, 3/-2/-1/6, 2/-2/0/5, 1/-2/1/4, 0/-2/2/3}{
+ \fill[red!75!black] ({0.866*(\l-\j)},{1.5*\i}) circle (3.2pt);
+ \node[font=\scriptsize,red!75!black,anchor=west] at ({0.866*(\l-\j)+0.12},{1.5*\i}) {$\w$};}
+\foreach \i/\j/\l/\w in {-1/1/0/1, -3/4/-1/5, -2/3/-1/4, -1/2/-1/3, 0/1/-1/2, -4/6/-2/9, -3/5/-2/8, -2/4/-2/7, -1/3/-2/6, 0/2/-2/5, 1/1/-2/4, 2/0/-2/3}{
+ \fill[green!45!black] ({0.866*(\l-\j)},{1.5*\i}) circle (3.2pt);
+ \node[font=\scriptsize,green!45!black,anchor=east] at ({0.866*(\l-\j)-0.12},{1.5*\i}) {$\w$};}
+\end{tikzpicture}
+\caption{$n=0,1,2$ の $\Lambda_\sigma(n)$。点 $(i,j,l)$ を平面上の $\bigl(\tfrac{\sqrt3}2(l-j),\tfrac32i\bigr)$ に置いた。青は $x$ 方向、赤は $y$ 方向、緑は $z$ 方向で選んだ点、黒は原点であり、数字は重みである。$x$ 方向の第 $n$ 行は原点から $n$ 段下の水平な直線になる。}\label{fig:lattice}
+\end{figure}
+
+\begin{lemma}\label{lem:rows}
+$0\le n\le N$ とし、$\lambda\in\Lambda_x(n)$ の座標を $s$ とする。
+\begin{enumerate}
+\item $w_\lambda\ge g(n)+\kappa(n)\ge1$ であり、$\lambda$ の三つの成分はどれも $-L$ 以上である。
+\item $\lambda$ が $y$ 方向の第 $m$ 行 $(m\ge0)$ に属するのは $s=-m$ のときに限る。このとき $m\le n+\kappa(n)$ であり、その行での $\lambda$ の座標は $n+m$ で、
+\[
+ w_\lambda+(n+m)-\mu(m)=\varphi(n)-g(m)\ge0
+\]
+が成り立つ。等号は $m>n$ のときにしか成り立たない。
+\item $\lambda$ が $z$ 方向の第 $m$ 行 $(m\ge0)$ に属するのは $s=n+m$ のときに限る。このとき、その行での $\lambda$ の座標は $-n$ で、
+\[
+ w_\lambda+(-n)-\mu(m)=g(n)-\varphi(m)>0
+\]
+が成り立つ。
+\end{enumerate}
+$\tau$ で移せば、$\Lambda_y(n)$, $\Lambda_z(n)$ についても同じことが成り立つ。まとめると、$\lambda\in\Lambda_\sigma(n)$ が別の方向 $\sigma'$ の第 $m$ 行に座標 $s'$ で属するとき、
+\begin{equation}\label{eq:row-comparison}
+ w_\lambda+s'-\mu(m)\ge0,\qquad\text{等号は }m>n\text{ のときに限る}
+\end{equation}
+である。
+\end{lemma}
+
+\begin{proof}
+$\lambda=(-n,s,n-s)$ である。
+
+(1) $s\le2n-\kappa(n)$ より $w_\lambda=\mu(n)-s\ge g(n)+\kappa(n)$ である。$n\le N$ なので $\kappa(n)\le\kappa(N)=H$ であり、$-n\ge-N>-L$, $s\ge-N-H=-L$, $n-s\ge\kappa(n)-n\ge1-N>-L$ である。
+
+(2) $\lambda$ の $j$ 成分は $s$ なので、最初の主張は定義から明らかである。$-m=s\ge-n-\kappa(n)$ より $m\le n+\kappa(n)$ であり、$y$ 方向の座標は $l=n-s=n+m$ である。$w_\lambda+n+m-\mu(m)=\mu(n)+n+2m-g(m)-2m=\varphi(n)-g(m)$ であり、補題 \ref{lem:weights} により $g(m)\le g(n+\kappa(n))\le\varphi(n)$ である。$m\le n$ と仮定する。$n=0$ ならば $\Lambda_x(0)$ の点の座標は $-1$ だけなので $m=1$ となり矛盾する。よって $n\ge1$ であり、$\varphi(n)-g(m)\ge\varphi(n)-g(n)=3n>0$ となる。
+
+(3) $\lambda$ の $l$ 成分は $n-s$ なので、最初の主張は明らかであり、$z$ 方向の座標は $i=-n$ である。$n+m=s\le2n-\kappa(n)$ より $m\le n-\kappa(n)$ である。$n=T_{\kappa-1}+r$ $(\kappa=\kappa(n),\ r<\kappa)$ と書くと $m\le T_{\kappa-1}+r-\kappa<T_{\kappa-1}$ なので、$\kappa(m)\le\kappa-1$ であり、$m+\kappa(m)+1\le n$ となる。補題 \ref{lem:weights} により $\varphi(m)<g(m+\kappa(m)+1)\le g(n)$ である。一方 $w_\lambda-n-\mu(m)=\mu(n)-2n-m-\mu(m)=g(n)-g(m)-3m=g(n)-\varphi(m)$ である。
+\end{proof}
+
+\begin{corollary}\label{cor:disjoint}
+集合 $\Lambda_\sigma(n)$ $(\sigma\in\{x,y,z\},\ 0\le n\le N)$ は互いに交わらず、原点を含まない。
+\end{corollary}
+
+\begin{proof}
+同じ方向の異なる行は交わらない。$\lambda\in\Lambda_\sigma(n)\cap\Lambda_{\sigma'}(m)$ $(\sigma\ne\sigma')$ とし、$\lambda$ の $\sigma'$ 方向の座標を $s'$、$\sigma$ 方向の座標を $s$ とする。$\Lambda_{\sigma'}(m)$ での重みは $\mu(m)-s'$ なので、\eqref{eq:row-comparison} は $\mu(n)-s\ge\mu(m)-s'$ を意味する。役割を入れ替えると逆向きの不等式も成り立つので等号であり、\eqref{eq:row-comparison} から $m>n$ かつ $n>m$ となって矛盾する。原点は各方向の第 $0$ 行に座標 $0$ で属するが、$\Lambda_\sigma(0)$ の点の座標は $-1$ である。
+\end{proof}
+
+\subsection{連立一次方程式}
+
+$\sigma$ 方向の第 $n$ 行 $(0\le n\le N)$ に属する $\lambda\in\Lambda\cup\{O\}$ について、その行での座標を $s_\lambda$ とし、
+\[
+ \epsilon_{\sigma,n}(\lambda)=w_\lambda+s_\lambda-\mu(n)
+\]
+とおく。$\lambda\in\Lambda_\sigma(n)$ のとき $\epsilon_{\sigma,n}(\lambda)=0$、$\lambda=O$ のとき($n=0$ で)$\epsilon_{\sigma,0}(O)=0$ であり、それ以外の $\lambda$ では \eqref{eq:row-comparison} により $\epsilon_{\sigma,n}(\lambda)\ge0$ である。また補題 \ref{lem:rows}(1) により $L+s_\lambda\ge0$ である。未知数 $b_\lambda\in A$ $(\lambda\in\Lambda)$ と $b_O=1$ に対し、次の連立一次方程式を考える。
+\begin{equation}\label{eq:system}
+ \sum_{\lambda}\binom{L+s_\lambda}h\,t^{\epsilon_{\sigma,n}(\lambda)}\,b_\lambda=0
+ \qquad(\sigma\in\{x,y,z\},\ 0\le n\le N,\ 0\le h\le3n).
+\end{equation}
+ここで和は、$\sigma$ 方向の第 $n$ 行に属する $\lambda\in\Lambda\cup\{O\}$ を走る。原点の項は $n=0$ の三つの式にだけ現れ、その値は $1$ である。
+
+\begin{proposition}\label{prop:system}
+\eqref{eq:system} は $A$ 上でただ一つの解 $(b_\lambda)_{\lambda\in\Lambda}$ をもつ。
+\end{proposition}
+
+\begin{proof}
+組 $(\sigma,n)$ ごとに、未知数 $b_\lambda$ $(\lambda\in\Lambda_\sigma(n))$ と式 $(0\le h\le3n)$ はともに $3n+1$ 個ある(系 \ref{cor:disjoint})ので、係数行列は正方行列である。未知数と式を $n$ の小さい順に並べる。$(\sigma,n)$ の式に $b_\lambda$ $(\lambda\in\Lambda_{\sigma'}(m))$ が現れるのは、$\lambda$ が $\sigma$ 方向の第 $n$ 行に属するときである。$\sigma'=\sigma$ ならば $m=n$ である。$\sigma'\ne\sigma$ ならば、\eqref{eq:row-comparison} により係数は $t$ の正の冪を含むか、そうでなければ $n>m$ である。よって係数行列は法 $t$ で $n$ についてブロック下三角であり、対角ブロックは方向ごとのブロックの直和になる。
+
+$(\sigma,n)$ の対角ブロックは、$c=L-n-\kappa(n)\ge0$ として、$(h,k)$ 成分が $\binom{c+k}h$ $(0\le h,k\le3n)$ の行列である。Vandermonde の等式 $\binom{c+k}h=\sum_\rho\binom c{h-\rho}\binom k\rho$ により、これは成分が $\binom c{h-\rho}$ の下三角行列と、成分が $\binom k\rho$ の上三角行列の積であり、どちらも対角成分は $1$ である。よって行列式は $1$ である。したがって係数行列の行列式は法 $t$ で $1$ であり、$A$ の単元である。
+\end{proof}
+
+\begin{example}\label{ex:rows}
+$H\ge2$ とし、$n\le1$ の部分を法 $t$ で解いてみる。$x$ 方向の第 $0$ 行には原点と $\lambda_0=(0,-1,1)$ $(w=1)$ が $t^0$ の係数で現れ、それ以外の点の係数は $t$ で割り切れる。$h=0$ の式は法 $t$ で $1+b_{\lambda_0}\equiv0$ となるので $b_{\lambda_0}\equiv-1$ である。$b_{\lambda_0}$ を $-1$ で置き換えると、対応する2項は
+\[
+ x^{3L}\bigl(y^{3L}z^{3L}-t\,y^{3L-3}z^{3L+3}\bigr)=x^{3L}y^{3L-3}z^{3L}D_x
+\]
+となり、$D_x$ で割り切れる。
+
+$\lambda_0$ は $y$ 方向の第 $1$ 行に座標 $1$ で属し、$\epsilon_{y,1}(\lambda_0)=1+1-\mu(1)=0$ である。この行に $t^0$ の係数で現れる点は、$\lambda_0$ と $\Lambda_y(1)=\{(1-s,-1,s):-3\le s\le0\}$（$s=0,-1,-2,-3$ の順に重み $2,3,4,5$）だけである。
+法 $t$ の4本の式を満たす剰余係数は、次の $D_y^4$ の倍元から読み取れる。
+\[
+ -t\,x^{3L}y^{3L-3}z^{3L-9}D_y^4
+ =-t\,x^{3L}y^{3L-3}z^{3L-9}\bigl(z^{12}-4tz^9x^3+6t^2z^6x^6-4t^3z^3x^9+t^4x^{12}\bigr)
+\]
+この倍元の $x^{3L}y^{3L-3}z^{3L+3}$ の係数は $\lambda_0$ の項の代表 $-t$ に等しく、残りの係数は $4t^2,-6t^3,4t^4,-t^5$ である。行列式が $1$ なので解は一意であり、$s=0,-1,-2,-3$ の点について $b\equiv4,-6,4,-1\pmod t$ となる。図 \ref{fig:lattice} では、これらは $j=-1$ の直線上で $t^0$ の係数をもつ点、すなわち青い点 $\lambda_0$ と赤い点4個にあたる。
+\end{example}
+
+\Needspace{5\baselineskip}
+\subsection{命題 \ref{prop:PH} の証明}
+
+\begin{lemma}\label{lem:divisibility}
+$n\ge0$ とし、$L+s\ge0$, $L+n-s\ge0$ を満たす有限個の整数 $s$ について $c_s\in A$ が与えられているとする。$0\le h\le3n$ を満たすすべての $h$ で
+\[
+ \sum_s\binom{L+s}h\,t^{L+s-h}\,c_s=0
+\]
+(ただし $h>L+s$ の項は $0$ とする)ならば、$G=\sum_sc_s\,y^{3(L+s)}z^{3(L+n-s)}$ は $A[y,z]$ で $D_x^{3n+1}$ で割り切れる。
+\end{lemma}
+
+\begin{proof}
+$f(Y)=\sum_sc_sY^{L+s}\in A[Y]$ とおく。$Y=t+V$ と代入すると、$V^h$ の係数は仮定の和である。よって $f(Y)=(Y-t)^{3n+1}g(Y)$ と書ける。$G$ は $f$ を次数 $2L+n$ で斉次化し、$Y=y^3$, $Z=z^3$ と代入したものなので、$(Y-tZ)^{3n+1}=D_x^{3n+1}$ で割り切れる。
+\end{proof}
+
+\begin{proof}[命題 \ref{prop:PH} の証明]
+命題 \ref{prop:system} の解 $(b_\lambda)$ を使い、
+\[
+ P_H=\sum_{\lambda=(i,j,l)\in\Lambda\cup\{O\}}t^{w_\lambda}b_\lambda\,x^{3L+3i}y^{3L+3j}z^{3L+3l}
+\]
+とおく。補題 \ref{lem:rows}(1) により指数はすべて $0$ 以上であり、$P_H$ は $9L$ 次斉次である。$\lambda\in\Lambda$ では $w_\lambda\ge1$ なので、$P_H\equiv\Delta^{3L}\pmod t$ である。
+
+$P_H\in J_x^{3L+1}+t^{\Gamma_H}S$ を示す。$P_H=\sum_ix^{3L+3i}G_i$ $(G_i\in A[y,z])$ と書く。$i\ge1$ の項は $x^{3L+3}$ で割り切れるので $J_x^{3L+1}$ に属する。
+
+$i=-n$, $0\le n\le N$ とする。$G_{-n}$ は $x$ 方向の第 $n$ 行に属する点にわたる和であり、$c_s=t^{w_\lambda}b_\lambda$ $(s=s_\lambda)$ とおくと $G_{-n}=\sum c_sy^{3(L+s)}z^{3(L+n-s)}$ である。$t^{w_\lambda+L+s_\lambda-h}=t^{L+\mu(n)-h}\,t^{\epsilon_{x,n}(\lambda)}$ であり、$L+\mu(n)-h\ge L+g(n)-n>0$ なので、補題 \ref{lem:divisibility} の和は \eqref{eq:system} の左辺の $t^{L+\mu(n)-h}$ 倍であり、$0$ になる。よって $D_x^{3n+1}$ は $G_{-n}$ を割り切り、$x^{3L-3n}G_{-n}\in(x^{3L-3n}D_x^{3n+1})\subset J_x^{3L+1}$ である。
+
+$i=-n$, $N<n\le L$ とする。$x$ 方向の第 $n$ 行に属する点 $\lambda$ は、原点でも $\Lambda_x$ の点でもないので、ある $m\le N$ について $\Lambda_y(m)$ か $\Lambda_z(m)$ に属する。補題 \ref{lem:rows} を $\tau$ で移したものにより、その行での座標 $s'$ は $n+m$ か $-m$ であり、いずれも $2n$ 以下である。\eqref{eq:row-comparison} から
+\[
+ w_\lambda\ge\mu(n)-s'\ge g(n)\ge g(N)=\Gamma_H
+\]
+を得る(補題 \ref{lem:weights})。よって $G_{-n}\in t^{\Gamma_H}A[y,z]$ である。成分が $-L$ 未満の点はないので、$n>L$ の行はない。
+
+以上で $P_H\in J_x^{3L+1}+t^{\Gamma_H}S$ が示された。$\Lambda$、重み、\eqref{eq:system} は $\tau$ と変数の巡回置換で不変なので、$y$ 方向、$z$ 方向の行について同じ議論を行えば、$J_y$, $J_z$ についても成り立つ。
+\end{proof}
+
+\Needspace{5\baselineskip}
+\section{Frobenius 写像の構成}\label{sec:frobenius}
+
+$q=p^e$ とする。$\Fp$ は完全体なので、$\Fe\Fp[t,x,y,z]$ は、各変数の指数が $q$ 未満の単項式 $\nu$ についての $\Fe\nu$ を基底とする自由加群である。$(t)$ の外の元で局所化すれば、$\Fe S$ も同じ基底をもつ自由 $S$-加群になる。基底元 $\Fe\bigl((txyz)^{q-1}\bigr)$ の係数を取る $S$-線形写像を $\Tr\colon\Fe S\to S$ とする。$h\in S$ が次数 $D$ の斉次元ならば、$\Tr(\Fe h)$ は次数 $(D-3(q-1))/q$ の斉次元である(この値が非負整数でなければ $\Tr(\Fe h)=0$)。実際、$h=\sum_\nu s_\nu^q\nu$ と書くと、表示の一意性から各 $s_\nu^q\nu$ は次数 $D$ の斉次元である。
+
+\begin{lemma}\label{lem:frobenius-power}
+$J$ を二つの元で生成されるイデアルとし、$n\ge0$ とする。このとき $J^{qn+q-1}\subset(J^n)^{[q]}$ である。
+\end{lemma}
+
+\begin{proof}
+$J=(f,g)$ とする。$J^{qn+q-1}$ は $\alpha+\beta=qn+q-1$ を満たす $f^\alpha g^\beta$ で生成される。$\alpha=q\alpha'+\alpha''$, $\beta=q\beta'+\beta''$ $(0\le\alpha'',\beta''<q)$ と書くと、$\alpha''+\beta''\le2q-2$ より $q(\alpha'+\beta')\ge qn-q+1$、すなわち $\alpha'+\beta'\ge n$ である。よって $f^\alpha g^\beta\in(f^{\alpha'}g^{\beta'})^qS\subset(J^n)^{[q]}$ である。
+\end{proof}
+
+\begin{proposition}\label{prop:map}
+$\ell\ge1$, $H\ge1$ とし、$L=T_H$ とする。$q=p^e$ が $\ell(3L+4)\le q-1$ を満たし、$M\ge1$ が $Mq\le\Gamma_H$ を満たすとする。このとき、任意の $0\le j<q$ に対して、$B$-線形写像
+\[
+ \Phi\colon\Fe B\longrightarrow B/t^MB,\qquad \Phi\bigl(\Fe(t^j\delta^\ell)\bigr)=1
+\]
+が存在する。
+\end{proposition}
+
+\begin{proof}
+命題 \ref{prop:PH} の $P_H$ を使って
+\[
+ G=P_H^\ell\,\Delta^{q-1-\ell(3L+4)}
+\]
+とおく。$G$ は次数 $9L\ell+3(q-1-3L\ell-4\ell)=3(q-1)-12\ell$ の斉次元であり、$G\equiv\Delta^{q-1-4\ell}\pmod t$ である。$\Delta\in J_\sigma$, $P_H^\ell\in J_\sigma^{\ell(3L+1)}+t^{\Gamma_H}S$, $\Gamma_H\ge Mq$ から
+\begin{equation}\label{eq:G}
+ G\in J_\sigma^{\ell(3L+1)+q-1-\ell(3L+4)}+t^{Mq}S=J_\sigma^{q-1-3\ell}+t^{Mq}S\qquad(\sigma=x,y,z)
+\end{equation}
+となる。
+
+$3\ell<q$ なので、$B$ の次数 $D\ge0$ で $D\equiv3\ell\pmod q$ となるものは $D=qn+3\ell$ $(n\ge0)$ に限る。写像 $\Phi_0\colon\Fe B\to S/t^MS$ を、$h\in B_{qn+3\ell}$ に対しては
+\begin{equation}\label{eq:Phi}
+ \Phi_0(\Fe h)=\Tr\bigl(\Fe(t^{q-1-j}Gh)\bigr)\bmod t^M,
+\end{equation}
+それ以外の次数の斉次元に対しては $0$ と定める。
+
+\emph{線形性.}\ $r\in B_m$ と $h\in B_D$ に対し $r\cdot\Fe h=\Fe(r^qh)$, $r^qh\in B_{qm+D}$ であり、$D\equiv3\ell$ と $qm+D\equiv3\ell\pmod q$ は同値である。$\Tr$ の $S$-線形性から $\Phi_0(\Fe(r^qh))=r\,\Phi_0(\Fe h)$ となる。よって $\Phi_0$ は $B$-線形である。
+
+\emph{値域.}\ $h\in B_{qn+3\ell}$ とする。$t^{q-1-j}Gh$ の次数は $4qn+3(q-1)$ なので、$\Phi_0(\Fe h)$ は次数 $4n$ の斉次元である。$h\in J_\sigma^{qn+3\ell}$ と \eqref{eq:G} から $t^{q-1-j}Gh\in J_\sigma^{qn+q-1}+t^{Mq}S$ であり、補題 \ref{lem:frobenius-power} によりこれは $(J_\sigma^n)^{[q]}+t^{Mq}S$ に含まれる。$\Tr$ はこれを $J_\sigma^n+t^MS$ に移す。よって補題 \ref{lem:split}(1) により $\Phi_0(\Fe h)\in B_n+t^MS_{4n}$ である。補題 \ref{lem:split}(2) から $(B+t^MS)/t^MS\cong B/t^MB$ なので、$\Phi_0$ は $B/t^MB$ に値をとる。
+
+\emph{正規化.}\ $h=t^j\delta^\ell\in B_{3\ell}$ のとき、$t^{q-1-j}Gh=t^{q-1}G\Delta^{4\ell}$ であり、$G\Delta^{4\ell}\equiv\Delta^{q-1}\pmod t$ なので、これは $t^q$ を法として $(txyz)^{q-1}$ に等しい。$\Fe(t^qs)=t\cdot\Fe s$ なので、$\Phi_0(\Fe h)$ は法 $t$ で $1$ に等しい $A/t^MA$ の元、すなわち単元 $\epsilon$ である。$\Phi=\epsilon^{-1}\Phi_0$ とおけばよい。
+\end{proof}
+
+\begin{theorem}\label{thm:weak}
+$R$ は弱 $F$ 正則である。
+\end{theorem}
+
+\begin{proof}
+$\ell,M\ge1$ を固定する。十分大きな $q=p^e$ に対し、$\ell(3T_H+4)\le q-1$ を満たす最大の $H$ を取る。$H$ の最大性から $(H+1)(H+2)>2(q-1-4\ell)/(3\ell)$ であり、$T_H\le q/(3\ell)$ から $H<\sqrt{2q/(3\ell)}$ である。よって $H=\sqrt{2q/(3\ell)}+O_\ell(1)$ であり、
+\[
+ \Gamma_H=\frac{H(H-1)(H-2)}2=\sqrt{\frac2{27}}\,\ell^{-3/2}q^{3/2}+O_\ell(q)
+\]
+となる。特に $\Gamma_H/q\to\infty$ なので、十分大きな $q$ では $Mq\le\Gamma_H$ となる。命題 \ref{prop:map} を $j=0$ で使えば、命題 \ref{prop:criterion} の仮定が満たされる。
+\end{proof}
+
+\section{一般ファイバーでの所属}\label{sec:generic}
+
+この節では $\SK=K[x,y,z]$ で考え、$J_\sigma$ で $J_\sigma\SK$ を表す。補題 \ref{lem:monic} は $\SK$ でも成り立つ。
+
+\subsection{辺の上の形式}
+
+$d,m\ge0$ に対して
+\[
+ V(d,m)=J_x^m\cap J_y^m\cap J_z^m\cap(\SK)_{d+3m}
+\]
+とおく。補題 \ref{lem:split} を $K$ 上に移すと、$n\ge0$ で $(\BK)_n=V(n,n)$ である。定義から $\Delta V(d,m-1)\subset V(d,m)$, $V(d,m)V(d',m')\subset V(d+d',m+m')$, $\sigma^qV(d,m)\subset V(d+q,m)$ が成り立つ。
+
+$d\ge0$, $s\in\mathbb Z$ に対し、$W(d,s)$ を、$d$ 次の二変数斉次式の組
+\[
+ (f_x(y,z),\ f_y(z,x),\ f_z(x,y))
+\]
+であって、
+\begin{equation}\label{eq:gluing}
+ f_y(1,0)=(-t)^sf_x(0,1),\qquad f_z(1,0)=(-t)^sf_y(0,1),\qquad f_x(1,0)=(-t)^sf_z(0,1)
+\end{equation}
+を満たすもの全体とする。ここで $f_x(0,1)$ は $(y,z)=(0,1)$ での値、$f_y(1,0)$ は $(z,x)=(1,0)$ での値である。$f_\sigma$ は三角形の辺 $\sigma=0$ の上の形式と考えられ、\eqref{eq:gluing} は辺の共通の頂点での値を比べている。$d\ge1$ ならば、\eqref{eq:gluing} の3本の条件はそれぞれ異なる係数を含むので、$\dim_KW(d,s)=3(d+1)-3=3d$ である。成分ごとの積は $W(d,s)\times W(d',s')\to W(d+d',s+s')$ を与える。
+
+$F\in V(d,m)$ に対して、補題 \ref{lem:monic} により $F(0,y,z)$ は $D_x^m$ で割り切れる。
+\[
+ \rho_m(F)=\Bigl(\frac{F(0,y,z)}{D_x^m},\ \frac{F(x,0,z)}{D_y^m},\ \frac{F(x,y,0)}{D_z^m}\Bigr)
+\]
+とおく。$D_x(0,1)=-t$, $D_y(1,0)=1$ なので、点 $(0,0,1)$ での $F$ の値を二通りに書くと $f_y(1,0)=F(0,0,1)=(-t)^mf_x(0,1)$ となる。よって $\rho_m\colon V(d,m)\to W(d,m)$ は線形写像であり、$\rho_{m+m'}(FF')=\rho_m(F)\rho_{m'}(F')$ を満たす。
+
+\begin{lemma}\label{lem:restriction}
+$d\ge1$, $m\ge0$ とする。
+\begin{enumerate}
+\item $\dim_KV(d,m)=\binom{d+2}2+3md$ である。
+\item $\rho_m$ は全射である。$m\ge1$ ならば $\ker\rho_m=\Delta V(d,m-1)$ であり、$m=0$ ならば $\ker\rho_0=\Delta(\SK)_{d-3}$ である。
+\item 写像 $(\SK)_{d+3m}\to\bigoplus_\sigma(\SK/J_\sigma^m)_{d+3m}$ は全射である。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+まず核を求める。$F\in\ker\rho_m$ ならば $F$ は $x,y,z$ で割り切れるので $F=\Delta F'$ と書ける。$m\ge1$ とし、$F'=\sum_\alpha x^\alpha F'_\alpha$ と書く。$F$ の $x^\alpha$ の係数は $yzF'_{\alpha-1}$ である。$K[y,z]$ で $D_x$ は $y,z$ と互いに素なので、$1\le\alpha<m$ で $D_x^{m-\alpha}\mid yzF'_{\alpha-1}$ から $D_x^{(m-1)-(\alpha-1)}\mid F'_{\alpha-1}$ を得る。補題 \ref{lem:monic} により $F'\in J_x^{m-1}$ であり、巡回置換により $F'\in V(d,m-1)$ である。逆の包含は明らかである。$m=0$ の場合も同様である。
+
+(3) の写像の核は $V(d,m)$ であり、補題 \ref{lem:monic} の基底の個数から右辺の次元は $9m(m+1)/2$ である($d\ge0$ なので $z$ の指数は負にならない)。よって
+\[
+ \dim V(d,m)\ge\binom{d+3m+2}2-\frac{9m(m+1)}2=\binom{d+2}2+3md.
+\]
+一方、核の計算と $\dim W(d,m)=3d$ から $\dim V(d,m)\le\dim V(d,m-1)+3d$ であり、$V(d,0)=(\SK)_d$ から帰納的に $\dim V(d,m)\le\binom{d+2}2+3md$ を得る。したがって等号が成り立ち、(1) が従う。等号から、(3) の写像は全射である。$\rho_m$ の像の次元は、$m\ge1$ では $\dim V(d,m)-\dim V(d,m-1)=3d$、$m=0$ では $\binom{d+2}2-\binom{d-1}2=3d$ であり、どちらも $\dim W(d,m)$ に等しいので $\rho_m$ は全射である。
+\end{proof}
+
+\subsection{\texorpdfstring{$u^q$}{u\^{}q} と \texorpdfstring{$v^q$}{v\^{}q} による分解}
+
+$\bar u=\rho_1(u)$, $\bar v=\rho_1(v)\in W(1,1)$ を計算する。$x=0$ では $X=0$, $Y=-tyD_x$, $Z=zD_x$ であり、巡回置換で他の辺も分かる。結果は次のとおりである。
+\[
+ \begin{array}{c|ccc}
+ &\text{辺 }x=0&\text{辺 }y=0&\text{辺 }z=0\\ \hline
+ \bar u&ty&x&-tx-y\\
+ \bar v&-ty-z&tz&y
+ \end{array}
+\]
+どの辺でも $\bar u$ と $\bar v$ の成分は一次独立な一次式である。
+
+\begin{lemma}\label{lem:edge}
+任意の $m\in\mathbb Z$ に対して、
+\[
+ W(q+1,m-q)^2\longrightarrow W(2q+1,m),\qquad(\xi_1,\xi_2)\longmapsto\bar u^q\xi_1+\bar v^q\xi_2
+\]
+は全射である。
+\end{lemma}
+
+\begin{proof}
+$\bar u^q\in W(q,q)$ なので写像は定義される。核を求める。$\bar u^q\xi_1+\bar v^q\xi_2=0$ とする。各辺で $\bar u$, $\bar v$ の成分は互いに素なので、$\xi_1=\bar v^qk$, $\xi_2=-\bar u^qk$ となる1次形式の組 $k=(k_x,k_y,k_z)$ がある。頂点 $(0,0,1)$ で、$\xi_1$ の整合条件は $\bar v_y(1,0)^qk_y(1,0)=(-t)^{m-q}\bar v_x(0,1)^qk_x(0,1)$ であり、$\bar v_y(1,0)=(-t)\bar v_x(0,1)$ を使うと、$\bar v_x(0,1)\ne0$ ならば $k_y(1,0)=(-t)^{m-2q}k_x(0,1)$ を得る。$\bar v_x(0,1)=0$ ならば、$\bar u_x(0,1)\ne0$ なので $\xi_2$ の条件から同じ式を得る。他の頂点も同様なので $k\in W(1,m-2q)$ である。逆に $k\in W(1,m-2q)$ から核の元が得られる。$t$ は $K$ の単元なので、$m-2q$ が負でも問題はない。よって核の次元は $3$ であり、像の次元は $6(q+1)-3=3(2q+1)=\dim W(2q+1,m)$ である。
+\end{proof}
+
+\begin{lemma}\label{lem:descent}
+$m\ge q$, $m\ge1$ ならば
+\[
+ V(2q+1,m)=u^qV(q+1,m-q)+v^qV(q+1,m-q)+\Delta V(2q+1,m-1)
+\]
+である。
+\end{lemma}
+
+\begin{proof}
+右辺が左辺に含まれることは $u,v\in V(1,1)$ から分かる。$F\in V(2q+1,m)$ とする。補題 \ref{lem:edge} により $\rho_m(F)=\bar u^q\xi_1+\bar v^q\xi_2$ $(\xi_i\in W(q+1,m-q))$ と書け、補題 \ref{lem:restriction}(2) により $\xi_i=\rho_{m-q}(F_i)$ となる $F_i\in V(q+1,m-q)$ がある。$\rho$ の乗法性から $F-u^qF_1-v^qF_2\in\ker\rho_m=\Delta V(2q+1,m-1)$ である。
+\end{proof}
+
+\subsection{\texorpdfstring{$x^q,y^q,z^q$}{x\^{}q, y\^{}q, z\^{}q} による分解}
+
+\begin{lemma}\label{lem:last}
+$m=q+1$ とすると
+\[
+ V(2q+1,m)=x^qV(q+1,m)+y^qV(q+1,m)+z^qV(q+1,m)
+\]
+である。
+\end{lemma}
+
+\begin{proof}
+右辺が左辺に含まれることは明らかである。$F\in V(2q+1,m)$ とする。$F$ の次数 $5q+4$ は $3(q-1)$ より大きいので、$F$ の各単項式はある変数について $q$ 乗以上の指数をもち、$F=x^qh_x+y^qh_y+z^qh_z$ $(h_\sigma\in(\SK)_{4q+4})$ と書ける。$\vec x=(x^q,y^q,z^q)^{\mathrm T}$, $\vec h=(h_x,h_y,h_z)^{\mathrm T}$ とする。
+
+$\SK/J_x^m$ で考える。補題 \ref{lem:monic} の基底の単項式は $\alpha+\beta\le3m-1$ を満たす。よって、$k\ge3m-1$ ならば、次数 $k$ の基底は条件 $\alpha<m$, $\beta<3(m-\alpha)$ を満たす $(\alpha,\beta)$ と一対一に対応し、$z^q$ 倍は次数 $k$ の基底を次数 $k+q$ の基底に一対一に移す。すなわち、$z^q$ 倍は $(\SK/J_x^m)_k\to(\SK/J_x^m)_{k+q}$ の同型である。$4q+4=(3m+1)+q$ なので、$\SK/J_x^m$ で $h_x=z^q\bar r$, $h_y=z^q\bar s$ となる $\bar r,\bar s\in(\SK/J_x^m)_{3m+1}$ がある。$F\in J_x^m$ なので $z^q(x^q\bar r+y^q\bar s+h_z)=0$ であり、$z^q$ 倍の単射性から $h_z=-x^q\bar r-y^q\bar s$ となる。したがって
+\[
+ \vec h=\Omega_x\vec x\quad(\SK/J_x^m\text{ で}),\qquad
+ \Omega_x=\begin{pmatrix}0&0&\bar r\\0&0&\bar s\\-\bar r&-\bar s&0\end{pmatrix}
+\]
+である。巡回置換により、$\SK/J_y^m$, $\SK/J_z^m$ でも、対角成分が $0$ の交代行列 $\Omega_y$, $\Omega_z$ で $\vec h=\Omega_\sigma\vec x$ となる。
+
+補題 \ref{lem:restriction}(3) を $d=1$ で使うと、各位置 $(k,k')$ $(k<k')$ について、$(3m+1)$ 次形式 $\omega_{kk'}$ であって、三つの剰余環での像がそれぞれ $\Omega_x$, $\Omega_y$, $\Omega_z$ の $(k,k')$ 成分に等しいものがある。$\omega_{kk'}$ を上三角部分とし対角成分を $0$ とする交代行列を $\Omega$ とすると、$\Omega\equiv\Omega_\sigma\pmod{J_\sigma^m}$ である。$\vec h'=\vec h-\Omega\vec x$ とおく。$\vec x^{\mathrm T}\Omega\vec x=\sum_{k<k'}\omega_{kk'}(x_kx_{k'}-x_{k'}x_k)=0$ なので(標数 $2$ でも成り立つ)、$\vec x^{\mathrm T}\vec h'=F$ である。また $\vec h'$ の各成分は各 $J_\sigma^m$ に属するので $V(q+1,m)$ の元である。
+\end{proof}
+
+\begin{theorem}\label{thm:generic}
+任意の $q=p^e$ に対して、
+\[
+ (\BK)_{2q+1}\subset I^{[q]}\BK,\qquad(\BK)_+X^{2q}\subset I^{[q]}\BK
+\]
+が成り立つ。特に $\delta X^{2q}\in I^{[q]}\BK$ であり、$E=\BK$, $R[1/t]$, $R_\pp$ のいずれに対しても $X^2\in(IE)^*$ である。
+\end{theorem}
+
+\begin{proof}
+補題 \ref{lem:descent} を $m=2q+1,2q,\dots,q+2$ に順に使う。$m=2q+1-k$ の段の係数は $V(q+1,q+1-k)$ に属し、その段の項には $\Delta^k$ が掛かっている。$\Delta^kV(q+1,q+1-k)\subset V(q+1,q+1)=(\BK)_{q+1}$ なので、
+\[
+ (\BK)_{2q+1}=V(2q+1,2q+1)\subset u^q(\BK)_{q+1}+v^q(\BK)_{q+1}+\Delta^qV(2q+1,q+1)
+\]
+を得る。補題 \ref{lem:last} と $\Delta^qx^q=a^q$ などから、$\Delta^qV(2q+1,q+1)\subset a^q(\BK)_{q+1}+b^q(\BK)_{q+1}+c^q(\BK)_{q+1}$ である。よって $(\BK)_{2q+1}\subset I^{[q]}\BK$ である。$\BK$ は $K$ 上次数 $1$ の元で生成されるので、$r\in(\BK)_1$ に対して $rX^{2q}\in(\BK)_{2q+1}$ から第二の包含が従う。$\delta\in(\BK)_3$ である。最後の主張は、$E$ が $\BK$ の局所化であることと、$\delta\ne0$ から従う。
+\end{proof}
+
+\begin{corollary}\label{cor:not-strong}
+どの $e\ge1$ に対しても、$R\to\Fe R$, $1\mapsto\Fe\delta$ は純でない。特に $R$ は強 $F$ 正則でない。
+\end{corollary}
+
+\begin{proof}
+$q=p^e$ とする。定理 \ref{thm:generic} により $\delta X^{2q}\in I^{[q]}\BK$ なので、ある $s\ge0$ で $t^s\delta X^{2q}\in I^{[q]}B$ となる。$qh\ge s$ となる $h$ を取り、$\zeta=t^hX^2$ とおく。$\zeta^q\delta=t^{qh}\delta X^{2q}\in I^{[q]}R$ である。$R/I$ に写像をテンソルすると
+\[
+ R/I\longrightarrow\Fe R\otimes_RR/I=\Fe(R/I^{[q]}R),\qquad\bar\zeta\longmapsto\Fe(\zeta^q\delta)=0
+\]
+となる。一方、$R/I\cong A[X]/(X^3)$ は $1,X,X^2$ を基底とする自由 $A$-加群なので、$\bar\zeta=t^hX^2\ne0$ である。よって、テンソルした写像は単射でなく、元の写像は純でない。
+\end{proof}
+
+\section{局所化した環の tight closure}\label{sec:closure}
+
+\begin{theorem}\label{thm:closure}
+$E=\BK$, $R[1/t]$, $R_\pp$ のいずれに対しても
+\[
+ (IE)^*=IE+X^2E\ne IE
+\]
+である。
+\end{theorem}
+
+\begin{proof}
+系 \ref{cor:properties}(1) により $E/IE\cong K[X]/(X^3)$ であり、$IE$ を含むイデアルは $IE$, $IE+X^2E$, $IE+XE$, $E$ の4個しかない。定理 \ref{thm:generic} により $X^2\in(IE)^*$ であり、$X^2\notin IE$ である。よって $X\notin(IE)^*$ を示せばよい。$\BK\to R[1/t]\to R_\pp$ はいずれも局所化であり、tight closure の所属は局所化で保たれるので、$X\notin(IR_\pp)^*$ を示せば十分である。
+
+$X\in(IR_\pp)^*$ と仮定する。補題 \ref{lem:delta} により、ある $\ell\ge1$ について、十分大きなすべての $q$ で $\delta^\ell X^q\in I^{[q]}R_\pp$ となる。$R_\pp$ は $\BK$ の $(\BK)_+$ での局所化なので、ある $s\in\BK\setminus(\BK)_+$ で $s\delta^\ell X^q\in I^{[q]}\BK$ となる。$s$ の次数 $0$ の成分 $s_0\in K$ は $0$ でなく、$I^{[q]}\BK$ は斉次イデアルなので、次数 $3\ell+q$ の成分を比べて $\delta^\ell X^q\in I^{[q]}\BK$ を得る。$q>12\ell$ を満たす $q$ を取ると、各生成元の $q$ 乗の係数は $(\BK)_{3\ell}\subset(\SK)_{12\ell}$ に属し、$a^q,b^q,c^q$ の項をまとめて
+\[
+ \Delta^{4\ell}X^q=u^qC_1+v^qC_2+\Delta^qF\qquad(C_1,C_2\in(\SK)_{12\ell},\ F\in\SK)
+\]
+と書ける。
+
+この式を辺 $x=0$ に制限すると、$X$ と $\Delta$ は $0$ になり、$u=tyD_x$, $v=-(ty+z)D_x$ なので、$D_x^q$ で割って
+\[
+ (ty)^qC_1(0,y,z)+(-ty-z)^qC_2(0,y,z)=0
+\]
+を得る。$ty$ と $ty+z$ は互いに素であり、$C_i$ の次数は $q$ 未満なので、$C_1(0,y,z)=C_2(0,y,z)=0$ である。他の辺でも同様なので、$C_1$, $C_2$ は $\Delta$ で割り切れる。両辺を $\Delta$ で割ると、$\Delta$ の冪の指数が1ずつ下がり、$C_i$ の次数が $3$ 下がった同じ形の式を得る。これを $4\ell$ 回繰り返すと
+\[
+ X^q=\alpha u^q+\beta v^q+\Delta^{q-4\ell}F'\qquad(\alpha,\beta\in K)
+\]
+となる。$x=0$ に制限すると $\alpha(ty)^q+\beta(-ty-z)^q=0$ なので $\alpha=\beta=0$ である。すると $X^q$ は $\Delta$ で割り切れ、特に $y$ で割り切れる。しかし $X(x,0,z)=x(z^3-tx^3)\ne0$ なので $y\nmid X$ であり、矛盾する。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:main} の証明]
+$R$ を定義 \ref{def:ring} の環とし、$\delta$, $I$, $X$, $\pp$ を第\ref{sec:ring}節のとおりとする。$R$ の性質は系 \ref{cor:properties} で示した。(1) は定理 \ref{thm:weak}、(2) は系 \ref{cor:not-strong} である。(3) の $R/I\cong A[X]/(X^3)$ と $E/IE\cong K[X]/(X^3)$ は系 \ref{cor:properties}(1)、$(IE)^*=IE+X^2E\ne IE$ は定理 \ref{thm:closure} による。$R$ は弱 $F$ 正則なので $(IR)^*R[1/t]=IR[1/t]$ であり、これは $(IR[1/t])^*$ と異なる。
+\end{proof}
+
+\section{一元局所化で何が変わるか}\label{sec:further}
+
+\subsection{必要な \texorpdfstring{$t$}{t} の冪の増大}
+
+\begin{proposition}\label{prop:denominator}
+$q=p^e$ に対し、$t^s\delta X^{2q}\in I^{[q]}B$ を満たす最小の $s\ge0$ を $s_q$ とする(定理 \ref{thm:generic} により存在する)。このとき
+\[
+ \liminf_{q\to\infty}\frac{s_q}{q^{3/2}}\ge\sqrt{\frac2{27}}
+\]
+である。
+\end{proposition}
+
+\begin{proof}
+$s_q=qh+j$ $(0\le j<q)$ と書く。$q$ が十分大きいとき、定理 \ref{thm:weak} の証明のように $\ell=1$ で $H$ を最大に取り、$M=\lfloor\Gamma_H/q\rfloor\ge1$ とする。命題 \ref{prop:map} の写像 $\Phi$ で $\Phi(\Fe(t^j\delta))=1$ となるものを取る。$t^{s_q}\delta X^{2q}=(t^hX^2)^q\,t^j\delta$ に $\Phi$ を施すと $t^hX^2\in I+t^MB$ を得る。$B/I=A[X]/(X^3)$ は $X^2$ を基底の一つにもつ自由 $A$-加群なので、$h\ge M$ である。よって $s_q\ge qM\ge\Gamma_H-q$ であり、$\Gamma_H=\sqrt{2/27}\,q^{3/2}+O(q)$ から主張が従う。
+\end{proof}
+
+この下界は、分母を払うのに一つの $t^N$ では足りないことより強い。
+$t^N X^2$ が $\delta$ を乗数として $I^*$ に入るには、十分大きい全 $q$ で
+$s_q\le Nq$ が必要である。この線形の余裕を認めてもなお足りない。
+ここで $B$ で求めた最小指数は $R$ に移っても同じである。
+実際、斉次元の斉次イデアルへの所属について、分母 $g\in B\setminus\mm$ を払って
+同じ次数の成分を取ると、$g$ の定数項は $A$ の単元である。
+$\delta$ 以外の全乗数に対する非所属は、すでに $I^*=I$ と $R/I$ の自由性から従っている。
+
+\subsection{\texorpdfstring{$\pp$}{p} と Frobenius 写像}
+
+\begin{proposition}\label{prop:p-compatible}
+任意の $e\ge1$ と任意の $R$-線形写像 $\theta\colon\Fe R\to R$ に対して、$\theta(\Fe\pp)\subseteq\pp$ である。
+\end{proposition}
+
+\begin{proof}
+$q=p^e$ とし、$b_0\in\pp$ とする。定理 \ref{thm:generic} により $(\BK)_+X^{2q}\subset I^{[q]}\BK$ なので、$\pp R_\pp\cdot X^{2q}\subset I^{[q]}R_\pp$ であり、$b_0X^{2q}\in I^{[q]}R_\pp$ となる。$\theta$ を $\pp$ で局所化して施すと $\theta(\Fe b_0)X^2\in IR_\pp$ を得る。$X^2\notin IR_\pp$ なので $\theta(\Fe b_0)$ は $R_\pp$ の単元でなく、$\theta(\Fe b_0)\in\pp R_\pp\cap R=\pp$ である。
+\end{proof}
+
+特に、第\ref{sec:frobenius}節の写像を、$\Fe\delta^\ell$ での値を単元に保ったまま $R$ に値をとる写像に持ち上げることはできない。
+
+\subsection{弱正則性と主開集合}\label{subsec:epstein}
+
+Epstein \cite[Theorem 4.15(d), Definition 4.16, Proposition 4.18]{Ep} は、
+すべての $f$ に対して $R_f$ が弱 $F$ 正則となる環を \term{semi $F$ 正則}と呼んだ。
+定義から次の含意がある。
+\[
+ \text{強 $F$ 正則}\ \Longrightarrow\ \text{$F$ 正則}\
+ \Longrightarrow\ \text{semi $F$ 正則}\ \Longrightarrow\ \text{弱 $F$ 正則}.
+\]
+最初の矢印では強 $F$ 正則性の局所化と、それが弱 $F$ 正則性を導くことを使った。
+定理 \ref{thm:main} の $R$ では右端だけが成立する。従って
+\cite[Proposition 4.20 の直前]{Ep} の弱正則性と semi 正則性の一致に関する問いにも、
+局所環ですでに否定的な答えを得る。左の二つの矢印の逆は、この例からは判定できない。
+
+\begin{corollary}\label{cor:sheaf}
+$U=\operatorname{Spec} R$ 上で、連接イデアル層 $\widetilde{IR}$ の
+Epstein の意味での tight closure $\mathcal J=(\widetilde{IR})^*$ は準連接でない。
+実際 $\mathcal J(U)=IR$ であるが、開集合 $D(t)$ 上では
+\[
+ \mathcal J(D(t)) / \mathcal J(U)_t=K\cdot\overline{X^2}.
+\]
+\end{corollary}
+
+\begin{proof}
+$R$ は Noether $\Fp$-代数なので \cite[Remark 4.13, Theorem 4.14]{Ep} が適用できる。
+アフィン開集合上の切断はその環での tight closure である。
+$U$ 上では弱 $F$ 正則性により $IR$、$D(t)$ 上では定理 \ref{thm:closure}
+により $IR_t+X^2R_t$ となる。$R_t/IR_t=K[X]/(X^3)$ であるから差は表示の1次元である。
+準連接なら $\mathcal J(U)_t\to\mathcal J(D(t))$ は同型になるはずである。
+\end{proof}
+
+局所環 $R$ の閉点を含む開集合は $U$ 全体だけである。
+従って $D(t)$ 上の新しい切断 $X^2$ は、$t$ のどの冪を掛けても
+$U$ 上の $\mathcal J$ の切断には延びない。
+
+\input{sec-tests}
+\input{sec-completion}
+\input{sec-affine}
+
+\appendix
+\section{Lean による検証}\label{app:lean}
+
+定理 \ref{thm:main} と本稿の諸結果に対応する命題を Lean 4.36.0 と
+mathlib（コミット \texttt{fc4f59e577fe}）で検証した。主定理の入口は
+\texttt{FRegularity.PaperMain.closed\_vertex\_main} である。任意の素数 $p$ に対し、
+同じ具体的な $R,I,X,\pp$ について、次元、埋め込み次元、Cohen--Macaulay 性、
+excellent 性、$F$ 有限性、弱 $F$ 正則性、$\delta$ による全指数での非純性、
+および二つの局所化での商と tight closure の等式をまとめている。
+$\delta$ による非純性とは別に、通常の Frobenius 写像の分裂も検証している。
+
+\paragraph{本文との対応}
+以下の宣言名は \texttt{FRegularity} 以下のものである。完全な名前と検証箇所は
+対応表と再検証記録
+にまとめた。
+\begin{enumerate}
+\item 第\ref{sec:ring}節。階数7の自由基底と4本の関係式による表示に加え、
+\texttt{PaperSpecialFiber.closedSpecialFiber\_jump} が実際の $R/tR$ と $R$ の
+強 $F$ 正則性の差を与える。\texttt{generic\_piece\_iff\_nine\_point\_powers}
+は、標数が $3$ でないときに $K$ 係数の形式を代数閉包に移して9点での消滅を判定する命題である。
+\item 第\ref{sec:interpolation}節から第\ref{sec:closure}節。補間方程式の一意解、
+$P_H$ の構成、法 $t^M$ の Frobenius 写像、一般ファイバーでの二つの包含と、
+$X$ の非所属を検証した。一例として \texttt{PaperAudit.interpolation\_generic\_containments}
+の包含は、元の環から来る項に限らず、一般ファイバーの正次数イデアル全体に対するものである。
+\item 第\ref{sec:further}節。最小分母指数の下界と $\pp$ の不変性を検証した。\allowbreak
+\texttt{interpolation\_epstein\_ideal\_\allowbreak subsheaf\_not\_\allowbreak quasiCoherent} は
+実際のスペクトル上の tight closure イデアル部分層についての非準連接性を与える。
+\texttt{interpolation\_away\_defect\_line} はその指定した主開集合での差を、
+$\overline{X^2}$ を基底とする $K$-線形同型として表す。
+\item 第\ref{sec:tests}節。三つの環での二種類のテストイデアル、テスト指数の判定、
+自由直和因子の数、Hilbert--Kunz 重複度の差と下限、splinter 性を検証した。
+\texttt{PaperAnti.closed\_anti\_puncture} と
+\texttt{PaperAnti.closed\_not\_QGorenstein} は第1.4節の二つの帰結を、
+標準イデアルの双対と反射冪の具体的な表示から直接示す。
+\item 第\ref{sec:complete}節。実際の完備化の性質と商、Hilbert--Kunz 重複度の差、
+零化指数の下界、Artin 加群の具体的な元を検証した。
+\texttt{PaperDual.vertex\_series\_kernels} は4変数冪級数環上の相対双対で
+標準イデアルを扱い、任意の標準イデアルと任意のパラメータ系について
+Koszul の核の非一様性と安定段の下界を与える。
+\item 第\ref{sec:affine}節。\texttt{WeakLocus.affineQ6} が直線上の弱正則軌跡を扱い、
+\texttt{PaperAffine.brenner83} が有限体上有限型での tight closure と plus closure の差を与える。
+後者の plus closure は、有限整域拡大と絶対整閉包を用いた二通りの定義を対応させている。
+\end{enumerate}
+
+\paragraph{再検証の範囲と手順}
+固定した数学ソース
+の250モジュールと
+監査用モジュール
+を、警告をエラーにする設定でコンパイルした。公式 \texttt{leanchecker} は
+各モジュールに対して別プロセスで実行し、251件すべてが正常終了した。
+対象と終了状態は
+検証台帳
+にある。再現する際は、固定した依存関係の下でプロジェクトの成果物を新しく作り、
+対応表と同じ手順で対象ごとに再検証する。
+
+公理監査はこれと別に行った。246モジュールの全5,783宣言と旧来の4つの指定宣言から
+依存をたどると、使用された公理は \texttt{propext}、\texttt{Classical.choice}、
+\texttt{Quot.sound} のみであり、未証明箇所を表す \texttt{sorryAx} はない。
+旧版の補助宣言を含め、リポジトリの全宣言に対して同じ公理制限を主張するものではない。
+
+検証の対象は本文に対応する数学的命題であり、本文の論証を逐語的に移したものではない。
+例えば辺の上の形式の分解には構成的な証明を用い、第1.4節の反標準代数には
+引用定理の代わりに直接の証明を与えた。小さな計算例、引用の読み取り、文献上の先取性は
+この形式検証とは別である。
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{\refname}
+\begin{thebibliography}{HH94b}
+\bibitem[AHP]{AHP} I. M. Aberbach, C. Huneke and T. Polstra, \emph{On the equality of test ideals}, Adv. Math. \textbf{441} (2024), 109559. \href{https://arxiv.org/abs/2301.02202v2}{arXiv:2301.02202v2}.
+\bibitem[AL]{AL} ChatGPT and Claude, in collaboration with R. Ajit and S. Lee, \emph{Counterexamples in positive characteristics}, preliminary draft, 2026. \href{https://hexagonmath.org/pdf/2611.00204v1}{Hexagon 2611.00204v1}.
+\bibitem[Br]{Br} H. Brenner, \emph{Forcing algebras, syzygy bundles, and tight closure}, \href{https://arxiv.org/pdf/0901.3051v1}{arXiv:0901.3051v1}, 2009.
+\bibitem[BM]{BM} H. Brenner and P. Monsky, \emph{Tight closure does not commute with localization}, Ann. of Math. (2) \textbf{171} (2010), \href{https://doi.org/10.4007/annals.2010.171.571}{571--588}.
+\bibitem[BMP$^+$]{BMP} B. Bhatt, L. Ma, Z. Patakfalvi, K. Schwede, K. Tucker, J. Waldron and J. Witaszek, \emph{Globally $+$-regular varieties and the minimal model program for threefolds in mixed characteristic}, Publ. Math. Inst. Hautes Études Sci. \textbf{138} (2023), 69--227. \href{https://arxiv.org/pdf/2012.15801v3}{arXiv:2012.15801v3}.
+\bibitem[Ep]{Ep} N. Epstein, \emph{Tight closure, coherence, and localization at single elements}, Acta Math. Vietnam. \textbf{49} (2024), \href{https://doi.org/10.1007/s40306-024-00533-9}{201--215}. \href{https://arxiv.org/pdf/2206.11949v5}{arXiv:2206.11949v5}.
+\bibitem[HH89]{HH89} M. Hochster and C. Huneke, \emph{Tight closure and strong $F$-regularity}, M\'em. Soc. Math. France (N.S.) \textbf{38} (1989), 119--133.
+\bibitem[HH90]{HH90} M. Hochster and C. Huneke, \emph{Tight closure, invariant theory, and the Brian\c{c}on--Skoda theorem}, J. Amer. Math. Soc. \textbf{3} (1990), 31--116.
+\bibitem[HH94a]{HH94} M. Hochster and C. Huneke, \emph{Tight closure of parameter ideals and splitting in module-finite extensions}, J. Algebraic Geom. \textbf{3} (1994), 599--670.
+\bibitem[HH94b]{HHbase} M. Hochster and C. Huneke, \emph{$F$-regularity, test elements, and smooth base change}, Trans. Amer. Math. Soc. \textbf{346} (1994), \href{https://doi.org/10.1090/S0002-9947-1994-1273534-X}{1--62}.
+\bibitem[HH00]{HHtest} M. Hochster and C. Huneke, \emph{Localization and test exponents for tight closure}, Michigan Math. J. \textbf{48} (2000), 305--329. \href{https://arxiv.org/pdf/math/0211173v1}{arXiv:math/0211173v1}.
+\bibitem[Ho72]{Ho72} M. Hochster, \emph{Rings of invariants of tori, Cohen--Macaulay rings generated by monomials, and polytopes}, Ann. of Math. (2) \textbf{96} (1972), 318--337.
+\bibitem[Ho94]{Ho94} M. Hochster, \emph{Tight closure in equal characteristic, big Cohen--Macaulay algebras, and solid closure}, Contemp. Math. \textbf{159} (1994), 173--196. \href{https://sites.lsa.umich.edu/hochster/wp-content/uploads/sites/1337/2024/10/tcms.pdf}{著者版}, Epilogue, pp.\,18--19.
+\bibitem[Ho22]{Ho22} M. Hochster, \emph{Tight closure and strongly $F$-regular rings}, Res. Math. Sci. \textbf{9} (2022), Paper 56. \href{https://sites.lsa.umich.edu/hochster/wp-content/uploads/sites/1337/2024/10/TightClosureStrongFeg.pdf}{著者公開版}.
+\bibitem[Ku]{Kunz} E. Kunz, \emph{On Noetherian rings of characteristic $p$}, Amer. J. Math. \textbf{98} (1976), 999--1013.
+\bibitem[LS]{LS} G. Lyubeznik and K. E. Smith, \emph{Strong and weak $F$-regularity are equivalent for graded rings}, Amer. J. Math. \textbf{121} (1999), 1279--1290.
+\bibitem[LS01]{LS01} G. Lyubeznik and K. E. Smith, \emph{On the commutation of the test ideal with localization and completion}, Trans. Amer. Math. Soc. \textbf{353} (2001), 3149--3180. \href{https://sites.lsa.umich.edu/kesmith/wp-content/uploads/sites/1309/2024/07/finaltest.pdf}{著者版}.
+\bibitem[Mac]{Mac} B. MacCrimmon, \emph{Strong $F$-regularity and boundedness questions in tight closure}, Ph.D. thesis, University of Michigan, 1996.
+\bibitem[PT]{PT} T. Polstra and K. Tucker, \emph{$F$-signature and Hilbert--Kunz multiplicity: a combined approach and comparison}, Algebra Number Theory \textbf{12} (2018), 61--97. \href{https://arxiv.org/pdf/1608.02678v2}{arXiv:1608.02678v2}.
+\bibitem[ST]{ST} K. Schwede and K. Tucker, \emph{A survey of test ideals}, Progress in Commutative Algebra 2, De Gruyter, 2012, 39--99. \href{https://arxiv.org/pdf/1104.2000v2}{arXiv:1104.2000v2}.
+\bibitem[Si]{Si} A. K. Singh, \emph{$F$-regularity does not deform}, Amer. J. Math. \textbf{121} (1999), 919--929.
+\bibitem[SP]{Stacks} The Stacks Project Authors, \emph{The Stacks Project}, \url{https://stacks.math.columbia.edu}.
+\bibitem[TT]{TT} T. N. Trung and H. L. Truong, \emph{Superlinear regularity of Frobenius powers on a normal hypersurface}, \href{https://arxiv.org/pdf/2611.12008v1}{arXiv:2611.12008v1}, 2026.
+\bibitem[Wi]{Wi} L. J. Williams, \emph{Uniform stability of kernels of Koszul cohomology indexed by the Frobenius endomorphism}, J. Algebra \textbf{172} (1995), 721--743.
+\end{thebibliography}
+
+\end{document}

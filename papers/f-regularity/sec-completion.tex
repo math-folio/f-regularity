@@ -1,0 +1,246 @@
+\section{完備化と一様性の二つの問題}\label{sec:complete}
+
+この節では $T=\widehat R$ を $\mm R$ 進完備化とし、
+$\mathfrak n=\mm T$, $P=\pp T$, $L=IT$, $w=X^2$ とおく。
+$T$ に移る理由は、Hochster \cite[Epilogue, Questions 3, 5]{Ho94} のいずれもが
+完備局所環を対象としているためである。
+
+\begin{lemma}\label{lem:complete}
+$T$ は4次元の完備 Cohen--Macaulay 正規局所整域であり、$F$ 有限かつ弱 $F$ 正則である。
+$P$ は素イデアル、$L$ は $P$ 準素イデアルであり、
+\[
+ T/P=\Fp[[t]],\qquad T/L\cong\Fp[[t]][X]/(X^3).
+\]
+さらに $\delta\ne0$ であり、$t^i w\notin L$ が全 $i\ge0$ で、
+$\delta w^q\in L^{[q]}T[1/t]$ が全 $q$ で成り立つ。
+\end{lemma}
+
+\begin{proof}
+$R$ は excellent な標数 $p$ の弱 $F$ 正則局所環なので、
+Hochster--Huneke \cite[Corollary 7.28, Theorem 3.4(c)]{HHbase}
+により $T$ は弱 $F$ 正則かつ正規であり、局所環なので整域である。
+完備化は次元と Cohen--Macaulay 性を保つ。$T$ は $\Fp$ 上の7変数形式的冪級数環の商であるから
+$F$ 有限でもある。完備 Noether 局所環なので excellent である (\cite[Tag 07QW]{Stacks})。
+$R\to T$ は忠実平坦で、有限加群の完備化は $T$ とのテンソル積である
+(\cite[Tags 00MA, 00MC]{Stacks})。
+よって $\delta\ne0$ で、二つの商は $R/\pp$, $R/I$ の完備化である。
+後者では $X^3=0$ なので $(t,X)$ 進位相と $t$ 進位相が一致する。
+$T/L$ では定数項が零なら冪零で、定数項が非零なら $t$ を逆にした後に単元となり、
+$\Fp[[t]]$ 上の自由性から非零因子である。従って $L$ は $P$ 準素であり、
+$1,X,X^2$ が基底なので $t^iw\notin L$ となる。最後の所属は定理 \ref{thm:generic}
+の等式を写せばよい。ここでは tight closure が完備化と交換するとは仮定していない。
+\end{proof}
+
+\begin{corollary}\label{cor:pt}
+$T$ でも $s(T)=0$ である。$\mathfrak n$ 準素イデアルのどの対 $U\subsetneq V$ についても
+$e_{\mathrm{HK}}(U)-e_{\mathrm{HK}}(V)>0$ であり、Polstra--Tucker \cite[Questions 7.2, 7.3]{PT}
+の二つの等式はこの環では実現できない。
+\end{corollary}
+
+\begin{proof}
+補題 \ref{lem:complete} により $w\in(LT[1/t])^*\setminus LT[1/t]$ である。
+従って $T$ は強 $F$ 正則でない。$T$ は $F$ 有限局所整域なので
+\cite[Theorem 5.1]{PT} より $s(T)=0$ である。また完備かつ弱 $F$ 正則なので
+\cite[Corollary 5.6]{PT} により重複度の差は正である。
+第7.2問はこの差が $s(T)$ に等しくなる対を求めている。
+第7.3問の等式は、剰余体が完全なここでは、すべての $e$ で $\Fe T$ の最大自由直和因子の階数が
+\[
+ \frac{\ell_T(T/U^{[q]})-\ell_T(T/V^{[q]})}{\ell_T(V/U)}
+\]
+に等しいというものである。$q^4$ で割って極限をとれば左辺は零、右辺は正となる。
+\end{proof}
+
+\subsection{局所コホモロジーの零化指数}\label{subsec:lc}
+
+$H^0_{\mathfrak n}(N)$ は加群 $N$ の元のうち $\mathfrak n$ のある冪で消えるもの全体である。
+$N$ が有限生成なら、部分加群 $0:_N\mathfrak n^r$ の昇鎖は停止する。
+Hochster の第3問は、$N=T/L^{[q]}$ と動かしたときに、これらを消す指数を
+一つの定数 $b$ で常に $bq$ 以下にできるかを問う。とくに完備弱 $F$ 正則局所環、
+$P$ 準素イデアル、$\dim T/P=1$ という場合を指定している。
+
+\begin{theorem}\label{thm:lc}
+補題 \ref{lem:complete} の $T,L$ について
+\[
+ \lambda_e=\min\{r\ge0:\mathfrak n^r H^0_{\mathfrak n}(T/L^{[q]})=0\}
+ \quad\text{とおくと}\quad
+ \liminf_{e\to\infty}\frac{\lambda_e}{q^{3/2}}\ge\sqrt{\frac{2}{27}} .
+\]
+\end{theorem}
+
+\begin{proof}
+$\xi_e=\delta w^q\bmod L^{[q]}$ は $t$ のある冪で消える。
+$\sqrt{L^{[q]}+(t)}=\mathfrak n$ なので $\xi_e\in H^0_{\mathfrak n}(T/L^{[q]})$ である。
+この一元だけで十分である。実際、$t^r\xi_e=0$ なら、忠実平坦性から
+$t^r\delta X^{2q}\in I^{[q]}R$ となる。左辺は斉次で、$I^{[q]}B$ も斉次イデアルである。
+分母 $g\in B\setminus\mm$ を払い、左辺と同じ次数の成分を比較すると、
+$g$ の定数項 $g_0\in A^\times$ だけが掛かる。従って $t^r\delta X^{2q}\in I^{[q]}B$ である。
+逆向きは明らかなので、$\xi_e$ を消す最小の $t$ の指数は命題 \ref{prop:denominator} の $s_q$ に等しい。
+$t^{\lambda_e}\xi_e=0$ から $\lambda_e\ge s_q$ となり、同命題が下界を与える。
+\end{proof}
+
+従って第3問後半の仮定をすべて満たしても、どの $b$ についても十分大きい全 $q$ で
+$\mathfrak n^{bq}\xi_e\ne0$ である。一般の線形零化の失敗については、
+Trung--Truong \cite[Theorem A(1)]{TT} が標数 $2$、商の次元 $2$ の例を報告している。
+
+\subsection{有限部分加群に見えない tight closure}\label{subsec:artin}
+
+同じ現象を一つの加群の中で見る。$T$-加群 $N$ に対し
+$\mathcal F^e(N)=T\otimes_{F^e,T}N$ と書く。第1因子の右作用を $q$ 乗でひねるので、
+$1\otimes az=a^q\otimes z$ である。
+$z\in0_N^*$ とは、ある $0\ne d\in T$ に対し十分大きい全 $e$ で
+$d(1\otimes z)=0$ が $\mathcal F^e(N)$ において成り立つことをいう。
+また $0_N^{*{\mathrm{fg}}}$ は、有限生成部分加群 $N'\subseteq N$ についての
+$0_{N'}^*$ の和集合とする。これらの所属は加群の準同型で保たれる。
+
+\begin{proposition}\label{prop:artin}
+$D=T/L$ とし、$M=D[1/t]/D$ とおく。$M$ は Artin 加群であり、
+\[
+ 0_M^{*{\mathrm{fg}}}=0,\qquad 0\ne \zeta=\frac{X^2}{t}+D\ \in 0_M^* .
+\]
+従って Lyubeznik--Smith \cite[Conjecture 8.1]{LS01} の等式は零部分加群ですでに破れる。
+\end{proposition}
+
+\begin{proof}
+$D$ は $V_0=\Fp[[t]]$ 上階数3の自由加群なので、
+$M$ は $V_0$-加群として $(\Fp((t))/V_0)^3$ に同型である。
+$\Fp((t))/V_0$ の真部分加群はすべて $t^{-h}V_0/V_0$ の形で有限長である。
+実際、極の位数が非有界なら全体を生成し、有界なら最大の位数をもつ一元で生成される。
+従って $M$ は $V_0$ 上、ゆえに $T$ 上も Artin 加群である。
+$\zeta\ne0$ は $D$ の基底から分かる。
+
+任意の有限生成部分加群は、ある一つの
+\[
+ M_h=t^{-h}D/D\cong T/(L+t^hT)
+\]
+に含まれる。$T$ は弱 $F$ 正則なので、巡回加群 $M_h$ では $0_{M_h}^*=0$ である。
+これで $0_M^{*{\mathrm{fg}}}=0$ が分かる。一方、テンソル積の右完全性と局所化から
+\[
+ \mathcal F^e(M)\cong
+ \operatorname{coker}\bigl(T/L^{[q]}\longrightarrow (T/L^{[q]})[1/t]\bigr).
+\]
+ここで矢印の単射性は必要ない。$1\otimes\zeta$ は $X^{2q}/t^q$ の類で、
+補題 \ref{lem:complete} より $\delta$ 倍は零となる。
+\end{proof}
+
+$\zeta$ はどの段 $M_h$ $(h\ge1)$ にも現れ、その表示は $t^{h-1}X^2$ である。
+その Frobenius 像を $\delta$ 倍した元が $\mathcal F^e(M)$ で消えるのは、指数ごとにさらに先の段に進めるからである。
+初めに $h$ を固定すると、同じ消滅を全指数で得ることはできない。
+
+\subsection{標準イデアルの Koszul コホモロジー}\label{subsec:koszul}
+
+$J\subset T$ を標準加群 $\omega_T$ と同型なイデアルとする。
+その存在をこの例で確認しておく。命題 \ref{prop:structure} より
+$T$ は $Q=\Fp[[t,X,Y,Z]]$ 上有限自由である。
+実際、$B/(t,X,Y,Z)$ では $a^2=b^2=c^2=0$ であるから、
+$(t,X,Y,Z)$ の上の極大イデアルは $\mm$ だけであり、完備化の二つの位相は一致する。
+正則局所環 $Q$ の正規化双対化複体は $Q[4]$ なので、有限局所写像の双対性により
+$\omega_T=\Hom_Q(T,Q)$ である
+(\cite[Tags 0AX1, 0AWS]{Stacks})。分数体に移すと、これは有限次拡大
+$\operatorname{Frac}(T)/\operatorname{Frac}(Q)$ の線形双対となり、
+拡大体上1次元である。$Q$ 上自由なのでこの双対に埋め込まれ、分母を払えば $T$ のイデアルになる。
+
+任意のパラメータ系 $\mathbf y=(y_1,\ldots,y_4)$ について
+$b_{\mathbf y}=y_1\cdots y_4$, $Q_i=(y_1^i,\ldots,y_4^i)T$ と書く。
+Hochster \cite[Epilogue, Question 5]{Ho94} の写像は
+\[
+ \theta_{e,r}\colon J^{[q]}/Q_q J^{[q]}
+ \ \xrightarrow{\ \cdot b_{\mathbf y}^{q(r-1)}\ }\ J^{[q]}/Q_{qr} J^{[q]}
+ \qquad (r\ge1)
+\]
+である。ここで原文の分母は、加群 $J^{[q]}$ をパラメータの冪で割る意味に明記した。
+各 $e$ を固定すれば、始域は有限長なので増大する核は安定する。
+問われているのは、パラメータ系を適切に選べば、安定する段を $e$ によらず選べるかどうかである。
+
+\begin{theorem}\label{thm:koszul}
+上の $T$ の任意の標準イデアル $J$、任意のパラメータ系 $\mathbf y$、
+任意の $r_0\ge1$ に対し、ある $e\ge1$ と $r>r_0$ が存在して
+\[
+ \ker\theta_{e,r_0}\subsetneq\ker\theta_{e,r}
+\]
+となる。
+\end{theorem}
+
+\begin{proof}
+$E_T$ を剰余体の移入包とする。$T$ は完備 Cohen--Macaulay 局所環なので
+正規化双対化複体は $J[4]$ である。従って
+\[
+ E_T\simeq H^4_{\mathfrak n}(J)
+   \simeq \varinjlim_{i\ge1} J/Q_iJ
+ \qquad\text{(遷移写像は $b_{\mathbf y}$ 倍)}
+\]
+である (\cite[Tags 0AWS, 0A82]{Stacks}。後の同型は Čech 複体の最高次から従う)。
+$J$ は極大 Cohen--Macaulay 加群なので $\mathbf y$ は $J$ 上の正則列である。
+従って $(Q_{i+1}J:_J b_{\mathbf y})=Q_iJ$ であり、遷移写像は単射である。
+この等式は各 $y_j$ で順にイデアル商をとれば従う。他の3元の冪を法として
+$y_j$ は非零因子なので、その都度 $y_j$ の指数だけを1下げられる。
+特に最初の段 $J/Q_1J$ は $E_T$ の非零部分加群であり、
+移入包の本質拡大性からその socle $0:_{E_T}\mathfrak n$ を含む。
+
+命題 \ref{prop:artin} の $\zeta$ は $\mathfrak n$ で消える。
+実際、$T/L$ で極大イデアルは $(t,X)$ であり、
+$t\zeta=X^2+D=0$, $X\zeta=0$ である。
+$T\zeta$ から $E_T$ の socle への同型を、移入性により $M\to E_T$ に延長する。
+$\zeta$ の像を最初の段で $z\in J$ によって表せば $z\notin Q_1J$ であり、
+すべての $e$ で $\delta(1\otimes\bar z)=0$ が $\mathcal F^e(E_T)$ で成り立つ。
+ここで $\bar z$ は $z$ の $E_T$ における像である。
+
+この消滅を $\theta_{e,r}$ の条件に直す。$\mathcal F^e$ は帰納極限と交換し、
+各段で自然な全射
+\[
+ \mathcal F^e(J/Q_iJ)\longrightarrow J^{[q]}/Q_{iq}J^{[q]},
+ \qquad a'\otimes\bar z'\longmapsto a'(z')^q
+\]
+がある。右側の遷移は $b_{\mathbf y}^q$ 倍で、これらの全射は遷移と可換である。
+従って $\delta z^q$ の類は右側の極限で零になり、各 $e$ につきある段 $r$ で
+$\theta_{e,r}(\overline{\delta z^q})=0$ となる。
+ここでは $\mathcal F^e(J)\to J^{[q]}$ の単射性を使っていない。
+
+もし $r_0$ が全 $e\ge1$ に共通の安定段なら、すべての $q=p^e$, $e\ge1$ で
+\[
+ \delta\bigl(b_{\mathbf y}^{r_0-1}z\bigr)^q
+    \in Q_{qr_0}J^{[q]}=(Q_{r_0}J)^{[q]}.
+\]
+右辺は一つのイデアルの Frobenius 冪である。$\delta\ne0$ と $T$ の弱 $F$ 正則性により
+$b_{\mathbf y}^{r_0-1}z\in Q_{r_0}J$ となる。これは最初の段の非零元が
+$r_0$ 段で零になることを意味し、遷移の単射性に反する。
+\end{proof}
+
+最後に、核が安定するまでに必要な段数を測る。ここで再び、
+弱 $F$ 正則性の証明に使った写像の精度が現れる。
+
+\begin{corollary}\label{cor:kernel-rate}
+$J,\mathbf y$ を固定し、$\ker\theta_{e,r}$ が以後変わらなくなる最小の $r$ を $r_e$ とする。
+$t^c\in Q_1$ となる任意の整数 $c\ge1$ に対して
+\[
+ \liminf_{e\to\infty}\frac{r_e}{\sqrt q}\ \ge\ \frac{1}{4c}\sqrt{\frac{2}{27}} .
+\]
+$y_1=t$ のときは右辺を $\sqrt{2/27}$ に替えられる。
+\end{corollary}
+
+\begin{proof}
+命題 \ref{prop:denominator} と同じ $H$ を選び、
+$M_e=\lfloor\Gamma_H/q\rfloor=\sqrt{2/27}\sqrt q+O(1)$ とする。
+十分大きい $q$ で命題 \ref{prop:map} を $\ell=1$, $j=0$ で使い、
+$\mm$ で局所化し完備化すると、$T$-線形写像
+\[
+ \Phi_e\colon\Fe T\longrightarrow T/t^{M_e}T,\qquad \Phi_e(\Fe\delta)=1
+\]
+を得る。実際、$\Fe R$ は有限で、$(\mm R)^i\Fe R=\Fe((\mm^{[q]}R)^i)$ である。
+各 $e$ を固定すれば $\mm^{[q]}R$ は $\mm R$ 準素なので、完備化は $\Fe T$ になる。
+
+定理 \ref{thm:koszul} の証明の $z$ に対して $u_e=b_{\mathbf y}^{r_e-1}z$ とおく。
+各 $e$ で核の安定性から $\delta u_e^q\in(Q_{r_e}J)^{[q]}$ となる。
+これに $\Phi_e$ を施し、$u_e\in J$ を使うと
+\[
+ u_e\in Q_{r_e}J+(J\cap t^{M_e}T).
+\]
+一方、単射な遷移により $u_e\notin Q_{r_e}J$ である。
+昇鎖 $(J:_T t^i)$ はある $a$ 以後一定なので、
+$M_e\ge a$ なら $J\cap t^{M_e}T=t^{M_e}(J:_T t^a)\subseteq t^{M_e-a}J$ となる。
+従って $t^{M_e-a}\notin Q_{r_e}$ である。
+
+$Q_1$ は $\mathfrak n$ 準素なので $c$ は選べる。4個の生成元のうち少なくとも一つが
+$r$ 回現れることから $Q_1^{4(r-1)+1}\subseteq Q_r$ となる。
+従って $M_e-a<c(4(r_e-1)+1)$ であり、下界が従う。
+$y_1=t$ のときは $t^{r_e}\in Q_{r_e}$ より直接 $M_e-a<r_e$ を得る。
+\end{proof}

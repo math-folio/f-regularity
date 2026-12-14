@@ -1,0 +1,291 @@
+\section{二つのテストイデアルと \texorpdfstring{$F$}{F}-signature}\label{sec:tests}
+
+弱 $F$ 正則性を調べるには、イデアルごとに tight closure を計算すればよい。
+これに対し、強 $F$ 正則性では $R$ に値をとるすべての Frobenius 写像が問題になる。
+この二つの調べ方の違いを、以下ではイデアルの等式として記述する。
+
+\subsection{二つの定義}
+
+$D$ を完全体上本質的有限型の整域とする。Schwede--Tucker
+\cite[Definition 3.12, Definition 5.12, Remark 5.13]{ST} に従い、
+\[
+ \tau_{\mathrm{fg}}(D)=\bigcap_{L\subseteq D}(L:L^*)
+\]
+を \term{finitistic test ideal} と呼ぶ。交わりは全イデアルにわたる。
+\cite[Definition 5.7]{ST} では乗数 $d\ne0$ による所属をすべての $e\ge0$ に要求する。
+本稿の定義で $e\ge e_0$ のとき所属が成り立ち、$0\ne u\in L$ なら、
+$d$ を $du^{p^{e_0}}$ に替えれば小さい指数も補える。$L=0$ の場合は整域性を使えばよい。
+一方、$D$ の非零イデアル $H$ で
+\begin{equation}\label{eq:compatible}
+  \theta(F_*^e H)\subseteq H\qquad
+  (e\ge1,\ \theta\in\Hom_D(F_*^e D,D))
+\end{equation}
+を満たすもののうち最小のものを \term{big test ideal} $\tau_b(D)$ と呼ぶ。
+\cite[Theorem 3.19]{ST} により $\tau_b(D)=D$ は強 $F$ 正則性と同値である。
+本節の環については最小性も直接証明する。
+
+\begin{theorem}\label{thm:tests}
+定理 \ref{thm:main} の環で
+\[
+ \tau_b(R)=\pp\ \subsetneq\ R=\tau_{\mathrm{fg}}(R).
+\]
+さらに $E=R[1/t]$ または $R_\pp$ とすると、
+\[
+ \tau_b(E)=\pp E=\tau_{\mathrm{fg}}(E)\ \subsetneq\ E=\tau_{\mathrm{fg}}(R)E .
+\]
+\end{theorem}
+
+最初の式は \cite[Conjecture 5.14]{ST} の反例である。すでに命題
+\ref{prop:p-compatible} から $\tau_b(R)\subseteq\pp$ が分かり、弱 $F$ 正則性から
+$\tau_{\mathrm{fg}}(R)=R$ が分かる。この二つだけでも不一致は従う。
+逆包含を示すと、二つの値の差がどこで生じるか、また局所化と交換しないのは
+どちらのテストイデアルかまで分かる。
+
+\subsection{頂点を除いた一般ファイバー}
+
+\begin{lemma}\label{lem:regular-away}
+$\BK$ の $(\BK)_+$ 以外の素イデアルでの局所環は正則である。
+\end{lemma}
+
+\begin{proof}
+$C=\BK$ と書く。命題 \ref{prop:structure} の表示を $K$ 上に移す。
+まず $a,b,c$ の少なくとも一つが素イデアルに入らないとする。
+\eqref{eq:quadratic} と $\eta\ne0$ より少なくとも二つが入らない。
+巡回置換して $ab$ を逆にし、
+\[
+ r=b/a=y/x,\qquad s=c/a=z/x,\qquad h=Y/a-t^2s^2
+\]
+とおく。生成元の式から
+\[
+ sh=1-tr^3,\qquad X/a=(s^2-th)/r,\qquad
+ Z/a=(r^3-ts^3+t^2)/r .
+\]
+したがって $C[1/(ab)]=K[a^{\pm1},r^{\pm1},s,h]$ である。
+$t=(1-sh)/r^3$ なので、右辺は $\Fp[a^{\pm1},r^{\pm1},s,h]$ で
+$\Fp[t]$ の非零元を逆にした環である。$a,r,s,h$ は $\Fp$ 上代数的に独立である。
+実際、これらが生成する体は $K(a,b,c)$ であり、系 \ref{cor:properties}(2)
+の格子の計算から $\Fp$ 上の超越次数は $4$ である。従ってこの開集合は正則である。
+この議論は標数 $3$ でも $K$ の完全性を要しない。
+
+次に $a,b,c$ がすべて素イデアルに入るとする。頂点の外なので、巡回置換により
+$X$ が入らないとしてよい。$K$ 上の6変数多項式環でこの素イデアルの逆像を
+$\mathfrak q$ とし、その剰余体で関係式の一次部分を調べる。
+\eqref{eq:quadratic} の初めの2本の微分は
+\[
+ Z\,da+tX\,dc,\qquad tY\,da+X\,db
+\]
+であり、一次独立である。$Y,Z$ のいずれかが剰余体で非零なら、
+\eqref{eq:cubic} の微分は $dZ$ または $dY$ の係数が非零である。
+ともに零なら、その微分は $tX^2\,da$ である。いずれの場合も3本の微分が独立であり、
+従って3本の式の類は $\mathfrak q/\mathfrak q^2$ を局所化した空間で独立である。
+表示の核は高さ $6-3=3$ の素イデアルである。実際 $C$ の分数体は $K(a,b,c)$ である。
+正則局所環で独立な3本を正則パラメータ系に延ばせるので、それらで割った環は正則局所整域である。
+3本が生成する素イデアルと表示の核は高さが等しく、局所化後に一致する。
+\end{proof}
+
+\Needspace{5\baselineskip}
+\subsection{分母を取り除く写像}
+
+\begin{lemma}\label{lem:exact-traces}
+各 $q=p^e$, $e\ge1$ について $R$-線形写像 $\psi_j\colon\Fe R\to R$
+$(0\le j<q)$ があり、
+\[
+ \psi_j(\Fe t^i)=
+ \begin{cases}1&i=j,\\0&i\ne j\end{cases}
+ \qquad(0\le i<q)
+\]
+となる。特に \eqref{eq:compatible} を満たす $R$ のイデアル $H$ は
+$H=H[1/t]\cap R$ を満たす。
+\end{lemma}
+
+\begin{proof}
+$B$ 上で、$h\in B_{qn}$ に対して
+\[
+ \psi_j(\Fe h)=\Tr\bigl(\Fe(t^{q-1-j}\Delta^{q-1}h)\bigr)
+\]
+とし、他の次数では零とする。命題 \ref{prop:map} の次数計算と同様に $B$-線形で、
+値は $S_{4n}$ に属する。$\Delta^{q-1}h\in J_\sigma^{qn+q-1}$ なので
+補題 \ref{lem:frobenius-power} より値は各 $J_\sigma^n$ に入り、従って $B_n$ に入る。
+ここでは $t$ の冪を法とする近似は不要である。跡の定義から $t^i$ における値を得る。
+$\mm$ で局所化して求める写像を得る。
+
+$t^N z\in H$ とする。$q>N$ を取ると $t^N z^q\in H$ であるから、
+$z=\psi_N(\Fe(t^N z^q))\in H$ である。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:tests} の証明]
+まず $E$ の非零イデアル $H$ が \eqref{eq:compatible} を満たすとする。
+この条件は任意の局所化に移る。実際、$\Fe E$ は有限表示であるから
+$\Hom$ と局所化が交換し、$\Fe H$ の局所化も第\ref{sec:reduction}節の同型で
+局所化したイデアルの Frobenius 直像になる。
+$\pp E$ は極大イデアルで、これ以外の点では補題 \ref{lem:regular-away} により正則である。
+これらの局所環は完全体 $\Fp$ 上本質的有限型の正則整域なので強 $F$ 正則である
+(\cite[Theorems 3.19, 3.21]{ST})。従って $H$ の非零元を $1$ に送る写像が局所的に存在し、
+その点で $H$ は単位イデアルになる。よって $\pp E\subseteq\sqrt H$。
+補題 \ref{lem:exact-traces} の $\psi_0$ を局所化すれば、
+$z^q\in H$ のとき $z=\psi_0(\Fe z^q)\in H$ となる。従って $H$ は根基イデアルである。
+命題 \ref{prop:p-compatible} により $\pp E$ 自身も条件を満たすので、$\tau_b(E)=\pp E$ を得る。
+
+$R$ の非零イデアルが同じ条件を満たせば、今の議論で $t$ を逆にした後に $\pp$ を含む。
+補題 \ref{lem:exact-traces} によって $R$ の中でも $\pp$ を含む。
+命題 \ref{prop:p-compatible} と合わせて $\tau_b(R)=\pp$ である。
+
+最後に $L$ を $E$ のイデアル、$z\in L^*$ とする。非零の $d\in E$ と $e_0\ge1$ を
+$e\ge e_0$ ならば $dz^q\in L^{[q]}$ となるように選ぶ。イデアル
+\[
+ H_d=\sum_{e\ge e_0}\ \sum_{\theta\in\Hom_E(\Fe E,E)}
+                \theta(\Fe(dE))
+\]
+は非零である。実際、分数体上で $\Fe d$ に非零の値をとる線形形式があり、
+$\Fe E$ の有限表示性で分母を払える。
+$\varphi\colon F_*^f E\to E$ に対し $\varphi\circ F_*^f\theta$ は指数 $e+f$ の写像なので、
+$H_d$ は \eqref{eq:compatible} を満たす。従って
+$\pp E\subseteq H_d\subseteq(L:z)$ である。後の包含は
+$z\,\theta(\Fe(du))=\theta(\Fe(duz^q))\in L$ による。
+一方 $L=IE$, $z=X^2$ とすれば、定理 \ref{thm:closure} と
+$E/IE=K[X]/(X^3)$ から $(IE:X^2)=\pp E$ となる。これで $\tau_{\mathrm{fg}}(E)=\pp E$ が従う。
+\end{proof}
+
+\begin{remark}\label{rem:prior}
+予備稿 \cite[\S1.3, Theorem C]{AL} も各素標数で二つのテストイデアルが異なる
+4次元完備正規局所整域を報告している。同稿の記述ではその環は Cohen--Macaulay でなく、
+剰余体は非完全である。本稿の $R$ は Cohen--Macaulay で、剰余体は $\Fp$、
+しかも $\tau_{\mathrm{fg}}(R)=R$ である。二つの真のイデアルが異なるだけでは
+弱 $F$ 正則性は得られない。ここでの計算は同稿の結果を使っていない。
+\end{remark}
+
+\subsection{自由直和因子の数と Hilbert--Kunz 重複度}\label{subsec:signature}
+
+$a_e$ を $\Fe R$ が直和因子として含む自由 $R$-加群の最大階数とする。
+剰余体は $\Fp$ で $\dim R=4$ なので、$F$-signature は $s(R)=\lim_e a_e/q^4$ である
+(\cite[Theorem 3.2]{PT})。
+$\mm R$ 準素イデアル $L$ の Hilbert--Kunz 重複度を
+$e_{\mathrm{HK}}(L)=\lim_e\ell_R(R/L^{[q]})/q^4$ と書く
+(\cite[Theorem 8.27]{ST})。二つの重複度の差から $s(R)$ を回収するとき、
+下限と最小値の区別がこの環では実際に現れる。
+
+\begin{corollary}\label{cor:signature}
+各 $e\ge1$ で $a_e=q$ である。また $\mm R$ 準素イデアルの真の包含
+$L\subsetneq N$ に対して
+\[
+ d(L,N)=\frac{e_{\mathrm{HK}}(L)-e_{\mathrm{HK}}(N)}{\ell_R(N/L)}
+ \quad\text{とおくと}\quad
+ d(L,N)>0,\qquad \inf_{L\subsetneq N}d(L,N)=s(R)=0 .
+\]
+従って Schwede--Tucker \cite[Question 8.37]{ST} の等号を満たす対は存在しない。
+\end{corollary}
+
+\begin{proof}
+補題 \ref{lem:exact-traces} の $q$ 本の写像を並べると、$\Fe t^i$ が標準基底に移るので
+$\Fe R\to R^q$ は分裂全射である。逆に、任意の全射 $\Fe R\to R^a$ を剰余体に落とすと、
+命題 \ref{prop:p-compatible} により $\Fe\pp$ は零に移る。
+また $\Fe(t^qR)=t\Fe R$ も零に移る。そこで
+\[
+ \Fe\bigl(R/(\pp+t^qR)\bigr)\cong\Fe(A/t^qA)\longrightarrow\Fp^a
+\]
+が全射となる。左辺の $\Fp$ 次元は $q$ なので $a\le q$ である。
+よって $a_e=q$、従って $s(R)=0$ となる。
+
+第\ref{sec:complete}節の冒頭で確認するように、$T=\widehat R$ は $F$ 有限な完備局所整域であり
+弱 $F$ 正則である。完備化は忠実平坦で、有限長加群の長さを保つ。
+従って $LT\subsetneq NT$ であり、各 Frobenius 冪による商の長さも変わらない。
+もし二つの重複度が等しければ、Hochster--Huneke の長さ判定の完備 $F$ 有限局所整域版
+(\cite[Corollary 5.6]{PT}、原典は \cite[Theorem 8.17]{HH90})
+により $(LT)^*=(NT)^*$、従って $LT=NT$ となり矛盾する。
+各 $q$ の長さの大小から $d(L,N)>0$ が従う。
+
+$R$ は $F$ 有限局所環なので、Polstra--Tucker \cite[Theorem A, Corollary 6.5]{PT}
+の下限公式が適用できる。同定理では $N=R$ も許すが、この場合の比は
+$e_{\mathrm{HK}}(L)/\ell_R(R/L)$ である。ここで $N=R$ を除いても下限が変わらないことは、
+同定理の長さ $1$ の対による表示から分かる。実際、そのような対で $N=R$ となるのは
+$L=\mm R$ のときだけで、この値 $e_{\mathrm{HK}}(\mm R)$ は正である。
+これは $(\mm R)^{[q]}\subseteq(\mm R)^q$ と Hilbert--Samuel 多項式の最高次係数の正値性による。
+従って真の準素イデアル同士でも下限は零である。
+\end{proof}
+
+\subsection{一つの Frobenius 冪で所属を判定できるか}
+
+$R$ は弱 $F$ 正則なので、任意の有限生成加群のすべての部分加群が tightly closed である
+(\cite[Theorem 6.1]{Ho22})。従って任意の $0\ne d\in R$ が有限生成加群に対する
+テスト元になる。しかし、乗数 $d$ を固定し、一つの大きい $q$ での所属だけから判定できるかは
+$d$ によって変わる。Hochster--Huneke \cite[Definition 2.2]{HHtest} に従い、
+すべての $q=p^e\ge q_0$ とすべての $z\in R$ に対し
+\[
+ dz^q\in L^{[q]}\ \Longrightarrow\ z\in L^*
+\]
+が成り立つ $p$ の冪 $q_0$ を、$d,L$ に対する\term{テスト指数}という。
+
+\begin{corollary}\label{cor:test-exponent}
+$0\ne d\in R$ とする。$d,I$ に対するテスト指数が存在するためには
+$d\notin\pp$ が必要十分である。このとき $d$ だけに依存するテスト指数を
+$R$ の全イデアルに共通に選べる。
+\end{corollary}
+
+\begin{proof}
+$d\in\pp$ なら、定理 \ref{thm:generic} より各 $q$ で $dX^{2q}\in I^{[q]}R_t$ となる。
+分母を払い、$h$ を十分大きく取れば $d(t^hX^2)^q\in I^{[q]}R$ である。
+ところが $t^hX^2\notin I^*=I$ である。ここで $h$ は $q$ ごとに選んでよい。
+
+$d\notin\pp$ なら、$R/\pp=A$ において $d$ の像を $u_0t^i$ と書ける
+($u_0\in A^\times$, $i\ge0$)。任意の $q>i$, $e\ge1$ をとる。
+補題 \ref{lem:exact-traces} と命題 \ref{prop:p-compatible} から
+\[
+ \psi_i\bigl(\Fe(u_0^{-1}d)\bigr)\equiv1\pmod\pp .
+\]
+左辺は局所環 $R$ の単元である。任意のイデアル $L$ で $dz^q\in L^{[q]}$ なら、
+$u_0^{-1}$ を掛けて $\psi_i$ を施すと、この単元と $z$ の積が $L$ に入る。
+従って $z\in L$ である。
+\end{proof}
+
+$L=I$ に限れば、$d\notin\pp$ のとき $q_0=1$ でよい。
+実際、$d$ は $R_\pp$ の単元なので $z^q\in I^{[q]}R_\pp$ となり、
+$q>1$ なら局所化した $\psi_0$ を施して $z\in IR_\pp$ を得る。$q=1$ でも明らかである。
+$R/I$ は $R_\pp/IR_\pp=K[X]/(X^3)$ に埋め込まれるので、$z\in I$ となる。
+全イデアルに共通の指数は $1$ とは限らない。例えば $d=t^p$、$L=tR$、$q=p$ では
+$d\cdot 1^q\in L^{[q]}$ だが $1\notin L$ である。
+
+\subsection{有限拡大の分裂と Frobenius 写像の分裂}
+
+整域 $D$ が \term{splinter} であるとは、どの加群有限な整域拡大 $D\subseteq U$ も
+$D$-加群として分裂することをいう。有限射でスペクトル上全射な一般の $D$-代数についての定義とも一致する。
+実際、零イデアルの上の素イデアルでその代数を割れば整域拡大になり、分裂を引き戻せる。
+
+\begin{corollary}\label{cor:splinter}
+$R$ は splinter である。さらに3次元局所整域 $R_\pp$ は splinter でありながら弱 $F$ 正則でない。
+\end{corollary}
+
+\begin{proof}
+$R\subseteq U$ を加群有限な整域拡大とする。分数体上で $1$ を $1$ に送る線形形式を選び、
+有限個の生成元について分母を払って、$d=\lambda(1)\ne0$ となる $R$-線形写像
+$\lambda\colon U\to R$ を取る。補題 \ref{lem:delta} の証明により、
+ある $e',\ell$ と $R$-線形写像 $\psi\colon F_*^{e'}R\to R$ があり、
+$\psi(F_*^{e'}d)=\delta^\ell$ である。従って
+\[
+ \lambda'(v)=\psi\bigl(F_*^{e'}\lambda(v^{p^{e'}})\bigr)
+\]
+も $R$-線形で $\lambda'(1)=\delta^\ell$ となる。各 $M\ge1$ ごとに
+命題 \ref{prop:map} の写像を局所化して $\Phi(\Fe\delta^\ell)=1$ となる $q$ と $\Phi$ を選ぶ。
+すると $v\mapsto\Phi(\Fe\lambda'(v^q))$ は $1$ を $1$ に送る $R$-線形写像 $U\to R/t^MR$ である。
+
+ここで $U$ の有限表示に $1$ を生成元として加える。分裂の存在は、生成元の像が関係式を満たし
+$1$ の像が $1$ となること、すなわち固定した有限連立一次方程式 $A_0 v_0=b_0$ の可解性である。
+上の構成から $b_0$ の $\operatorname{coker} A_0$ における類はすべての
+$t^M\operatorname{coker} A_0$ に入る。この余核は有限生成で $t\in\mm R$ なので、
+Krull の交叉定理からその類は零となり、$R$ 上で分裂が得られる。
+
+$R_\pp$ の加群有限な整域拡大の生成元に $R\setminus\pp$ の元を掛けて、
+それぞれのモニック方程式の分母を払えば、$R$ 上整な元にできる。
+これらが生成する有限 $R$-代数で得た分裂を局所化すればよい。
+$R_\pp$ の次元と弱 $F$ 正則性の失敗は定理 \ref{thm:main} による。
+\end{proof}
+
+この証明では $U$ を固定したまま $q$ を動かせる。
+一方、強 $F$ 正則性に必要な分裂では $q$ とともに始域 $\Fe R$ 自体が変わるので、
+同じ有限連立一次方程式に帰着できない。
+$R$ 自身が Bhatt ら \cite[Remark 6.16]{BMP} の述べた、局所的に
+splinter から強 $F$ 正則性を導けるという予想に反する。
+実際、同論文の第6節で $\operatorname{Spec}R$ と境界 $0$ を取ればよい。
+$R$ は $F$ 有限な正規局所整域で、正則局所環の商なので双対化複体をもち、
+第1.4節で見たように $\mathbb Q$-Gorenstein でない。
+三次元の完備局所 splinter が弱 $F$ 正則でない例は \cite[Theorem B]{AL} でも報告されている。
+本稿では弱 $F$ 正則な局所環の高さ3の素点でこの現象が起こる。

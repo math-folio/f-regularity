@@ -1,0 +1,172 @@
+\section{有限型環での二つの応用}\label{sec:affine}
+
+$R$ は有限体上\emph{本質的}有限型である。Brenner \cite[Problem 8.3]{Br} は、
+有限体上\emph{有限型}の整域で tight closure と plus closure が常に一致するかを問う。
+また Hochster \cite[Epilogue, Question 6]{Ho94} は、弱 $F$ 正則な点の集合が開かどうかを、
+代数閉体上のアフィン環の場合にも問うている。どちらにも同じ係数環の変更が役立つ。
+一般点で得た所属を、すべての $q$ に共通の一つの開集合で証明し直す。
+
+\subsection{係数環を多項式環に戻す}
+
+$k$ を標数 $p$ の完全体とする。第\ref{sec:ring}節の $J_\sigma$ と6個の生成元の式を
+$k[t,x,y,z]$ で使い、
+\[
+ C=\bigoplus_{n\ge0}(J_x^n\cap J_y^n\cap J_z^n)_{4n},\qquad
+ C'=C[1/t],\qquad P_C=C_+,\qquad \mathfrak m_C=P_C+(t)
+\]
+とおく。次数は引き続き $x,y,z$ に関するものである。
+$I_C=(a,b,c,u,v)C$, $w=X^2$, $\delta=abc$ と書く。
+$C/P_C=k[t]$ なので $V(P_C)$ はアフィン直線であり、その原点が $\mathfrak m_C$ である。
+係数の局所化は各次数で三つの剰余への写像の核を保つ。従って係数環を
+$k[t]_{(t)}$ に局所化すれば、第\ref{sec:ring}節で $\Fp$ を $k$ に替えた環 $B(k)$ が得られる。
+
+\begin{lemma}\label{lem:affine}
+$C$ と $C'$ は有限生成 $k$-整域で、全 $q=p^e$ に対し
+\[
+ \delta w^q\in I_C^{[q]}C'.
+\]
+\end{lemma}
+
+\begin{proof}
+$A'=k[t,t^{-1}]$ とする。まず $q=1$ も含めて
+\begin{equation}\label{eq:affine-components}
+ C'_d=a^q C'_{d-q}+b^q C'_{d-q}+c^q C'_{d-q}
+            +u^q C'_{d-q}+v^q C'_{d-q}\qquad (d\ge 2q+1)
+\end{equation}
+を示す。各成分は有限 $A'$-加群である。全極大イデアルの剰余体 $F$ で
+この等式を調べるため、まず剰余体をとっても各成分が正しく得られることを確かめる。
+
+$S'=A'[x,y,z]$ とし、$j\ge1$, $m\ge0$ について
+\[
+ S'_{j+3m}\longrightarrow \bigoplus_\sigma(S'/J_\sigma^m)_{j+3m}
+\]
+を考える。右辺は補題 \ref{lem:monic} により有限自由である。
+$F$ 上では $t$ の像 $\alpha$ は非零なので、補題 \ref{lem:restriction} の証明がそのまま通る。
+実際、$y^3-\alpha z^3$ は $yz$ と互いに素であり、次数 $j\ge1$ なら
+各辺の両端での値は独立に指定できる。ここでは $1+\alpha^3=0$ の場合も除かない。
+よって剰余体上で全射である。
+有限余核に中山の補題を使えば $A'$ 上で全射となり、右辺は自由なので分裂する。
+従って核を $F$ に移すと $F$ 上で定義した $V_F(j,m)$ に一致する。
+特に $C'_n\otimes_{A'}F=V_F(n,n)$ $(n\ge1)$ である。
+
+以下、剰余体上で第\ref{sec:generic}節の議論を $2q+1$ から $d$ へ拡げる。
+補題 \ref{lem:edge} の写像
+\[
+ W_F(d-q,m-q)^2\longrightarrow W_F(d,m),\qquad
+ (h_1,h_2)\longmapsto \bar u^q h_1+\bar v^q h_2
+\]
+の核は $(\bar v^q h,-\bar u^q h)$, $h\in W_F(d-2q,m-2q)$ である。
+各辺の二つの一次式は $\alpha\ne0$ により独立で、各頂点で少なくとも一方が非零だからである。
+$d-2q\ge1$ なので像の次元は $6(d-q)-3(d-2q)=3d$、従って全射となる。
+補題 \ref{lem:descent} と同様に、$m=d,d-1,\ldots,d-q+1$ の順に辺から持ち上げる。
+第 $i+1$ 段の係数は $\Delta^i V_F(d-q,d-q-i)\subseteq V_F(d-q,d-q)$ に属し、
+最後に $\Delta^q V_F(d,d-q)$ が残る。
+
+ここで $m=d-q$, $D_0=d+3m$ とおく。$D_0>3(q-1)$ なので
+$V_F(d,m)$ の元を $x^qh_x+y^qh_y+z^qh_z$ と書ける。
+$D_0-2q\ge3m+1$ だから $J_x^m$ を法とする商では補題 \ref{lem:last} の $z^q$ 倍の同型が
+次数 $D_0-2q$ と $D_0-q$ でともに使える。$J_y^m,J_z^m$ を法とする商ではそれぞれ
+$x^q,y^q$ 倍を使う。従って各商で交代行列を作れ、
+その上三角成分は先ほどの全射を $j=d-2q$ で使って同時に持ち上げられる。
+交代行列による補正で各 $h_\sigma$ を $V_F(d-q,m)$ に取れる。
+$\Delta^q$ を掛け戻すと残りは $a^q,b^q,c^q$ の項となる。
+これで剰余体上の \eqref{eq:affine-components} が示された。
+乗法写像の有限余核に再び中山の補題を使うと $A'$ 上の等式を得る。
+
+$d=2q+1$ とすれば $aX^{2q}\in I_C^{[q]}C'$ である。$bc$ を掛けると所望の所属になる。
+また $q=1$ とすれば $C'$ は次数 $1,2$ の成分で $A'$ 上生成される。
+$B(k)$ は命題 \ref{prop:structure} の証明により $k[t]_{(t)}$ 上6元で生成される。
+この二つの有限生成系の分子が生成する $k[t]$-部分代数を $C_0'$ とする。
+各 $f\in C$ には $g\in k[t]\setminus(t)$ と $i\ge0$ があり、
+$gf,t^if\in C_0'$ である。$g,t^i$ は互いに素なので $f\in C_0'$ である。
+よって $C=C_0'$ は有限型である。整域性は多項式環への包含から従う。
+\end{proof}
+
+\subsection{直線上に弱 \texorpdfstring{$F$}{F} 正則な点が一つだけある}\label{subsec:locus}
+
+\begin{theorem}\label{thm:locus}
+$W(C)=\{\mathfrak q\in\operatorname{Spec} C:C_{\mathfrak q}\text{ は弱 }F\text{ 正則}\}$ とおくと
+\[
+ W(C)\cap V(P_C)=\{\mathfrak m_C\}.
+\]
+従って $W(C)$ は開でない。閉点だけに制限した部分空間でも開でない。
+\end{theorem}
+
+\begin{proof}
+$C_{\mathfrak m_C}=B(k)_{(t,B(k)_+)}$ である。第\ref{sec:ring}節から
+第\ref{sec:frobenius}節の証明を $k$ 上で適用する際の係数について補足する。
+法 $t$ の単項式の独立性と補間の三角行列は変わらず、命題 \ref{prop:PH} の
+$P_H$ は $\Fp[t]_{(t)}$ からそのまま移せる。$k$ は完全なので、Frobenius 基底は
+同じ単項式からなる。補題 \ref{lem:delta} で多項式の非零係数が $\kappa_0$ なら、
+係数射影の値をその $q'$ 乗根 $\kappa_0^{1/q'}$ で割ればよい。
+これで $k$ 上の任意の非零の乗数を $\delta$ の冪に取り替えられる。
+各 $\ell,M$ に対する命題 \ref{prop:map} の写像と Krull の交叉定理を使えば、
+拡大後のすべてのイデアルについて弱 $F$ 正則性が従う。
+
+一方、
+\[
+ (I_C:w)\subseteq P_C .
+\]
+実際、$gw\in I_C$ を $B(k)/I_CB(k)=k[t]_{(t)}[X]/(X^3)$ に写すと、
+$g$ の正次数部分は $(X)$ に入るので $g_0X^2=0$ となる。
+従って $g_0=0$ である。よって $P_C$ を含むすべての素イデアル $\mathfrak q$ で
+$w\notin I_CC_{\mathfrak q}$ となる。しかも $\mathfrak q\ne\mathfrak m_C$ ならば
+$t\notin\mathfrak q$ なので、補題 \ref{lem:affine} から
+$w\in(I_CC_{\mathfrak q})^*$ となる。
+
+直線の原点のみからなる集合は開でない。閉点に限っても $k[t]$ には無限個の
+モニック既約多項式があり、直線の任意の非空開集合は有限個を除く全閉点を含む。
+\end{proof}
+
+とくに $k$ を代数閉体に取れる。$C$ は体上有限型なので各局所環は excellent であり
+(\cite[Tags 07QU, 07QW]{Stacks})、Hochster の第6問の仮定を満たす。
+ここで調べたのは各点における $C$ の局所環であり、
+$t$ の値を固定したファイバーの局所環とは区別が要る。
+また、原点以外の直線上の閉点で局所環が弱 $F$ 正則でないから、$C$ 自体も弱 $F$ 正則でない。
+従って Jacobson 環についての \cite[Propositions 4.19, 4.20]{Ep} とも整合する。
+
+\subsection{有限体上有限型の環での plus closure}\label{subsec:plus}
+
+整域 $D$ のイデアル $J$ に対し、ある加群有限な整域拡大 $D\subseteq D'$ で
+$z\in JD'$ となる $z\in D$ の集合を $J^+$ と書く。これは分数体の代数閉包内の
+絶対整閉包 $D^+$ を用いた $JD^+\cap D$ と同じである。実際、一つの所属を
+表すのに必要な整元は有限個で足り、逆に有限拡大の分数体は代数閉包に埋め込める。
+
+\begin{theorem}\label{thm:plus}
+$k=\Fp$ とする。有限体上有限型の整域 $C'=C[1/t]$ と $J=I_CC'$ について
+\[
+ X^2\in J^*\setminus J^+ .
+\]
+さらに、局所化前の有限型環 $C$ でも $I_C^*C'\subsetneq J^*$ である。
+\end{theorem}
+
+\begin{proof}
+$J^*$ への所属は補題 \ref{lem:affine} による。一般に $J^+\subseteq J^*$ である。
+実際、上の $D'$ の分数体から $D$ の分数体への線形形式で $1$ を $1$ に送るものを取り、
+有限個の加群生成元の像の分母を払う。得られた $D$-線形写像 $\lambda:D'\to D$ は
+$\lambda(1)\ne0$ を満たす。$z^q\in J^{[q]}D'$ にこれを作用させれば、
+$\lambda(1)z^q\in J^{[q]}$ となる。
+
+もし $w=X^2\in J^+$ なら、$w$ の表示に現れる有限個の $C'$ 上整な係数に
+共通の $t^i$ を掛けて $C$ 上整にできる。実際、各モニック方程式の次数を $n$ として、
+第 $n-j$ 次の係数の分母が $t^{ij}$ で払えるように $i$ を選べばよい。
+従ってある有限整域拡大で $t^iw$ が $I_C$ の拡大に属し、$t^iw\in I_C^+$ となる。
+ところが、全 $i\ge0$ で
+\[
+ t^iw\notin I_C^* .
+\]
+さもなければ $\mathfrak m_C$ で局所化して $t^iw\in (IR)^*=IR$ となり、
+$R/I=A[X]/(X^3)$ に反するからである。これで plus closure への非所属を得た。
+同じ非所属は $w\notin I_C^*C'$ も示す。
+\end{proof}
+
+こうして Brenner \cite[Problems 8.1--8.3]{Br} の三問に対し、
+最初の問には茎 $C_{\mathfrak m_C}$、次の問には $C$ と元 $t$、最後の問には
+主開集合の座標環 $C'$ がそれぞれ反例を与える。最初の問と最後の問との間には
+補題 \ref{lem:affine} が必要である。一般点で $q$ ごとに異なる分母を許しただけでは、
+有限体上有限型という条件は保証されない。
+
+Hochster \cite[Epilogue, Questions 1, 8]{Ho94} の素標数での一般の局所化問題と
+絶対整閉包からの縮約の問題については、すでに \cite[p.\,572]{BM} の反例がある。
+ここでの追加条件は、局所化では逆にする元が一つであること、
+縮約では元の環が有限体上有限型であることである。

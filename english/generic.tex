@@ -1,0 +1,320 @@
+\section{Containment on the generic fiber}\label{sec:generic}
+
+We now work in $\SK=K[x,y,z]$ and write $J_\sigma$ for $J_\sigma\SK$. Lemma~\ref{lem:monic} holds over $\SK$.
+
+\subsection{Forms on the sides of the triangle}
+
+For $d,m\ge0$ put
+\[
+ V(d,m)=J_x^m\cap J_y^m\cap J_z^m\cap(\SK)_{d+3m}.
+\]
+Base change to $K$ in Lemma~\ref{lem:split} gives $(\BK)_n=V(n,n)$ for $n\ge0$.
+Directly from the definition we have $\Delta V(d,m-1)\subset V(d,m)$ for $m\ge1$, $V(d,m)V(d',m')\subset V(d+d',m+m')$, and $\sigma^qV(d,m)\subset V(d+q,m)$.
+
+For $d\ge0$ and $s\in\mathbb Z$, let $W(d,s)$ consist of triples of binary forms of degree $d$
+\[
+ (f_x(y,z),\ f_y(z,x),\ f_z(x,y))
+\]
+satisfying
+\begin{equation}\label{eq:gluing}
+\begin{gathered}f_y(1,0)=(-t)^sf_x(0,1),\qquad f_z(1,0)=(-t)^sf_y(0,1),\\ f_x(1,0)=(-t)^sf_z(0,1).\end{gathered}
+\end{equation}
+Here $f_x(0,1)$ denotes evaluation at $(y,z)=(0,1)$ and $f_y(1,0)$ evaluation at $(z,x)=(1,0)$.
+View $f_\sigma$ as a form on the side $\sigma=0$ of the triangle.
+Equations~\eqref{eq:gluing} compare the values on adjacent sides at their common vertex.
+For $d\ge1$ the three conditions in \eqref{eq:gluing} involve disjoint sets of coefficients, so $\dim_KW(d,s)=3(d+1)-3=3d$.
+Componentwise multiplication gives $W(d,s)\times W(d',s')\to W(d+d',s+s')$.
+
+For $F\in V(d,m)$, Lemma~\ref{lem:monic} shows that $D_x^m$ divides $F(0,y,z)$. Set
+\[
+ \rho_m(F)=\Bigl(\frac{F(0,y,z)}{D_x^m},\ \frac{F(x,0,z)}{D_y^m},\ \frac{F(x,y,0)}{D_z^m}\Bigr).
+\]
+Since $D_x(0,1)=-t$ and $D_y(1,0)=1$, evaluating $F$ at $(0,0,1)$ in two ways gives $f_y(1,0)=F(0,0,1)=(-t)^mf_x(0,1)$.
+Thus $\rho_m\colon V(d,m)\to W(d,m)$ is linear and satisfies $\rho_{m+m'}(FF')=\rho_m(F)\rho_{m'}(F')$.
+
+\begin{lemma}\label{lem:restriction}
+Let $d\ge1$ and $m\ge0$.
+\begin{enumerate}
+\item $\dim_KV(d,m)=\binom{d+2}2+3md$.
+\item The map $\rho_m$ is surjective. Its kernel is $\Delta V(d,m-1)$ if $m\ge1$, and $\Delta(\SK)_{d-3}$ if $m=0$.
+\item The map $(\SK)_{d+3m}\to\bigoplus_\sigma(\SK/J_\sigma^m)_{d+3m}$ is surjective.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first compute the kernel.
+If $F\in\ker\rho_m$, then $x,y,z$ all divide $F$, so $F=\Delta F'$.
+For $m\ge1$ write $F'=\sum_\alpha x^\alpha F'_\alpha$.
+The coefficient of $x^\alpha$ in $F$ is $yzF'_{\alpha-1}$ for $\alpha\ge1$.
+In $K[y,z]$ the polynomial $D_x$ is relatively prime to $y$ and $z$.
+Thus for $1\le\alpha<m$, divisibility of $yzF'_{\alpha-1}$ by $D_x^{m-\alpha}$ implies $D_x^{(m-1)-(\alpha-1)}\mid F'_{\alpha-1}$.
+By Lemma~\ref{lem:monic}, $F'\in J_x^{m-1}$, and by cyclic permutation $F'\in V(d,m-1)$.
+The reverse inclusion is immediate, as is the case $m=0$.
+
+The map in (3) has kernel $V(d,m)$.
+Counting the basis elements of Lemma~\ref{lem:monic} gives target dimension $9m(m+1)/2$ (the exponent of $z$ is nonnegative since $d\ge0$).
+Therefore
+\[
+ \dim V(d,m)\ge\binom{d+3m+2}2-\frac{9m(m+1)}2=\binom{d+2}2+3md.
+\]
+On the other hand, the kernel calculation and $\dim W(d,m)=3d$ give $\dim V(d,m)\le\dim V(d,m-1)+3d$ for $m\ge1$.
+Starting with $V(d,0)=(\SK)_d$, induction gives $\dim V(d,m)\le\binom{d+2}2+3md$.
+Equality follows, proving (1) and surjectivity in (3).
+The image of $\rho_m$ has dimension $\dim V(d,m)-\dim V(d,m-1)=3d$ for $m\ge1$ and $\binom{d+2}2-\binom{d-1}2=3d$ for $m=0$.
+Both equal $\dim W(d,m)$, proving surjectivity of $\rho_m$.
+\end{proof}
+
+\subsection{Decomposition using \texorpdfstring{$u^q$ and $v^q$}{powers of u and v}}
+
+We compute $\bar u=\rho_1(u)$ and $\bar v=\rho_1(v)$ in $W(1,1)$.
+On $x=0$ we have $X=0$, $Y=-tyD_x$, and $Z=zD_x$.
+Cyclic permutation gives the remaining sides.
+We obtain
+\[
+ \begin{array}{c|ccc}
+ &x=0&y=0&z=0\\ \hline
+ \bar u&ty&x&-tx-y\\
+ \bar v&-ty-z&tz&y
+ \end{array}
+\]
+On each side the components of $\bar u$ and $\bar v$ are linearly independent linear forms.
+
+\begin{lemma}\label{lem:edge}
+For every $m\in\mathbb Z$ the map
+\[
+ W(q+1,m-q)^2\longrightarrow W(2q+1,m),\qquad(\xi_1,\xi_2)\longmapsto\bar u^q\xi_1+\bar v^q\xi_2
+\]
+is surjective.
+\end{lemma}
+
+\begin{proof}
+Since $\bar u^q,\bar v^q\in W(q,q)$, the map is well defined.
+To find its kernel, suppose $\bar u^q\xi_1+\bar v^q\xi_2=0$.
+On each side the restrictions of $\bar u$ and $\bar v$ are relatively prime, so there is a triple $k=(k_x,k_y,k_z)$ of linear forms with $\xi_1=\bar v^qk$ and $\xi_2=-\bar u^qk$.
+At $(0,0,1)$ the compatibility condition for $\xi_1$ reads $\bar v_y(1,0)^qk_y(1,0)=(-t)^{m-q}\bar v_x(0,1)^qk_x(0,1)$.
+If $\bar v_x(0,1)\ne0$, using $\bar v_y(1,0)=(-t)\bar v_x(0,1)$ gives $k_y(1,0)=(-t)^{m-2q}k_x(0,1)$.
+If $\bar v_x(0,1)=0$, then $\bar u_x(0,1)\ne0$ and the condition for $\xi_2$ gives the same equality.
+The argument at the other vertices is identical, so $k\in W(1,m-2q)$.
+Conversely each such $k$ gives a kernel element.
+Negative values of $m-2q$ are allowed since $t$ is a unit in $K$.
+Thus the kernel has dimension three and the image has dimension $6(q+1)-3=3(2q+1)=\dim W(2q+1,m)$.
+\end{proof}
+
+\begin{lemma}\label{lem:descent}
+For $m\ge q$ and $m\ge1$ we have
+\[
+ V(2q+1,m)=u^qV(q+1,m-q)+v^qV(q+1,m-q)+\Delta V(2q+1,m-1).
+\]
+\end{lemma}
+
+\begin{proof}
+The right side is contained in the left since $u,v\in V(1,1)$.
+Given $F\in V(2q+1,m)$, Lemma~\ref{lem:edge} gives $\rho_m(F)=\bar u^q\xi_1+\bar v^q\xi_2$ with $\xi_i\in W(q+1,m-q)$.
+By Lemma~\ref{lem:restriction}(2) we may lift $\xi_i=\rho_{m-q}(F_i)$ with $F_i\in V(q+1,m-q)$.
+Multiplicativity gives $F-u^qF_1-v^qF_2\in\ker\rho_m=\Delta V(2q+1,m-1)$.
+\end{proof}
+
+\subsection{Decomposition using \texorpdfstring{$x^q,y^q,z^q$}{powers of x, y, z}}
+
+\begin{lemma}\label{lem:last}
+For $m=q+1$ we have
+\[
+ V(2q+1,m)=x^qV(q+1,m)+y^qV(q+1,m)+z^qV(q+1,m).
+\]
+\end{lemma}
+
+\begin{proof}
+The inclusion from right to left is clear.
+Let $F\in V(2q+1,m)$.
+Since $\deg F=5q+4>3(q-1)$, every monomial has exponent at least $q$ in some variable.
+Write $F=x^qh_x+y^qh_y+z^qh_z$ with $h_\sigma\in(\SK)_{4q+4}$.
+Put $\vec x=(x^q,y^q,z^q)^{\mathrm T}$ and $\vec h=(h_x,h_y,h_z)^{\mathrm T}$.
+
+Work in $\SK/J_x^m$.
+The monomials of Lemma~\ref{lem:monic} satisfy $\alpha+\beta\le3m-1$.
+Thus for $k\ge3m-1$ the degree-$k$ basis is indexed by all pairs $(\alpha,\beta)$ with $\alpha<m$ and $\beta<3(m-\alpha)$.
+Multiplication by $z^q$ carries this basis bijectively onto the degree-$(k+q)$ basis, inducing an isomorphism $(\SK/J_x^m)_k\to(\SK/J_x^m)_{k+q}$.
+Since $4q+4=(3m+1)+q$, we may write $h_x=z^q\bar r$ and $h_y=z^q\bar s$ in the quotient with $\bar r,\bar s\in(\SK/J_x^m)_{3m+1}$.
+As $F\in J_x^m$, we have $z^q(x^q\bar r+y^q\bar s+h_z)=0$.
+Injectivity gives $h_z=-x^q\bar r-y^q\bar s$.
+Thus
+\[
+ \vec h=\Omega_x\vec x\quad\text{in }\SK/J_x^m,\qquad
+ \Omega_x=\begin{pmatrix}0&0&\bar r\\0&0&\bar s\\-\bar r&-\bar s&0\end{pmatrix}.
+\]
+Cyclic permutation gives alternating matrices $\Omega_y,\Omega_z$ with zero diagonal satisfying $\vec h=\Omega_\sigma\vec x$ in the other two quotients.
+
+By Lemma~\ref{lem:restriction}(3) with $d=1$, for each $k<k'$ there is a form $\omega_{kk'}$ of degree $3m+1$ whose images in the three quotients are the $(k,k')$ entries of $\Omega_x,\Omega_y,\Omega_z$, respectively.
+Form the alternating matrix $\Omega$ with these upper triangular entries and zero diagonal.
+Then $\Omega\equiv\Omega_\sigma\pmod{J_\sigma^m}$.
+Set $\vec h'=\vec h-\Omega\vec x$.
+Writing $x_k$ for the entries of $\vec x$, we have $\vec x^{\mathrm T}\Omega\vec x=\sum_{k<k'}\omega_{kk'}(x_kx_{k'}-x_{k'}x_k)=0$ even in characteristic two.
+Hence $\vec x^{\mathrm T}\vec h'=F$.
+Each entry of $\vec h'$ belongs to every $J_\sigma^m$, hence to $V(q+1,m)$.
+\end{proof}
+
+\begin{theorem}\label{thm:generic}
+For every $q=p^e$ we have
+\[
+ (\BK)_{2q+1}\subset I^{[q]}\BK,\qquad(\BK)_+X^{2q}\subset I^{[q]}\BK.
+\]
+In particular $\delta X^{2q}\in I^{[q]}\BK$, and $X^2\in(IE)^*$ for each of $E=\BK$, $R[1/t]$, and $R_\pp$.
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{lem:descent} successively for $m=2q+1,2q,\dots,q+2$.
+At the step $m=2q+1-k$, the coefficients lie in $V(q+1,q+1-k)$ and the terms carry a factor $\Delta^k$.
+Since $\Delta^kV(q+1,q+1-k)\subset V(q+1,q+1)=(\BK)_{q+1}$, we get
+\[
+ (\BK)_{2q+1}=V(2q+1,2q+1)\subset u^q(\BK)_{q+1}+v^q(\BK)_{q+1}+\Delta^qV(2q+1,q+1).
+\]
+By Lemma~\ref{lem:last} and $\Delta^qx^q=a^q$ and its cyclic variants, $\Delta^qV(2q+1,q+1)\subset a^q(\BK)_{q+1}+b^q(\BK)_{q+1}+c^q(\BK)_{q+1}$.
+Hence $(\BK)_{2q+1}\subset I^{[q]}\BK$.
+Since $\BK$ is generated in degree one over $K$, the second inclusion follows from $rX^{2q}\in(\BK)_{2q+1}$ for $r\in(\BK)_1$.
+Now $\delta\in(\BK)_3$ is nonzero, and each $E$ is a localization of $\BK$, proving the last assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:not-strong}
+For every $e\ge1$ the map $R\to\Fe R$, $1\mapsto\Fe\delta$, fails to be pure. In particular, $R$ is not strongly $F$-regular.
+\end{corollary}
+
+\begin{proof}
+Put $q=p^e$.
+By Theorem~\ref{thm:generic}, $\delta X^{2q}\in I^{[q]}\BK$, so $t^s\delta X^{2q}\in I^{[q]}B$ for some $s\ge0$.
+Choose $h$ with $qh\ge s$ and set $\zeta=t^hX^2$.
+Then $\zeta^q\delta=t^{qh}\delta X^{2q}\in I^{[q]}R$.
+Tensoring with $R/I$ gives
+\[
+ R/I\longrightarrow\Fe R\otimes_RR/I=\Fe(R/I^{[q]}R),\qquad\bar\zeta\longmapsto\Fe(\zeta^q\delta)=0.
+\]
+But $R/I\cong A[X]/(X^3)$ is free over $A$ with basis $1,X,X^2$, so $\bar\zeta=t^hX^2\ne0$.
+The tensor product map fails to be injective, proving failure of purity.
+\end{proof}
+
+\section{Tight closure after localization}\label{sec:closure}
+
+\begin{theorem}\label{thm:closure}
+For each of $E=\BK$, $R[1/t]$, and $R_\pp$ we have
+\[
+ (IE)^*=IE+X^2E\ne IE.
+\]
+\end{theorem}
+
+\begin{proof}
+By Corollary~\ref{cor:properties}(1), $E/IE\cong K[X]/(X^3)$, so the only ideals containing $IE$ are $IE$, $IE+X^2E$, $IE+XE$, and $E$.
+Theorem~\ref{thm:generic} gives $X^2\in(IE)^*$, while $X^2\notin IE$.
+It remains to exclude $X$ from $(IE)^*$.
+Since both maps $\BK\to R[1/t]\to R_\pp$ are localizations and tight closure membership persists under localization, it suffices to prove $X\notin(IR_\pp)^*$.
+
+Suppose $X\in(IR_\pp)^*$.
+By Lemma~\ref{lem:delta} there exists $\ell\ge1$ with $\delta^\ell X^q\in I^{[q]}R_\pp$ for all sufficiently large $q$.
+Since $R_\pp$ is the localization of $\BK$ at $(\BK)_+$, for each such $q$ some $s\in\BK\setminus(\BK)_+$ satisfies $s\delta^\ell X^q\in I^{[q]}\BK$.
+The constant component $s_0\in K$ is nonzero and $I^{[q]}\BK$ is homogeneous.
+Taking the component of degree $3\ell+q$ gives $\delta^\ell X^q\in I^{[q]}\BK$.
+Choose such a $q>12\ell$.
+The coefficients of the $q$th powers of the generators may be taken in $(\BK)_{3\ell}\subset(\SK)_{12\ell}$.
+Collecting the terms in $a^q,b^q,c^q$, write
+\[
+ \Delta^{4\ell}X^q=u^qC_1+v^qC_2+\Delta^qF\qquad(C_1,C_2\in(\SK)_{12\ell},\ F\in\SK).
+\]
+
+On the side $x=0$ both $X$ and $\Delta$ vanish, while $u=tyD_x$ and $v=-(ty+z)D_x$. Dividing by $D_x^q$ gives
+\[
+ (ty)^qC_1(0,y,z)+(-ty-z)^qC_2(0,y,z)=0.
+\]
+Since $ty$ and $ty+z$ are relatively prime and $\deg C_i<q$, we get $C_1(0,y,z)=C_2(0,y,z)=0$.
+The same argument on the other sides shows that $\Delta$ divides both $C_1$ and $C_2$.
+Dividing by $\Delta$ gives an equation of the same form, lowering both exponents of $\Delta$ by one and the degrees of the $C_i$ by three.
+After $4\ell$ iterations we obtain
+\[
+ X^q=\alpha u^q+\beta v^q+\Delta^{q-4\ell}F'\qquad(\alpha,\beta\in K).
+\]
+Restricting to $x=0$ gives $\alpha(ty)^q+\beta(-ty-z)^q=0$, whence $\alpha=\beta=0$.
+Thus $\Delta$ divides $X^q$, so in particular $y$ divides $X^q$.
+But $X(x,0,z)=x(z^3-tx^3)\ne0$, contradicting $y\mid X$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $R$ as in Definition~\ref{def:ring} and $\delta,I,X,\pp$ as in Section~\ref{sec:ring}.
+Corollary~\ref{cor:properties} gives the ring-theoretic properties of $R$.
+Part~(1) is Theorem~\ref{thm:weak} and (2) is Corollary~\ref{cor:not-strong}.
+For (3), Corollary~\ref{cor:properties}(1) gives $R/I\cong A[X]/(X^3)$ and $E/IE\cong K[X]/(X^3)$, while Theorem~\ref{thm:closure} gives $(IE)^*=IE+X^2E\ne IE$.
+Weak $F$-regularity gives $(IR)^*R[1/t]=IR[1/t]$, which differs from $(IR[1/t])^*$.
+\end{proof}
+
+\section{What changes when one element is inverted?}\label{sec:further}
+
+\subsection{Growth of the required power of \texorpdfstring{$t$}{t}}
+
+\begin{proposition}\label{prop:denominator}
+For $q=p^e$ let $s_q$ be the least $s\ge0$ such that $t^s\delta X^{2q}\in I^{[q]}B$. Such an $s$ exists by Theorem~\ref{thm:generic}. Then
+\[
+ \liminf_{q\to\infty}\frac{s_q}{q^{3/2}}\ge\sqrt{\frac2{27}}.
+\]
+\end{proposition}
+
+\begin{proof}
+Write $s_q=qh+j$ with $0\le j<q$.
+For $q$ sufficiently large take $H$ maximal as in the proof of Theorem~\ref{thm:weak} with $\ell=1$ and set $M=\lfloor\Gamma_H/q\rfloor\ge1$.
+Choose $\Phi$ from Proposition~\ref{prop:map} with $\Phi(\Fe(t^j\delta))=1$.
+Applying it to $t^{s_q}\delta X^{2q}=(t^hX^2)^q\,t^j\delta$ gives $t^hX^2\in I+t^MB$.
+Since $X^2$ is a basis element of the free $A$-module $B/I=A[X]/(X^3)$, we have $h\ge M$.
+Thus $s_q\ge qM\ge\Gamma_H-q$.
+The result follows from $\Gamma_H=\sqrt{2/27}\,q^{3/2}+O(q)$.
+\end{proof}
+
+This bound says more than the failure of a single $t^N$ to clear the denominators.
+For $t^N X^2$ to belong to $I^*$ with witness $\delta$, we would need $s_q\le Nq$ for all sufficiently large $q$.
+Even this linear allowance is insufficient.
+The least exponent computed in $B$ is unchanged in $R$.
+Indeed, for membership of a homogeneous element in a homogeneous ideal, clear a denominator $g\in B\setminus\mm$ and take the component of the original degree.
+The constant term of $g$ is a unit of $A$.
+The equality $I^*=I$ and freeness of $R/I$ already exclude every other possible witness as well.
+
+\subsection{The prime \texorpdfstring{$\pp$}{p} and Frobenius maps}
+
+\begin{proposition}\label{prop:p-compatible}
+For every $e\ge1$ and every $R$-linear map $\theta\colon\Fe R\to R$, we have $\theta(\Fe\pp)\subseteq\pp$.
+\end{proposition}
+
+\begin{proof}
+Let $q=p^e$ and $b_0\in\pp$.
+By Theorem~\ref{thm:generic}, $(\BK)_+X^{2q}\subset I^{[q]}\BK$.
+Hence $\pp R_\pp\cdot X^{2q}\subset I^{[q]}R_\pp$ and $b_0X^{2q}\in I^{[q]}R_\pp$.
+Applying the localization of $\theta$ at $\pp$ gives $\theta(\Fe b_0)X^2\in IR_\pp$.
+Since $X^2\notin IR_\pp$, the element $\theta(\Fe b_0)$ cannot be a unit in $R_\pp$, so $\theta(\Fe b_0)\in\pp R_\pp\cap R=\pp$.
+\end{proof}
+
+In particular, the maps of Section~\ref{sec:frobenius} cannot be lifted to $R$-valued maps while keeping the value at $\Fe\delta^\ell$ a unit.
+
+\subsection{Weak \texorpdfstring{$F$}{F}-regularity and principal open sets}\label{subsec:epstein}
+
+Epstein \cite[Theorem 4.15(d), Definition 4.16, Proposition 4.18]{Ep} calls a ring \term{semi $F$-regular} if $R_f$ is weakly $F$-regular for every $f$.
+We have the implications
+\[
+ \text{strongly $F$-regular}\ \Longrightarrow\ \text{$F$-regular}\ \Longrightarrow\ \text{semi $F$-regular}\ \Longrightarrow\ \text{weakly $F$-regular}.
+\]
+The first uses the fact that strong $F$-regularity localizes and implies weak $F$-regularity.
+The others follow from the definitions.
+Only the rightmost property holds for the ring of Theorem~\ref{thm:main}.
+This answers Epstein's question just before Proposition~4.20 in \cite{Ep} about the equivalence of weak and semi $F$-regularity in the negative, even for local rings.
+The example does not decide the converses of the first two implications.
+
+\begin{corollary}\label{cor:sheaf}
+On $U=\operatorname{Spec}R$, the tight closure $\mathcal J=(\widetilde{IR})^*$ of the coherent ideal sheaf $\widetilde{IR}$ in Epstein's sense is not quasi-coherent.
+In fact $\mathcal J(U)=IR$, whereas on $D(t)$ we have
+\[
+ \mathcal J(D(t)) / \mathcal J(U)_t=K\cdot\overline{X^2}.
+\]
+\end{corollary}
+
+\begin{proof}
+Since $R$ is a Noetherian $\Fp$-algebra, \cite[Remark 4.13, Theorem 4.14]{Ep} applies.
+Sections on an affine open set are given by tight closure in its coordinate ring.
+This gives $IR$ on $U$ by weak $F$-regularity and $IR_t+X^2R_t$ on $D(t)$ by Theorem~\ref{thm:closure}.
+Since $R_t/IR_t=K[X]/(X^3)$, the quotient has the indicated dimension one.
+Quasi-coherence would make $\mathcal J(U)_t\to\mathcal J(D(t))$ an isomorphism.
+\end{proof}
+
+The only open neighborhood of the closed point of the local scheme $U$ is $U$ itself.
+Thus the new section $X^2$ on $D(t)$ does not extend to a section of $\mathcal J$ on $U$ even after multiplication by any power of $t$.

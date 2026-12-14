@@ -1,0 +1,58 @@
+\appendix
+\section{Verification in Lean}\label{app:lean}
+
+Statements corresponding to Theorem~\ref{thm:main} and the other results of this paper were verified in Lean~4.36.0 with mathlib at commit \texttt{fc4f59e577fe}.
+The main declaration is
+\texttt{FRegularity.PaperMain.closed\_vertex\_main}.
+For each prime $p$, it treats the same explicit $R,I,X,\pp$ throughout.
+It gives the dimension, embedding dimension, Cohen--Macaulay property, excellence, $F$-finiteness, weak $F$-regularity, failure of purity for $\delta$ at every positive exponent, and the quotient and tight closure identities at both localizations.
+Splitting of the ordinary Frobenius map was verified separately from failure of purity for $\delta$.
+
+\paragraph{Correspondence with the paper.}
+The declaration names below are relative to the namespace \texttt{FRegularity}.
+The report \texttt{2026-12-14-f-regularity-fresh-replay.md} records the full names and the results to which they correspond.
+\begin{enumerate}
+\item \emph{Section~\ref{sec:ring}.}
+In addition to the free basis of rank seven and the presentation by four relations, the formalization includes
+\texttt{PaperSpecialFiber.closedSpecialFiber\_jump}, which distinguishes the strong $F$-regularity behavior of $R/tR$ and $R$.
+The statement \texttt{generic\_piece\_iff\_nine\_point\_powers} characterizes membership of a form over $K$ by vanishing at the nine points after base change to an algebraic closure in characteristic different from three.
+\item \emph{Sections~\ref{sec:interpolation}--\ref{sec:closure}.}
+The verification covers the unique solution of the interpolation system, the construction of $P_H$, the Frobenius maps modulo $t^M$, both containments on the generic fiber, and the nonmembership of $X$ in the tight closure.
+For instance, the containment in \texttt{PaperAudit.interpolation\_generic\_containments} applies to the entire positive-degree ideal of the generic fiber, including elements that need not come from the original ring.
+\item \emph{Section~\ref{sec:further}.}
+The lower bound on the least denominator exponent and the invariance of $\pp$ were verified.
+The declaration \texttt{interpolation\_epstein\_ideal\_\allowbreak subsheaf\_not\_\allowbreak quasiCoherent} gives failure of quasi-coherence for the tight closure ideal subsheaf on the spectrum itself.
+The declaration \texttt{interpolation\_away\_defect\_line} expresses the defect on the specified principal open set by a $K$-linear isomorphism with basis $\overline{X^2}$.
+\item \emph{Section~\ref{sec:tests}.}
+The verification covers both test ideals in the three rings, the criterion for test exponents, the number of free summands, the differences of Hilbert--Kunz multiplicities and the infimum, and the splinter property.
+The declarations \texttt{PaperAnti.closed\_anti\_puncture} and
+\texttt{PaperAnti.closed\_not\_QGorenstein} prove the two consequences in Section~1.4 directly from explicit descriptions of the dual of a canonical ideal and its reflexive powers.
+\item \emph{Section~\ref{sec:complete}.}
+The properties and quotients of the completion, the difference of Hilbert--Kunz multiplicities, the lower bound on the annihilation exponent, and the explicit element of the Artinian module were verified.
+The declaration \texttt{PaperDual.vertex\_series\_kernels} treats the canonical ideal via the relative dual over a power series ring in four variables.
+It establishes nonuniformity of the Koszul kernels and the lower bound on the stabilization stage for every canonical ideal and every system of parameters.
+\item \emph{Section~\ref{sec:affine}.}
+The declaration \texttt{WeakLocus.affineQ6} treats the weakly $F$-regular locus along the line.
+The declaration \texttt{PaperAffine.brenner83} separates tight closure from plus closure in a ring of finite type over a finite field.
+The latter result identifies the definitions of plus closure via finite domain extensions and via the absolute integral closure.
+\end{enumerate}
+
+\paragraph{Scope and procedure.}
+The 250 modules in the fixed source snapshot and the additional audit module
+\texttt{FRegPaperAuditFull} were compiled with warnings treated as errors.
+The official \texttt{leanchecker} ran in a separate process for each module.
+All 251 processes exited successfully.
+The ledger \texttt{2026-12-14-f-regularity-kernel-ledger.tsv} records each target and exit status.
+Replaying the checks requires rebuilding the project artifacts with the pinned dependencies and checking each target separately as in the verification report.
+
+The axiom audit was separate.
+Following dependencies from all 5,783 declarations in 246 modules and four specified earlier declarations yielded only
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+No dependency on \texttt{sorryAx} occurred.
+This restriction on axioms is asserted only for the audited declarations and their dependencies.
+It does not extend to every auxiliary declaration in earlier versions.
+
+The formalization verifies mathematical statements corresponding to the text.
+Its arguments sometimes differ from the written proofs.
+For instance, it gives a constructive decomposition of forms on the sides and proves the assertion on the anticanonical algebra in Section~1.4 directly instead of invoking the cited theorem.
+The formal verification does not cover illustrative computations, interpretation of references, or questions of priority.

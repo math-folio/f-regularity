@@ -1,0 +1,237 @@
+\section{Introduction}
+\subsection{Two questions about localization}
+
+Suppose that taking tight closure leaves every ideal of a ring unchanged.
+Can tight closure acquire new elements if we invert just one element of the ring? We show that this happens in every prime characteristic.
+
+Brenner and Monsky \cite[p.\,572]{BM} proved in characteristic $2$ that tight closure need not commute with localization.
+On the same page they distinguished two questions.
+Can localization still cause a problem if every ideal of the original ring is tightly closed? Does tight closure commute with localization if we invert only one element? The first question restricts the original ring and the second restricts the allowed denominators.
+Theorem~\ref{thm:main} gives a counterexample subject to both restrictions at once.
+
+Let $p$ be a prime and $E$ a Noetherian domain of characteristic $p$.
+For $q=p^e$, write $\ia^{[q]}=(f^q:f\in\ia)$ for the Frobenius power of an ideal $\ia$.
+By the definition of Hochster and Huneke \cite{HH90}, an element $w$ belongs to the \term{tight closure} $\ia^*$ of $\ia$ if some $0\ne c\in E$ satisfies $cw^q\in\ia^{[q]}$ for all sufficiently large $q$.
+A ring in which $\ia^*=\ia$ for every ideal $\ia$ is \term{weakly $F$-regular}.
+
+We call $E$ \term{$F$-regular} if all its localizations are weakly $F$-regular.
+Thus the question of whether weak $F$-regularity survives localization is equivalent to asking whether weak $F$-regularity implies $F$-regularity
+(\cite[Epilogue, Question 2]{Ho94}, \cite[Open question 6.7]{Ho22}, \cite[Problem 8.1]{Br}).
+
+Write $\Fe E$ for the additive group of $E$ with $E$-action given by $r\cdot\Fe h=\Fe(r^qh)$.
+We say that $E$ is \term{strongly $F$-regular} if for every $0\ne c\in E$ there exists $e\ge1$ such that the $E$-linear map $E\to\Fe E$, $1\mapsto\Fe c$, is pure \cite[\S1]{AHP}.
+Purity means that the map remains injective after tensoring with any module.
+If $\Fe E$ is finitely generated, the cokernel is finitely presented, so purity is equivalent to splitting.
+Equivalently, there must be an $E$-linear map $\Fe E\to E$ sending $\Fe c$ to $1$.
+Strong $F$-regularity localizes and implies weak $F$-regularity.
+Hochster asked for the converse in the $F$-finite case \cite[Epilogue, Question 4]{Ho94}.
+The same implication appears in \cite[Conjecture 5.10]{ST} and in the following form in \cite{AHP}.
+
+\begin{question}[{\cite[Conjecture 1.1]{AHP}}]\label{q:AHP}
+Is every excellent weakly $F$-regular ring $R$ of prime characteristic $p>0$ strongly $F$-regular?
+\end{question}
+
+The answer is affirmative in dimension at most three (Williams \cite{Wi}, \cite[Epilogue, Question 4]{Ho94}, and the discussion following Conjecture~1.1 in \cite{AHP}).
+Our example therefore has the smallest possible dimension, four.
+For positive results for standard graded rings over a field, Gorenstein rings, and rings that are $\mathbb Q$-Gorenstein on the punctured spectrum, see the discussion following Remark~1.3 in \cite{AHP} and \cite{LS,HH94,Mac}.
+
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
+\subsection{Main theorem}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
+We give a negative answer to Question~\ref{q:AHP}.
+
+\begin{theorem}\label{thm:main}
+Let $p$ be any prime, $A=\Fp[t]_{(t)}$, and $K=\Fp(t)$.
+There exists a four-dimensional Cohen--Macaulay local domain $R\supset A$, essentially of finite type over $\Fp$, that is $F$-finite and excellent, has embedding dimension $7$, and satisfies the following conditions.
+\begin{enumerate}
+\item $R$ is weakly $F$-regular.
+\item $R$ is not strongly $F$-regular.
+More precisely, there is a nonzero $\delta\in R$ such that for every $e\ge1$ the map $R\to\Fe R$, $1\mapsto\Fe\delta$, fails to be pure.
+In particular, no $R$-linear map $\Fe R\to R$ sends $\Fe\delta$ to $1$.
+\item There exist a height-three prime $\pp$ of $R$ with $t\notin\pp$, an ideal $I$, and an element $X$ such that $R/I\cong A[X]/(X^3)$.
+Weak $F$-regularity gives $I^*=I$.
+For either $E=R[1/t]$ or $E=R_\pp$, we have $E/IE\cong K[X]/(X^3)$ and
+\[
+ (IE)^*=IE+X^2E\ne IE.
+\]
+In particular, neither $R[1/t]$ nor $R_\pp$ is weakly $F$-regular, and $I^*R[1/t]\ne(IR[1/t])^*$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{The role of a single residue class}\label{subsec:consequences}
+Write $R_t=R[1/t]$.
+We define $I$ before localization in Section~\ref{sec:ring} and use $I$ also for its extension to $R$.
+Comparing the two orders of taking tight closure and localizing in part~(3), we obtain
+\begin{equation}\label{eq:gap}
+  I^*R_t=IR_t\ \subsetneq\ (IR_t)^*=IR_t+X^2R_t,\qquad
+  (IR_t)^*/I^*R_t=K\cdot\overline{X^2}.
+\end{equation}
+The $A$-module $R/I$ is free with basis $1,X,X^2$.
+All three elements still form a basis in $R_t/IR_t$.
+On passing to $R_t/(IR_t)^*$, exactly one of them, $X^2$, becomes zero.
+The calculation behind this difference is
+\begin{equation}\label{eq:witness-intro}
+ \begin{aligned}
+ &t^N X^2\notin I=I^* &&\text{for every }N\ge0,\\
+ &t^{s_q}\delta X^{2q}\in I^{[q]} &&\text{for each }q=p^e\text{ and some }s_q\ge0.
+ \end{aligned}
+\end{equation}
+Here $\delta$ is fixed, whereas $s_q$ varies with $q$.
+If $s_q\le Nq$ for a fixed $N$ and all sufficiently large $q$, we would have $\delta(t^N X^2)^q\in I^{[q]}$ and hence $t^N X^2\in I^*$, contradicting the first line.
+In $R_t$, however, we may cancel an arbitrary power of $t$ separately for each $q$.
+Localization preserves each individual containment.
+Choosing a common denominator for infinitely many containments is a stronger requirement.
+
+These two lines also show directly why strong $F$-regularity fails.
+If some map sent $\Fe\delta$ to $1$, we could localize it at $t$ and apply it to the second line after cancelling $t^{s_q}$.
+This would give $X^2\in IR_t$, contradicting the first line.
+Thus the same $\delta$ obstructs splitting at every exponent.
+The map that fails to be pure sends $1$ to $\Fe\delta$.
+The ordinary Frobenius map $1\mapsto\Fe1$ splits for every $e\ge1$ (see $\psi_0$ in Lemma~\ref{lem:exact-traces}).
+
+Table~\ref{tab:applications} summarizes the consequences.
+Weak $F$-regularity and failure of splitting in the same ring answer Hochster's Question~4 and Question~\ref{q:AHP}.
+His Question~2 is precisely the localization problem for weak $F$-regularity.
+For the problem of localization at a single element, it suffices to exhibit a single ideal.
+In our example \emph{all} ideals are tightly closed before localization, and we can compute the defect after localization explicitly as in \eqref{eq:gap}.
+
+Hochster also observed that either of two uniformity statements for complete local rings would give a positive answer to the corresponding regularity problem \cite[Epilogue, Questions 3, 5]{Ho94}.
+In Section~\ref{sec:complete} we quantify the failure of both statements in the completion $\widehat R$.
+In Section~\ref{sec:affine} we determine the weakly $F$-regular locus along a line, answering Question~6 of the same paper in prime characteristic.
+
+\begin{table}[htbp]
+\centering
+\caption{Consequences of the construction. Here $T=\widehat R$, and $C$ is obtained by taking $k[t]$ as the coefficient ring.}
+\label{tab:applications}
+\small
+\renewcommand{\arraystretch}{1.22}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+Ring or scheme & Result & Reference\\
+\midrule
+$R$ & Weak $F$-regularity holds. Semi $F$-regularity, $F$-regularity, and strong $F$-regularity all fail. & \S\ref{subsec:epstein}\\
+$R/tR$ & Setting $t=0$ gives a strongly $F$-regular ring. & Remark~\ref{rem:special-fibre}\\
+$\operatorname{Spec}R$ & The tight closure of a coherent ideal sheaf fails to be quasi-coherent. & Cor.~\ref{cor:sheaf}\\
+$R$, $R_t$ & $\tau_{\mathrm{fg}}(R)=R$ and $\tau_b(R)=\pp$. The two ideals agree over $R_t$. & Thm.~\ref{thm:tests}\\
+$R$ & For $d\ne0$, a test exponent for $d,I$ exists exactly when $d\notin\pp$. & Cor.~\ref{cor:test-exponent}\\
+$R_\pp$ & Every module-finite domain extension splits as a module, but weak $F$-regularity fails. & Cor.~\ref{cor:splinter}\\
+$R$, $T$ & The $F$-signature is zero, yet $e_{\mathrm{HK}}(L)>e_{\mathrm{HK}}(N)$ for all $L\subsetneq N$ primary to the maximal ideal. & Cors.~\ref{cor:signature}, \ref{cor:pt}\\
+$T$ & The local cohomology annihilation exponent grows at least as fast as a positive multiple of $q^{3/2}$. & Thm.~\ref{thm:lc}\\
+$T$ & An element in the tight closure of zero in an Artinian module escapes detection in every finitely generated submodule. & Prop.~\ref{prop:artin}\\
+$T$ & Kernels in Koszul cohomology of a canonical ideal stabilize no earlier than a positive multiple of $\sqrt q$. & Thm.~\ref{thm:koszul}, Cor.~\ref{cor:kernel-rate}\\
+$C$ & The origin is the only weakly $F$-regular point on a certain line. & Thm.~\ref{thm:locus}\\
+$C[1/t]$ & For $k=\Fp$, $X^2$ belongs to the tight closure but not the plus closure. & Thm.~\ref{thm:plus}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Relation to known positive results}
+
+An excellent $F$-regular ring of dimension four is strongly $F$-regular (see \cite{AHP}, after Conjecture~1.1).
+Our ring fails the hypothesis because weak $F$-regularity fails at the height-three prime $\pp$.
+Moreover, $R$ is normal \cite[Theorem 3.4(c)]{HHbase}.
+As a quotient of a regular local ring, it has a canonical module, so we may choose an anticanonical ideal representing the inverse divisor class.
+The contrapositive of \cite[Theorem B]{AHP} now shows that the anticanonical algebra is non-Noetherian at some point of the punctured spectrum.
+In particular, $R$ is not $\mathbb Q$-Gorenstein.
+Indeed, if an anticanonical ideal $H$ satisfied $H^{(n)}=(h)$, comparison in height one would give $H^{(kn+r)}=h^kH^{(r)}$ for $0\le r<n$, proving finite generation of the algebra.
+This argument does not address Conjecture~1.4 of the same paper, which assumes strong $F$-regularity.
+
+To construct the ring in Theorem~\ref{thm:main}, put $S=A[x,y,z]$, $\Delta=xyz$, and
+\[
+ D_x=y^3-tz^3,\quad D_y=z^3-tx^3,\quad D_z=x^3-ty^3,\qquad J_\sigma=(\sigma,D_\sigma)S\quad(\sigma\in\{x,y,z\}).
+\]
+Let $B_n$ consist of the homogeneous polynomials of degree $4n$ in $J_x^n\cap J_y^n\cap J_z^n$.
+Localizing $B=\bigoplus_{n\ge0}B_n$ at $(t)+B_+$ gives $R$.
+We have $\pp=B_+R$, and we construct $I$ from six generators of $B$ (Section~\ref{sec:ring}).
+Since $B_0=A$ is a discrete valuation ring, the result of \cite{LS} for standard graded rings over a field does not apply directly either.
+
+\begin{remark}\label{rem:geometry}
+The following geometric picture is not needed in the proof.
+In characteristic different from $3$, the three roots of $\lambda^3=t$ over an algebraic closure of $K$ give three points on each side of the coordinate triangle $xyz=0$, of the respective forms
+$[0:\lambda:1]$, $[1:0:\lambda]$, and $[\lambda:1:0]$.
+The degree-$n$ component of $B[1/t]$ consists of the forms of degree $4n$ over $K$ that vanish to order at least $n$ at all nine points after base change to the algebraic closure.
+The construction was inspired by the preliminary draft of Ajit and Lee \cite{AL} on the blowup of the projective plane at nine points.
+We do not assume its conclusions.
+\end{remark}
+
+\subsection{Idea of the proof}\label{subsec:idea}
+The distinction between weak and strong $F$-regularity lies in the order of the quantifiers.
+In Section~\ref{sec:reduction} we prove the following sufficient condition for weak $F$-regularity of $R$ (Proposition~\ref{prop:criterion}).
+Put $\delta=\Delta^4\in B$.
+For every $\ell,M\ge1$ and arbitrarily large $q=p^e$, there should exist a $B$-linear map
+\[
+ \Phi\colon\Fe B\longrightarrow B/t^MB
+\]
+sending $\Fe\delta^\ell$ to $1$.
+Here $q$ may depend on $M$.
+We can replace the witness $c$ in the definition of tight closure by a power of $\delta$.
+Applying $\Phi$ gives $w\in\ia+t^MR$, and varying $M$ gives $w\in\ia$ by Krull's intersection theorem.
+Strong $F$-regularity would require a map taking values in $R$ itself for a single $q$.
+
+We use the Frobenius trace $\Tr$ on $S$ to define $\Phi$ by
+$\Fe h\mapsto\Tr\bigl(\Fe(t^{q-1}Gh)\bigr)\bmod t^M$ (Section~\ref{sec:frobenius}).
+To land in the image of $B$, it suffices that $G$ belong to every $J_\sigma^{q-1-3\ell}$ modulo $t^{Mq}$.
+To make $\Phi(\Fe\delta^\ell)$ a unit, it suffices that $G\equiv\Delta^{q-1-4\ell}\pmod t$.
+But $\Delta^{q-1-4\ell}$ lies only in $J_\sigma^{q-1-4\ell}$, leaving a shortfall of $\ell$ in the exponent.
+We therefore replace $\Delta^{3L}$ by a polynomial $P_H$ that agrees with it modulo $t$ and belongs to $J_\sigma^{3L+1}$ modulo $t^{\Gamma_H}$ (Section~\ref{sec:interpolation}).
+The terms of $P_H$ are indexed by lattice points in the plane $i+j+l=0$.
+Membership in a power of $J_\sigma$ translates into divisibility of the polynomial on each row by a power of $D_\sigma$.
+The conditions interact because each point lies on a row in each of three directions.
+By choosing the powers of $t$ multiplying the terms (their weights), we make the coefficient matrix triangular modulo $t$ and solve the system over $A$.
+The precision $\Gamma_H$ grows on the order of $q^{3/2}$, exceeding the required $Mq$.
+
+After inverting $t$, on the other hand, we have $\delta X^{2q}\in I^{[q]}\BK$ in $\BK=B[1/t]$ for every $q$ (Theorem~\ref{thm:generic}).
+We restrict forms in powers of the $J_\sigma$ to the sides of the coordinate triangle and divide by powers of $D_\sigma$.
+The resulting triples of binary forms satisfy compatibility conditions at the three vertices.
+Since $X^2\notin IR_\pp$, the containment rules out a map sending $\Fe\delta$ to $1$.
+Before inverting $t$, the least $s$ with $t^s\delta X^{2q}\in I^{[q]}B$ grows at least as fast as a positive multiple of $q^{3/2}$ (Proposition~\ref{prop:denominator}).
+This growth quantifies the obstruction to constructing an $R$-valued map even though maps exist modulo $t^M$.
+
+\subsection{Notation}
+Table~\ref{tab:notation} lists the main notation. We use $\sigma$ for any of $x,y,z$, and cyclic permutation means $x\to y\to z\to x$.
+\begin{table}[htbp]
+\centering
+\caption{Notation}\label{tab:notation}
+\renewcommand{\arraystretch}{1.15}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+Symbol & Meaning & Defined in\\
+\midrule
+$A$, $K$ & $\Fp[t]_{(t)}$, $\Fp(t)$ & \S\ref{sec:ring}\\
+$S$, $\SK$ & $A[x,y,z]$, $K[x,y,z]$ (total degree in $x,y,z$) & \S\ref{sec:ring}\\
+$\Delta$, $D_\sigma$, $J_\sigma$ & $xyz$, $D_x=y^3-tz^3$ and cyclic variants, $(\sigma,D_\sigma)$ & \S\ref{sec:ring}\\
+$B_n$, $B$, $\BK$ & $(J_x^n\cap J_y^n\cap J_z^n)_{4n}$, $\bigoplus_nB_n$, $B[1/t]$ & Def.~\ref{def:ring}\\
+$\mm$, $R$, $\pp$ & $tB+B_+$, $B_\mm$, $B_+R$ & Def.~\ref{def:ring}\\
+$a,b,c$ and $X,Y,Z$ & $x\Delta,y\Delta,z\Delta$ and $X=x(z^3-tx^3+t^2y^3)$ and its cyclic variants & Prop.~\ref{prop:structure}\\
+$\eta$, $\delta$, $u$, $v$, $I$ & $1+t^3$, $abc$, $X-Y$, $Y-Z$, $(a,b,c,u,v)$ & Prop.~\ref{prop:structure}\\
+$q$, $\Fe$, $\ia^{[q]}$, $\ia^*$ & $p^e$, Frobenius pushforward, Frobenius power, tight closure & \S\ref{sec:reduction}\\
+$T_j$, $\kappa(n)$, $g(n)$, $\mu(n)$, $\varphi(n)$ & Triangular numbers and weight functions & \S\ref{subsec:weights}\\
+$H$, $N$, $L$, $\Gamma_H$ & $N=T_{H-1}$, $L=T_H$, $\Gamma_H=3\binom H3$ & Prop.~\ref{prop:PH}\\
+$\Lambda_\sigma(n)$, $w_\lambda$, $b_\lambda$ & Selected lattice points, weights, coefficients & \S\ref{subsec:points}\\
+$\Tr$ & $\Fe S\to S$, coefficient of $\Fe\bigl((txyz)^{q-1}\bigr)$ & \S\ref{sec:frobenius}\\
+$V(d,m)$, $W(d,s)$, $\rho_m$ & Forms on the generic fiber, triples of forms on the sides, restriction map & \S\ref{sec:generic}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Organization and verification status}
+We construct $R$ in Section~\ref{sec:ring} and prove weak $F$-regularity by interpolation in Sections~\ref{sec:reduction}--\ref{sec:frobenius}.
+Section~\ref{sec:generic} proves the containment over $\BK$.
+In Section~\ref{sec:closure} we determine the tight closure after localization and complete the proof of Theorem~\ref{thm:main}.
+Readers interested primarily in the applications may start with Corollary~\ref{cor:properties} for the ring and ideal, then turn to Section~\ref{sec:further} for the growth of denominators in \eqref{eq:witness-intro} and the invariance of $\pp$.
+Section~\ref{sec:tests} studies maps with values in $R$.
+Section~\ref{sec:complete} passes to the completion and relates denominator growth to lower bounds for two exponents.
+Section~\ref{sec:affine} returns to a polynomial coefficient ring and studies weak $F$-regularity along an affine line.
+
+Appendix~\ref{app:lean} describes the Lean~4 statements corresponding to Theorem~\ref{thm:main} and the other results, together with the scope of verification.
+The paper has not undergone expert peer review, and priority has not been established.
+We compare our hypotheses with those in related reports in Remark~\ref{rem:prior} and after Theorem~\ref{thm:lc}.
+Where the bibliography specifies a version, theorem numbers refer to that version.
+
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
+\subsection{Use of AI}\label{sec:ai}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
+ChatGPT-6 Pro discovered the counterexample in Theorem~\ref{thm:main}.
+GPT-6.2 and GPT-6.3 formalized proofs of the results in Lean~4 and wrote and revised the manuscript.

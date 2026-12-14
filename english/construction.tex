@@ -1,0 +1,284 @@
+\section{Construction of the ring \texorpdfstring{$R$}{R}}\label{sec:ring}
+
+Throughout this section let $p$ be a prime and put
+\[
+ A=\Fp[t]_{(t)},\qquad K=\Fp(t),\qquad S=A[x,y,z],\qquad \SK=K[x,y,z],\qquad \Delta=xyz.
+\]
+We grade $S$ and $\SK$ by total degree in $x,y,z$, placing $A$ and $K$ in degree zero.
+Write $S_d$ and $(\SK)_d$ for their degree-$d$ components.
+We retain $D_\sigma$ and $J_\sigma$ from the introduction.
+Cyclic permutation sends $D_x\to D_y\to D_z$ and $J_x\to J_y\to J_z$.
+
+\begin{definition}\label{def:ring}
+For $n\ge0$ put $B_n=J_x^n\cap J_y^n\cap J_z^n\cap S_{4n}$ and define
+\[
+ B=\bigoplus_{n\ge0}B_n,\qquad \mm=tB+B_+,\qquad R=B_\mm,\qquad \pp=B_+R,\qquad \BK=B[1/t],
+\]
+where $B_+=\bigoplus_{n\ge1}B_n$.
+\end{definition}
+
+Since $B_nB_m\subset B_{n+m}$, the ring $B$ is an $A$-subalgebra of $S$, graded with $B_n$ in degree $n$.
+The equalities $B/B_+=A$ and $B/\mm=\Fp$ show that $B_+$ is prime and $\mm$ is maximal.
+
+\begin{lemma}\label{lem:monic}
+Let $n\ge0$ and write $f\in S$ as $f=\sum_\alpha x^\alpha f_\alpha$ with $f_\alpha\in A[y,z]$.
+Then $f\in J_x^n$ if and only if $D_x^{n-\alpha}$ divides $f_\alpha$ for every $\alpha<n$.
+Consequently $S/J_x^n$ is free over $A$ with basis the images of the monomials $x^\alpha y^\beta z^\gamma$ with $\alpha<n$ and $\beta<3(n-\alpha)$.
+The analogous statements hold over $\SK$.
+\end{lemma}
+
+\begin{proof}
+The elements $x^\alpha D_x^{n-\alpha}$ for $0\le\alpha\le n$ generate $J_x^n$.
+Write $f=\sum_{\alpha'<n}x^{\alpha'}D_x^{n-\alpha'}g_{\alpha'}+x^ng$ with $g_{\alpha'},g\in S$.
+For $\alpha<n$ the coefficient of $x^\alpha$ is a sum of multiples of $D_x^{n-\alpha'}$ with $\alpha'\le\alpha$, hence is divisible by $D_x^{n-\alpha}$.
+The converse is immediate.
+Since $D_x$ is monic of degree three in $y$, division by $D_x^{n-\alpha}$ gives a unique remainder of $y$-degree less than $3(n-\alpha)$.
+This proves the basis assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:split}
+For $n\ge0$ the sequence
+\begin{equation}\label{eq:split}
+ 0\longrightarrow B_n\longrightarrow S_{4n}\longrightarrow\bigoplus_{\sigma\in\{x,y,z\}}(S/J_\sigma^n)_{4n}\longrightarrow0
+\end{equation}
+is split exact over $A$, and $B_n$ is free over $A$ of rank $(7n^2+3n+2)/2$. Moreover, for $M\ge1$ we have the following properties.
+\begin{enumerate}
+\item If $f\in S_{4n}$ belongs to $J_\sigma^n+t^MS$ for every $\sigma$, then $f\in B_n+t^MS_{4n}$.
+\item $B_n\cap t^MS=t^MB_n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The kernel is $B_n$ by definition.
+To prove surjectivity onto the direct sum, it suffices by Nakayama's lemma to work modulo $t$, since both modules are finite free over $A$.
+Modulo $t$ we have $D_x\equiv y^3$, so the basis in Lemma~\ref{lem:monic} consists precisely of the monomials outside the reduction of $J_x^n$.
+The map is projection onto the corresponding monomial coordinates.
+When $\alpha+\beta+\gamma=4n$, the condition $\beta<3(n-\alpha)$ is equivalent to $\gamma>n+2\alpha$.
+Thus the three sets of basis monomials are characterized, respectively, by
+\[
+ \alpha<n,\ \gamma>n+2\alpha;\qquad
+ \beta<n,\ \alpha>n+2\beta;\qquad
+ \gamma<n,\ \beta>n+2\gamma.
+\]
+The first two conditions together would give $\alpha<n<\alpha$.
+By symmetry the three sets are pairwise disjoint.
+Each basis vector of the direct sum therefore lifts to a single monomial, proving surjectivity modulo $t$.
+The target is free, so the sequence splits.
+
+The degree-$4n$ basis of $S/J_x^n$ has $\sum_{\alpha<n}3(n-\alpha)=3n(n+1)/2$ elements.
+Indeed, $\alpha+\beta\le3n-2\alpha-1<4n$, so the exponent of $z$ is nonnegative.
+Hence
+\[
+ \rank_AB_n=\binom{4n+2}2-\frac{9n(n+1)}2=\frac{7n^2+3n+2}2.
+\]
+
+(1) The image of $f$ belongs to $t^M\bigl(\bigoplus_\sigma(S/J_\sigma^n)_{4n}\bigr)$.
+By surjectivity it is the image of $t^Mf'$ for some $f'\in S_{4n}$, so $f-t^Mf'\in B_n$.
+
+(2) The splitting gives $S_{4n}=B_n\oplus C$.
+If $b=t^Ms\in B_n$ with $s\in S_{4n}$, then the $C$-component $s_C$ satisfies $t^Ms_C=0$.
+Since $C$ is torsion-free, $s_C=0$, hence $b\in t^MB_n$.
+\end{proof}
+
+Consider the six quartics
+\begin{equation}\label{eq:generators}
+\begin{gathered}
+ a=x\Delta,\qquad b=y\Delta,\qquad c=z\Delta,\\
+ X=x(z^3-tx^3+t^2y^3),\qquad Y=y(x^3-ty^3+t^2z^3),\qquad Z=z(y^3-tz^3+t^2x^3).
+\end{gathered}
+\end{equation}
+Cyclic permutation sends $a\to b\to c$ and $X\to Y\to Z$. Put $\eta=1+t^3\in A^\times$.
+
+\begin{proposition}\label{prop:structure}
+The six elements in \eqref{eq:generators} have the following properties.
+\begin{enumerate}
+\item We have $a,b,c,X,Y,Z\in B_1$ and
+\begin{gather}
+ Za+tXc=\eta b^2,\qquad Xb+tYa=\eta c^2,\qquad Yc+tZb=\eta a^2,\label{eq:quadratic}\\
+ XYZ+t(X^2a+Y^2b+Z^2c)=\eta^2abc.\label{eq:cubic}
+\end{gather}
+\item Put $\mathcal E=\{1,a,b,c,ab,bc,ca\}$.
+For each $n\ge0$ the products $eX^iY^jZ^l$ with $e\in\mathcal E$ and $\deg e+i+j+l=n$ form an $A$-basis of $B_n$.
+\item The elements $a,b,c,X,Y,Z$ generate $B$ as an $A$-algebra.
+The four relations in \eqref{eq:quadratic} and \eqref{eq:cubic} generate the ideal of relations.
+\item The elements $X,Y,Z$ are algebraically independent over $A$, and $B$ is free over $A[X,Y,Z]$ with basis $\mathcal E$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Each of $a,b,c$ is divisible by all of $x,y,z$, hence belongs to every $J_\sigma$.
+Since $x$ divides $X$, we have $X\in J_x$.
+Also $X\equiv xD_y\pmod y$ and $X\equiv-txD_z\pmod z$, so $X\in J_y\cap J_z$.
+Cyclic permutation gives the assertions for $Y,Z$.
+
+We have $Za+tXc=x^2yz^2\bigl((y^3-tz^3+t^2x^3)+t(z^3-tx^3+t^2y^3)\bigr)=(1+t^3)x^2y^4z^2=\eta b^2$.
+Cyclic permutation gives the other two quadrics.
+For the cubic, put
+\[
+ \Theta=\begin{pmatrix}Z&-\eta b&tX\\ tY&X&-\eta c\\ -\eta a&tZ&Y\end{pmatrix}.
+\]
+Then \eqref{eq:quadratic} says that $\Theta\,(a,b,c)^{\mathrm T}=0$.
+Since $B$ is a domain and $a\ne0$, we have $\det\Theta=0$.
+Expanding gives
+\[
+ \begin{aligned}\det\Theta&=(1+t^3)XYZ+t\eta(X^2a+Y^2b+Z^2c)-\eta^3abc\\&=\eta\bigl(XYZ+t(X^2a+Y^2b+Z^2c)-\eta^2abc\bigr),\end{aligned}
+\]
+proving \eqref{eq:cubic}.
+
+(2) The number of proposed basis elements is
+\[
+ \binom{n+2}2+3\binom{n+1}2+3\binom n2=\frac{7n^2+3n+2}2=\rank_AB_n.
+\]
+By Lemma~\ref{lem:split}, $B_n/tB_n\to S_{4n}/tS_{4n}$ is injective.
+By Nakayama's lemma it therefore suffices to show that their images modulo $t$ are linearly independent over $\Fp$.
+Modulo $t$ we have
+\[
+ X\equiv xz^3,\quad Y\equiv x^3y,\quad Z\equiv y^3z,\quad a=x^2yz,\quad b=xy^2z,\quad c=xyz^2,
+\]
+so all the products become monomials.
+Assign to $x^\alpha y^\beta z^\gamma$ of degree $\alpha+\beta+\gamma=4n$ the integer $3\alpha+\beta-3n$.
+This function is additive under multiplication.
+Its values on $X,Z$ are zero, on $Y$ the value is $7$, and on $a,b,c$ the values are $4,2,1$, respectively.
+Thus the residues modulo $7$ on $1,a,b,c,ab,bc,ca$ are $0,4,2,1,6,3,5$, all distinct.
+Distinct choices of $e$ therefore give distinct monomials.
+For fixed $e$, distinct triples $(i,j,l)$ also give distinct monomials, since the integer determinant of the exponent vectors $(1,0,3),(3,1,0),(0,3,1)$ of $xz^3,x^3y,y^3z$ is $28\ne0$.
+
+(3) By (2) the six elements generate $B$.
+Let $\mathcal Q$ be the polynomial ring in six variables modulo the four relations.
+Replacing a factor $a^2,b^2$, or $c^2$ using \eqref{eq:quadratic} lowers the total degree in $a,b,c$ by one.
+Replacing a factor $abc$ using \eqref{eq:cubic} lowers it by at least two.
+Thus the products in (2) span the degree-$n$ part of $\mathcal Q$.
+Their images form a basis of $B_n$, so $\mathcal Q\to B$ is an isomorphism.
+
+(4) This follows immediately from (2).
+\end{proof}
+
+\begin{corollary}\label{cor:properties}
+Put $\delta=abc=\Delta^4$, $u=X-Y$, $v=Y-Z$, and $I=(a,b,c,u,v)B$.
+\begin{enumerate}
+\item We have $B/I\cong A[X]/(X^3)$, a local ring.
+Hence $R/IR\cong A[X]/(X^3)$.
+For each of $E=\BK$, $R[1/t]$, and $R_\pp$ we have $E/IE\cong K[X]/(X^3)$.
+\item $B[1/\delta]=A[a^{\pm1},b^{\pm1},c^{\pm1}]$.
+\item The ring $R$ is a Noetherian local domain essentially of finite type over $\Fp$.
+It is $F$-finite, excellent, and Cohen--Macaulay.
+We have $\dim R=4$, $\dim R_\pp=3$, and the embedding dimension of $R$ is $7$.
+Also $t\notin\pp$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) Setting $a=b=c=0$ makes \eqref{eq:quadratic} trivial and reduces \eqref{eq:cubic} to $XYZ=0$.
+Thus $B/(a,b,c)=A[X,Y,Z]/(XYZ)$.
+Setting $X=Y=Z$ gives $B/I=A[X]/(X^3)$.
+Since $X$ is nilpotent, the latter ring is local with maximal ideal $(t,X)$, the image of $\mm$.
+Hence $R/IR=(B/I)_\mm=B/I$.
+Inverting $t$ gives $K[X]/(X^3)$.
+The image of $\pp$ is $(X)$, and every element outside $(X)$ has nonzero constant term in $A$.
+Localizing at $(X)$ thus gives $K[X]/(X^3)$ as well.
+
+(2) Since $\delta=\Delta^4$, we have $B[1/\delta]\subset S[1/\Delta]$.
+All homogeneous degrees in $B[1/\delta]$ are multiples of four, so this ring lies in the $A$-span of the Laurent monomials $x^\alpha y^\beta z^\gamma$ with $\alpha+\beta+\gamma\in4\mathbb Z$.
+The exponent vectors $(2,1,1),(1,2,1),(1,1,2)$ of $a,b,c$ have determinant $4$.
+The lattice of exponent triples whose sum is divisible by four also has index $4$ in $\mathbb Z^3$.
+The two lattices coincide, so all these Laurent monomials are Laurent monomials in $a,b,c$.
+The reverse inclusion follows from $a^{-1}=bc/\delta$ and its cyclic variants.
+
+(3) Since $B$ is a finitely generated $A$-algebra and a domain, $R$ is a Noetherian local domain essentially of finite type over $\Fp$.
+Rings of finite type over $\Fp$ and their localizations are $F$-finite and excellent (\cite[Tags 07QU and 07QW]{Stacks}, see also Kunz \cite[Theorem 2.5]{Kunz}).
+By Proposition~\ref{prop:structure}(4), $B$ is finite free over the regular ring $A[X,Y,Z]$, hence Cohen--Macaulay.
+The extension $A[X,Y,Z]\subset B$ is integral and flat.
+Going up and going down hold, and each prime of $B$ has the same height as its contraction to $A[X,Y,Z]$ by incomparability and going down.
+The contractions of $\mm$ and $B_+$ are $(t,X,Y,Z)$ and $(X,Y,Z)$, respectively, so $\dim R=4$ and $\dim R_\pp=3$.
+Since $B_+\cap A=0$, we have $t\notin\pp$.
+Finally, $R$ is the quotient of the localization of $\Fp[t,a,b,c,X,Y,Z]$ at $(t,a,b,c,X,Y,Z)$ by four relations, all in the square of the maximal ideal.
+Thus the embedding dimension is $7$.
+\end{proof}
+
+\begin{remark}\label{rem:special-fibre}
+The following observation is independent of the proof.
+By Lemma~\ref{lem:split} and the calculation modulo $t$, the ring $B/tB$ is isomorphic to the subring $D$ of $\Fp[x,y,z]$ spanned by the monomials $x^\alpha y^\beta z^\gamma$ satisfying
+\[
+ \alpha+\beta+\gamma=4n,\qquad 3\alpha+\beta\ge3n,\quad 3\beta+\gamma\ge3n,\quad 3\gamma+\alpha\ge3n\qquad(n\ge0).
+\]
+This is a normal affine semigroup ring obtained by intersecting a rational polyhedral cone with a lattice.
+We give a direct proof of strong $F$-regularity.
+
+For $0\ne f\in D$, choose a monomial with nonzero coefficient in $f$, exponent vector $a=(a_1,a_2,a_3)$, and total degree $|a|=4n$.
+Take $q=p^e$ larger than $3|a|$ and larger than every exponent of each variable in $f$.
+In an element of $\Fe D$, first retain only the terms of total degree congruent to $4n$ modulo $4q$.
+Next apply the Frobenius basis projection that transfers the coefficient at exponent $qb+a$ to exponent $b$ and kills all other terms.
+Since monomials in $D$ have total degree divisible by four, the first step commutes with multiplication by $q$th powers from $D$.
+The composite is $D$-linear.
+
+For a surviving exponent $qb+a$, the degree congruence gives $|b|=4m$.
+Applying the inequalities above to $qb+a$ gives, for each cyclic index $i$,
+\[
+ q(3b_i+b_{i+1}-3m)\ \ge\ 3n-(3a_i+a_{i+1})\ >\ -q.
+\]
+The left side is a multiple of $q$, so $3b_i+b_{i+1}\ge3m$.
+Thus the image lies in $D$.
+Only the chosen term of $f$ survives the projection.
+Scaling by the inverse of its coefficient sends $\Fe f$ to $1$.
+Hence $B/tB$ is strongly $F$-regular.
+Its localization $R/tR$ at the vertex is strongly $F$-regular as well, although $R$ itself is not.
+See \cite{Ho72,HH89} for the general theory of semigroup rings and \cite{Si} for failure of deformation of $F$-regularity.
+\end{remark}
+
+\section{A criterion for weak \texorpdfstring{$F$}{F}-regularity}\label{sec:reduction}
+
+In this section $E$ is a Noetherian domain of characteristic $p$ and $q=p^e$.
+We use $\Fe E$ as in the introduction and call $E$ \term{$F$-finite} if $\Fe E$ is a finitely generated $E$-module for some $e\ge1$.
+We will use the following facts without further mention.
+\begin{enumerate}
+\item An $E$-linear map $\psi\colon\Fe E\to E'$ satisfies $\psi\bigl(\Fe(f^qh)\bigr)=f\,\psi(\Fe h)$ for $f,h\in E$.
+Hence $\psi\bigl(\Fe(\ia^{[q]})\bigr)\subset\ia E'$.
+\item For a multiplicative set $W\subset E$ we have $W^{-1}(\Fe E)\cong\Fe(W^{-1}E)$ via $s^{-1}\cdot\Fe h\mapsto\Fe(h/s^q)$.
+\item If $w\in\ia^*$, then $w\in(\ia W^{-1}E)^*$ in the localization $W^{-1}E$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:delta}
+Let $E$ be a localization of $B$, let $\ia\subset E$ be an ideal, and let $w\in\ia^*$.
+There exist $\ell\ge1$ and $q_0$ such that $\delta^\ell w^q\in\ia^{[q]}$ for every $q\ge q_0$.
+\end{lemma}
+
+\begin{proof}
+Choose $0\ne c_0\in E$ and $q_0$ with $c_0w^q\in\ia^{[q]}$ for $q\ge q_0$.
+By Corollary~\ref{cor:properties}(2), $B[1/\delta]$ is a localization of the polynomial ring $P=\Fp[t,a,b,c]$, so $E[1/\delta]=W^{-1}P$ for some $W$.
+Write $c_0=f/s$ with $0\ne f\in P$ and $s\in W$.
+Choose $q'=p^{e'}$ larger than every exponent of each variable in $f$.
+Since $\Fp$ is perfect, $F^{e'}_*P$ is free over $P$ with basis $F^{e'}_*\nu$ for monomials $\nu$ in which each exponent is less than $q'$.
+Choose a monomial $\nu_0$ occurring in $f$ with coefficient $\kappa_0\ne0$.
+Let $\pi\colon F^{e'}_*P\to P$ extract the coefficient of $F^{e'}_*\nu_0$ and divide it by $\kappa_0$.
+Then $\pi(F^{e'}_*f)=1$.
+Localize $\pi$ and set $\psi_0(F^{e'}_*h)=\pi(F^{e'}_*(sh))$.
+The resulting linear map $\psi_0\colon F^{e'}_*E[1/\delta]\to E[1/\delta]$ satisfies $\psi_0(F^{e'}_*c_0)=1$.
+
+Since $E$ is $F$-finite, $F^{e'}_*E$ is finitely presented, and
+\[
+ \Hom_{E[1/\delta]}\bigl(F^{e'}_*E[1/\delta],E[1/\delta]\bigr)=\Hom_E(F^{e'}_*E,E)[1/\delta].
+\]
+Thus for some $\ell\ge1$ and $\psi\in\Hom_E(F^{e'}_*E,E)$ we have $\psi=\delta^\ell\psi_0$ after localization.
+For $q\ge q_0$ apply $\psi$ to $c_0w^{q'q}\in\ia^{[q'q]}$.
+The left side gives $\psi\bigl(F^{e'}_*(c_0(w^q)^{q'})\bigr)=w^q\delta^\ell$, and the right side maps into $\ia^{[q]}$.
+\end{proof}
+
+\begin{proposition}\label{prop:criterion}
+Suppose that for every $\ell,M\ge1$ and every $q_0$ there exist $q=p^e\ge q_0$ and a $B$-linear map $\Phi\colon\Fe B\to B/t^MB$ with $\Phi(\Fe\delta^\ell)=1$.
+Then $R$ is weakly $F$-regular.
+\end{proposition}
+
+\begin{proof}
+Let $\ia\subset R$ be an ideal and $w\in\ia^*$.
+Choose $\ell$ and $q_0$ as in Lemma~\ref{lem:delta}.
+Fix any $M\ge1$ and choose $q\ge q_0$ and $\Phi$ as in the hypothesis.
+Localizing $\Phi$ at $\mm$ gives an $R$-linear map $\Phi_\mm\colon\Fe R\to R/t^MR$ with $\Phi_\mm(\Fe\delta^\ell)=1$.
+Applying $\Phi_\mm$ to $\delta^\ell w^q\in\ia^{[q]}$ gives $w\in\ia+t^MR$.
+Since $M$ is arbitrary and $t$ belongs to the maximal ideal of $R$, Krull's intersection theorem applied to $R/\ia$ gives $w\in\ia$.
+\end{proof}
+
+\begin{remark}
+Proposition~\ref{prop:criterion} allows $q$ to depend on $M$.
+Since $\delta\in\pp$, Proposition~\ref{prop:p-compatible} rules out an $R$-valued map sending $\Fe\delta^\ell$ to $1$ over $R$.
+In Section~\ref{sec:frobenius} we choose $q$ sufficiently large in terms of $M$ to ensure $Mq\le\Gamma_H$.
+\end{remark}

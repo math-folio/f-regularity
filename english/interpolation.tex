@@ -1,0 +1,380 @@
+\section{Interpolation polynomials}\label{sec:interpolation}
+
+\subsection{The interpolation problem}
+
+Write $T_j=j(j+1)/2$ for the $j$th triangular number, $j\ge0$. Our goal is the following proposition.
+
+\begin{proposition}\label{prop:PH}
+Let $H\ge1$ be an integer and put $N=T_{H-1}$, $L=T_H$, and $\Gamma_H=3\binom H3$.
+There exists a homogeneous polynomial $P_H\in S$ of degree $9L$ such that
+\begin{equation}\label{eq:PH}
+ P_H\equiv\Delta^{3L}\pmod{tS},\qquad P_H\in J_\sigma^{3L+1}+t^{\Gamma_H}S\quad(\sigma=x,y,z).
+\end{equation}
+\end{proposition}
+
+Although $\Delta^{3L}$ belongs to each $J_\sigma^{3L}$, it does not belong to $J_x^{3L+1}$, since the coefficient $(yz)^{3L}$ of $x^{3L}$ is not divisible by $D_x$ (Lemma~\ref{lem:monic}).
+We correct this deficiency modulo $t^{\Gamma_H}$ by adding a multiple of $t$ to $\Delta^{3L}$.
+The resulting polynomial is $P_H$.
+The difference between the quadratic growth of $L$ and the cubic growth of $\Gamma_H$ in $H$ gives arbitrary precision in Section~\ref{sec:frobenius}.
+
+We seek $P_H$ as an $A$-linear combination of the monomials
+\[
+ x^{3L+3i}y^{3L+3j}z^{3L+3l}=\Delta^{3L}\cdot x^{3i}y^{3j}z^{3l}
+\]
+for integers $i,j,l$ with $i+j+l=0$.
+By Lemma~\ref{lem:monic}, membership in $J_x^{3L+1}$ amounts to divisibility by a prescribed power of $D_x$ for each fixed exponent $3L+3i$ of $x$, that is, for each row of the lattice.
+
+\subsection{Weights}\label{subsec:weights}
+
+For $n\ge0$, let $\kappa=\kappa(n)$ be the positive integer with $T_{\kappa-1}\le n<T_\kappa$, and put $r=r(n)=n-T_{\kappa-1}$, so $0\le r<\kappa$.
+Define
+\[
+ g(n)=3\binom\kappa3+\Bigl\lfloor\frac{3r(\kappa-1)}2\Bigr\rfloor,\qquad
+ \mu(n)=g(n)+2n,\qquad
+ \varphi(n)=g(n)+3n.
+\]
+For $0\le n\le10$ we obtain the following values.
+\[
+\renewcommand{\arraystretch}{1.1}
+\begin{array}{c|ccccccccccc}
+ n&0&1&2&3&4&5&6&7&8&9&10\\ \hline
+ \kappa(n)&1&2&2&3&3&3&4&4&4&4&5\\
+ g(n)&0&0&1&3&6&9&12&16&21&25&30\\
+ \mu(n)&0&2&5&9&14&19&24&30&37&43&50
+\end{array}
+\]
+
+\begin{lemma}\label{lem:weights}
+The functions $g$ and $\varphi$ have the following properties.
+\begin{enumerate}
+\item The function $g$ is nondecreasing, and $g(T_{H-1})=\Gamma_H$.
+\item For $n\ge0$ and $\kappa=\kappa(n)$ we have
+\begin{equation}\label{eq:gamma-phi}
+ g(n+\kappa)\le\varphi(n)<g(n+\kappa+1).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) For fixed $\kappa$, the function $g$ is nondecreasing in $r$.
+Substituting $r=\kappa$ into its formula gives $3\binom\kappa3+3\binom\kappa2=3\binom{\kappa+1}3$, the initial value $g(T_\kappa)$ on the next interval.
+Thus $g$ is nondecreasing everywhere.
+At $T_{H-1}$ we have $\kappa(T_{H-1})=H$ and $r=0$, so $g(T_{H-1})=3\binom H3$.
+
+(2) Write $n=T_{\kappa-1}+r$.
+Both $n+\kappa=T_\kappa+r$ and $n+\kappa+1=T_\kappa+r+1$ lie in the interval on which $\kappa(\cdot)=\kappa+1$, since $r+1\le\kappa$.
+Using $3\binom{\kappa+1}3-3\binom\kappa3=3T_{\kappa-1}$, subtract $3\binom{\kappa+1}3$ from the three expressions in part~(2) to obtain, respectively,
+\[
+ \Bigl\lfloor\frac{3r\kappa}2\Bigr\rfloor,\qquad
+ \Bigl\lfloor\frac{3r(\kappa-1)}2\Bigr\rfloor+3r=\Bigl\lfloor\frac{3r(\kappa+1)}2\Bigr\rfloor,\qquad
+ \Bigl\lfloor\frac{3(r+1)\kappa}2\Bigr\rfloor.
+\]
+The first inequality is immediate.
+Before taking floors, the last expression exceeds the middle one by $3(\kappa-r)/2\ge3/2>1$, proving the strict inequality.
+\end{proof}
+
+\subsection{Lattice rows and selected points}\label{subsec:points}
+
+Let $\Pi=\{(i,j,l)\in\mathbb Z^3:i+j+l=0\}$. For $n\ge0$, call the subsets of $\Pi$ given by
+\[
+ \{i=-n\},\qquad \{j=-n\},\qquad \{l=-n\}
+\]
+\term{row $n$} in the $x$, $y$, and $z$ directions, respectively.
+The \term{coordinate} of a point along its row is $j$ in the $x$ direction, $l$ in the $y$ direction, and $i$ in the $z$ direction.
+The map $\tau(i,j,l)=(l,i,j)$ carries row $n$ in the $x$ direction to row $n$ in the $y$ direction, preserving the coordinate, and likewise from $y$ to $z$ and from $z$ to $x$.
+This corresponds to cyclic permutation of the variables.
+
+\begin{definition}\label{def:points}
+Let $\Lambda_\sigma(n)$ consist of the points on row $n$ in direction $\sigma$ whose coordinate $s$ satisfies
+\[
+ -n-\kappa(n)\le s\le2n-\kappa(n).
+\]
+Define the \term{weight} of $\lambda\in\Lambda_\sigma(n)$ by $w_\lambda=\mu(n)-s$.
+The set $\Lambda_\sigma(n)$ has $3n+1$ points.
+Fix $H\ge1$ and put
+\[
+ \Lambda=\bigcup_{\sigma\in\{x,y,z\}}\ \bigcup_{0\le n\le N}\Lambda_\sigma(n).
+\]
+Write $O$ for the origin and set $w_O=0$.
+\end{definition}
+
+For example, $\Lambda_x(0)=\{(0,-1,1)\}$ has a single point of weight $1$.
+The four points $(-1,s,1-s)$ of $\Lambda_x(1)$, with $s=-3,\dots,0$, have weights $5,4,3,2$, respectively (Figure~\ref{fig:lattice}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.42]
+\foreach \i in {-6,...,6}{
+ \foreach \j in {-6,...,6}{
+  \pgfmathtruncatemacro{\l}{-\i-\j}
+  \ifnum\l<7 \ifnum\l>-7
+   \fill[black!22] ({0.866*(\l-\j)},{1.5*\i}) circle (1.5pt);
+  \fi\fi
+ }}
+\fill[black] (0,0) circle (3.2pt);
+\node[font=\scriptsize,anchor=south] at (0,0.15) {$0$};
+\foreach \i/\j/\l/\w in {0/-1/1/1, -1/-3/4/5, -1/-2/3/4, -1/-1/2/3, -1/0/1/2, -2/-4/6/9, -2/-3/5/8, -2/-2/4/7, -2/-1/3/6, -2/0/2/5, -2/1/1/4, -2/2/0/3}{
+ \fill[blue!70!black] ({0.866*(\l-\j)},{1.5*\i}) circle (3.2pt);
+ \node[font=\scriptsize,blue!70!black,anchor=north] at ({0.866*(\l-\j)},{1.5*\i-0.12}) {$\w$};}
+\foreach \i/\j/\l/\w in {1/0/-1/1, 4/-1/-3/5, 3/-1/-2/4, 2/-1/-1/3, 1/-1/0/2, 6/-2/-4/9, 5/-2/-3/8, 4/-2/-2/7, 3/-2/-1/6, 2/-2/0/5, 1/-2/1/4, 0/-2/2/3}{
+ \fill[red!75!black] ({0.866*(\l-\j)},{1.5*\i}) circle (3.2pt);
+ \node[font=\scriptsize,red!75!black,anchor=west] at ({0.866*(\l-\j)+0.12},{1.5*\i}) {$\w$};}
+\foreach \i/\j/\l/\w in {-1/1/0/1, -3/4/-1/5, -2/3/-1/4, -1/2/-1/3, 0/1/-1/2, -4/6/-2/9, -3/5/-2/8, -2/4/-2/7, -1/3/-2/6, 0/2/-2/5, 1/1/-2/4, 2/0/-2/3}{
+ \fill[green!45!black] ({0.866*(\l-\j)},{1.5*\i}) circle (3.2pt);
+ \node[font=\scriptsize,green!45!black,anchor=east] at ({0.866*(\l-\j)-0.12},{1.5*\i}) {$\w$};}
+\end{tikzpicture}
+\caption{The sets $\Lambda_\sigma(n)$ for $n=0,1,2$. We plot $(i,j,l)$ at $\bigl(\tfrac{\sqrt3}2(l-j),\tfrac32i\bigr)$. Blue, red, and green indicate points selected in the $x$, $y$, and $z$ directions, respectively. The origin is black. The numbers are the weights. Row $n$ in the $x$ direction is the horizontal line $n$ steps below the origin.}\label{fig:lattice}
+\end{figure}
+
+\begin{lemma}\label{lem:rows}
+Let $0\le n\le N$ and let $\lambda\in\Lambda_x(n)$ have coordinate $s$.
+\begin{enumerate}
+\item We have $w_\lambda\ge g(n)+\kappa(n)\ge1$, and all three components of $\lambda$ are at least $-L$.
+\item The point $\lambda$ lies on row $m$ in the $y$ direction, $m\ge0$, exactly when $s=-m$.
+In this case $m\le n+\kappa(n)$, the coordinate on that row is $n+m$, and
+\[
+ w_\lambda+(n+m)-\mu(m)=\varphi(n)-g(m)\ge0,
+\]
+with equality possible only if $m>n$.
+\item The point $\lambda$ lies on row $m$ in the $z$ direction, $m\ge0$, exactly when $s=n+m$.
+In this case its coordinate on that row is $-n$, and
+\[
+ w_\lambda+(-n)-\mu(m)=g(n)-\varphi(m)>0.
+\]
+\end{enumerate}
+Applying $\tau$ gives the corresponding assertions for $\Lambda_y(n)$ and $\Lambda_z(n)$.
+In particular, if $\lambda\in\Lambda_\sigma(n)$ lies on row $m$ in a different direction $\sigma'$ with coordinate $s'$, then
+\begin{equation}\label{eq:row-comparison}
+ w_\lambda+s'-\mu(m)\ge0,\qquad\text{with equality only if }m>n.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We have $\lambda=(-n,s,n-s)$.
+
+(1) Since $s\le2n-\kappa(n)$, we get $w_\lambda=\mu(n)-s\ge g(n)+\kappa(n)$.
+Also $n\le N$ implies $\kappa(n)\le\kappa(N)=H$, whence $-n\ge-N>-L$, $s\ge-N-H=-L$, and $n-s\ge\kappa(n)-n\ge1-N>-L$.
+
+(2) The first assertion follows from $j=s$.
+Since $-m=s\ge-n-\kappa(n)$, we have $m\le n+\kappa(n)$.
+The coordinate in the $y$ direction is $l=n-s=n+m$.
+We compute $w_\lambda+n+m-\mu(m)=\mu(n)+n+2m-g(m)-2m=\varphi(n)-g(m)$.
+By Lemma~\ref{lem:weights}, $g(m)\le g(n+\kappa(n))\le\varphi(n)$.
+Suppose $m\le n$.
+If $n=0$, the only coordinate in $\Lambda_x(0)$ is $-1$, forcing $m=1$, a contradiction.
+Hence $n\ge1$ and $\varphi(n)-g(m)\ge\varphi(n)-g(n)=3n>0$.
+
+(3) The first assertion follows from $l=n-s$, and the coordinate in the $z$ direction is $i=-n$.
+Since $n+m=s\le2n-\kappa(n)$, we get $m\le n-\kappa(n)$.
+Write $n=T_{\kappa-1}+r$ with $\kappa=\kappa(n)$ and $r<\kappa$.
+Then $m\le T_{\kappa-1}+r-\kappa<T_{\kappa-1}$, so $\kappa(m)\le\kappa-1$ and $m+\kappa(m)+1\le n$.
+By Lemma~\ref{lem:weights}, $\varphi(m)<g(m+\kappa(m)+1)\le g(n)$.
+Finally $w_\lambda-n-\mu(m)=\mu(n)-2n-m-\mu(m)=g(n)-g(m)-3m=g(n)-\varphi(m)$.
+\end{proof}
+
+\begin{corollary}\label{cor:disjoint}
+The sets $\Lambda_\sigma(n)$ for $\sigma\in\{x,y,z\}$ and $0\le n\le N$ are pairwise disjoint and omit the origin.
+\end{corollary}
+
+\begin{proof}
+Distinct rows in one direction are disjoint.
+Suppose $\lambda\in\Lambda_\sigma(n)\cap\Lambda_{\sigma'}(m)$ with $\sigma\ne\sigma'$, and write $s,s'$ for its coordinates in the two directions.
+Its weight in $\Lambda_{\sigma'}(m)$ is $\mu(m)-s'$, so \eqref{eq:row-comparison} gives $\mu(n)-s\ge\mu(m)-s'$.
+Interchanging the roles gives the reverse inequality.
+Equality would force both $m>n$ and $n>m$ by \eqref{eq:row-comparison}, a contradiction.
+The origin has coordinate zero on row zero in every direction, whereas the point of $\Lambda_\sigma(0)$ has coordinate $-1$.
+\end{proof}
+
+\subsection{The linear system}
+
+For $\lambda\in\Lambda\cup\{O\}$ on row $n$ in direction $\sigma$, $0\le n\le N$, write $s_\lambda$ for its coordinate on that row and set
+\[
+ \epsilon_{\sigma,n}(\lambda)=w_\lambda+s_\lambda-\mu(n).
+\]
+This exponent is zero for $\lambda\in\Lambda_\sigma(n)$ and for $\lambda=O$ (when $n=0$).
+For all remaining points it is nonnegative by \eqref{eq:row-comparison}.
+Also $L+s_\lambda\ge0$ by Lemma~\ref{lem:rows}(1).
+With unknowns $b_\lambda\in A$ for $\lambda\in\Lambda$ and $b_O=1$, consider the system
+\begin{equation}\label{eq:system}
+ \sum_{\lambda}\binom{L+s_\lambda}h\,t^{\epsilon_{\sigma,n}(\lambda)}\,b_\lambda=0
+ \qquad(\sigma\in\{x,y,z\},\ 0\le n\le N,\ 0\le h\le3n).
+\end{equation}
+The sum runs over $\lambda\in\Lambda\cup\{O\}$ on row $n$ in direction $\sigma$.
+The origin contributes only to the three equations for $n=0$, with value $1$.
+
+\begin{proposition}\label{prop:system}
+System~\eqref{eq:system} has a unique solution $(b_\lambda)_{\lambda\in\Lambda}$ over $A$.
+\end{proposition}
+
+\begin{proof}
+For each pair $(\sigma,n)$ there are $3n+1$ unknowns $b_\lambda$ with $\lambda\in\Lambda_\sigma(n)$ and as many equations, indexed by $0\le h\le3n$ (Corollary~\ref{cor:disjoint}).
+Thus the coefficient matrix is square.
+Order the unknowns and equations by increasing $n$.
+An unknown $b_\lambda$ with $\lambda\in\Lambda_{\sigma'}(m)$ can occur in the equations for $(\sigma,n)$ only if $\lambda$ lies on row $n$ in direction $\sigma$.
+If $\sigma'=\sigma$, then $m=n$.
+Otherwise \eqref{eq:row-comparison} shows that either the coefficient is divisible by $t$ or $n>m$.
+Thus modulo $t$ the matrix is block lower triangular in $n$, with each diagonal block a direct sum over the directions.
+
+Put $c=L-n-\kappa(n)\ge0$.
+The diagonal block for $(\sigma,n)$ has entries $\binom{c+k}h$ for $0\le h,k\le3n$.
+Vandermonde's identity $\binom{c+k}h=\sum_\rho\binom c{h-\rho}\binom k\rho$ factors this matrix as the product of a lower triangular matrix with entries $\binom c{h-\rho}$ and an upper triangular matrix with entries $\binom k\rho$.
+Both have diagonal entries $1$, so the determinant is $1$.
+The full determinant is therefore congruent to $1$ modulo $t$ and is a unit of $A$.
+\end{proof}
+
+\begin{example}\label{ex:rows}
+Let $H\ge2$.
+We solve the part with $n\le1$ modulo $t$.
+On row zero in the $x$ direction, only the origin and $\lambda_0=(0,-1,1)$ of weight $1$ occur with power $t^0$.
+All other coefficients are divisible by $t$.
+The equation for $h=0$ reduces to $1+b_{\lambda_0}\equiv0$, so $b_{\lambda_0}\equiv-1$.
+Replacing $b_{\lambda_0}$ by $-1$ gives the two terms
+\[
+ x^{3L}\bigl(y^{3L}z^{3L}-t\,y^{3L-3}z^{3L+3}\bigr)=x^{3L}y^{3L-3}z^{3L}D_x,
+\]
+which together are divisible by $D_x$.
+
+The point $\lambda_0$ has coordinate $1$ on row one in the $y$ direction, and $\epsilon_{y,1}(\lambda_0)=1+1-\mu(1)=0$.
+The only points on this row with power $t^0$ are $\lambda_0$ and the points of $\Lambda_y(1)=\{(1-s,-1,s):-3\le s\le0\}$, with weights $2,3,4,5$ in the order $s=0,-1,-2,-3$.
+We can read off the residues satisfying the four equations modulo $t$ from the following multiple of $D_y^4$.
+\[
+\begin{aligned} &-t\,x^{3L}y^{3L-3}z^{3L-9}D_y^4\\ &\quad=-t\,x^{3L}y^{3L-3}z^{3L-9}\bigl(z^{12}-4tz^9x^3+6t^2z^6x^6-4t^3z^3x^9+t^4x^{12}\bigr).\end{aligned}
+\]
+The coefficient of $x^{3L}y^{3L-3}z^{3L+3}$ is $-t$, the representative for $\lambda_0$.
+The other coefficients are $4t^2,-6t^3,4t^4,-t^5$.
+Since the block has determinant $1$, the solution is unique, giving $b\equiv4,-6,4,-1\pmod t$ for $s=0,-1,-2,-3$, respectively.
+In Figure~\ref{fig:lattice} the points with power $t^0$ on $j=-1$ are the blue point $\lambda_0$ and four red points.
+\end{example}
+
+\subsection{Proof of Proposition~\ref{prop:PH}}
+
+\begin{lemma}\label{lem:divisibility}
+Let $n\ge0$ and let $c_s\in A$ be given for finitely many integers $s$ satisfying $L+s\ge0$ and $L+n-s\ge0$.
+Suppose that for every $0\le h\le3n$,
+\[
+ \sum_s\binom{L+s}h\,t^{L+s-h}\,c_s=0,
+\]
+where terms with $h>L+s$ are taken to be zero. Then $D_x^{3n+1}$ divides $G=\sum_sc_s\,y^{3(L+s)}z^{3(L+n-s)}$ in $A[y,z]$.
+\end{lemma}
+
+\begin{proof}
+Put $f(Y)=\sum_sc_sY^{L+s}\in A[Y]$.
+After substituting $Y=t+V$, the coefficient of $V^h$ is the sum in the hypothesis.
+Hence $f(Y)=(Y-t)^{3n+1}g(Y)$.
+Homogenizing $f$ to degree $2L+n$ and setting $Y=y^3$, $Z=z^3$ gives $G$, which is therefore divisible by $(Y-tZ)^{3n+1}=D_x^{3n+1}$ after substitution.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:PH}]
+With the solution $(b_\lambda)$ of Proposition~\ref{prop:system}, put
+\[
+ P_H=\sum_{\lambda=(i,j,l)\in\Lambda\cup\{O\}}t^{w_\lambda}b_\lambda\,x^{3L+3i}y^{3L+3j}z^{3L+3l}.
+\]
+All exponents are nonnegative by Lemma~\ref{lem:rows}(1), and $P_H$ is homogeneous of degree $9L$.
+Since $w_\lambda\ge1$ on $\Lambda$, we have $P_H\equiv\Delta^{3L}\pmod t$.
+
+To show $P_H\in J_x^{3L+1}+t^{\Gamma_H}S$, write $P_H=\sum_ix^{3L+3i}G_i$ with $G_i\in A[y,z]$.
+Terms with $i\ge1$ are divisible by $x^{3L+3}$ and hence belong to $J_x^{3L+1}$.
+
+Suppose $i=-n$ with $0\le n\le N$.
+Then $G_{-n}$ is the sum over row $n$ in the $x$ direction.
+Setting $c_s=t^{w_\lambda}b_\lambda$ for $s=s_\lambda$ gives $G_{-n}=\sum c_sy^{3(L+s)}z^{3(L+n-s)}$.
+We have $t^{w_\lambda+L+s_\lambda-h}=t^{L+\mu(n)-h}\,t^{\epsilon_{x,n}(\lambda)}$ with $L+\mu(n)-h\ge L+g(n)-n>0$.
+Thus the sum in Lemma~\ref{lem:divisibility} is $t^{L+\mu(n)-h}$ times the left side of \eqref{eq:system} and vanishes.
+Consequently $D_x^{3n+1}$ divides $G_{-n}$ and $x^{3L-3n}G_{-n}\in(x^{3L-3n}D_x^{3n+1})\subset J_x^{3L+1}$.
+
+Now suppose $i=-n$ with $N<n\le L$.
+A contributing point $\lambda$ on row $n$ in the $x$ direction is neither the origin nor a point selected in the $x$ direction.
+It belongs to $\Lambda_y(m)$ or $\Lambda_z(m)$ for some $m\le N$.
+Applying Lemma~\ref{lem:rows} cyclically, its coordinate $s'$ on the $x$-row is either $n+m$ or $-m$, both at most $2n$.
+By \eqref{eq:row-comparison} and Lemma~\ref{lem:weights},
+\[
+ w_\lambda\ge\mu(n)-s'\ge g(n)\ge g(N)=\Gamma_H.
+\]
+Thus $G_{-n}\in t^{\Gamma_H}A[y,z]$. No row with $n>L$ contributes, since no component is less than $-L$.
+
+This proves $P_H\in J_x^{3L+1}+t^{\Gamma_H}S$.
+The set $\Lambda$, the weights, and \eqref{eq:system} are invariant under $\tau$ and cyclic permutation of the variables.
+The same row argument therefore applies to $J_y$ and $J_z$.
+\end{proof}
+
+\section{Construction of Frobenius maps}\label{sec:frobenius}
+
+Let $q=p^e$.
+Since $\Fp$ is perfect, $\Fe\Fp[t,x,y,z]$ is free with basis $\Fe\nu$ for the monomials $\nu$ with every exponent less than $q$.
+Localizing at $\Fp[t]\setminus(t)$ gives the same basis for the free $S$-module $\Fe S$.
+Let $\Tr\colon\Fe S\to S$ be the $S$-linear map extracting the coefficient of $\Fe\bigl((txyz)^{q-1}\bigr)$.
+For $h\in S$ homogeneous of degree $D$, the trace $\Tr(\Fe h)$ is homogeneous of degree $(D-3(q-1))/q$ and vanishes if this number is not a nonnegative integer.
+Indeed, uniqueness of the expansion $h=\sum_\nu s_\nu^q\nu$ forces each $s_\nu^q\nu$ to be homogeneous of degree $D$.
+
+\begin{lemma}\label{lem:frobenius-power}
+If $J$ is generated by two elements and $n\ge0$, then $J^{qn+q-1}\subset(J^n)^{[q]}$.
+\end{lemma}
+
+\begin{proof}
+Write $J=(f,g)$.
+The ideal $J^{qn+q-1}$ is generated by $f^\alpha g^\beta$ with $\alpha+\beta=qn+q-1$.
+Write $\alpha=q\alpha'+\alpha''$ and $\beta=q\beta'+\beta''$ with $0\le\alpha'',\beta''<q$.
+Since $\alpha''+\beta''\le2q-2$, we get $q(\alpha'+\beta')\ge qn-q+1$, hence $\alpha'+\beta'\ge n$.
+Thus $f^\alpha g^\beta\in(f^{\alpha'}g^{\beta'})^qS\subset(J^n)^{[q]}$.
+\end{proof}
+
+\begin{proposition}\label{prop:map}
+Let $\ell,H\ge1$ and $L=T_H$.
+Suppose $q=p^e$ satisfies $\ell(3L+4)\le q-1$ and $M\ge1$ satisfies $Mq\le\Gamma_H$.
+For each $0\le j<q$ there exists a $B$-linear map $\Phi$ with
+\[
+ \Phi\colon\Fe B\longrightarrow B/t^MB,\qquad \Phi\bigl(\Fe(t^j\delta^\ell)\bigr)=1.
+\]
+\end{proposition}
+
+\begin{proof}
+Using $P_H$ from Proposition~\ref{prop:PH}, set
+\[
+ G=P_H^\ell\,\Delta^{q-1-\ell(3L+4)}.
+\]
+Then $G$ is homogeneous of degree $9L\ell+3(q-1-3L\ell-4\ell)=3(q-1)-12\ell$ and $G\equiv\Delta^{q-1-4\ell}\pmod t$.
+Since $\Delta\in J_\sigma$, $P_H^\ell\in J_\sigma^{\ell(3L+1)}+t^{\Gamma_H}S$, and $\Gamma_H\ge Mq$, we get
+\begin{equation}\label{eq:G}
+ G\in J_\sigma^{\ell(3L+1)+q-1-\ell(3L+4)}+t^{Mq}S=J_\sigma^{q-1-3\ell}+t^{Mq}S\qquad(\sigma=x,y,z).
+\end{equation}
+
+Since $3\ell<q$, the nonnegative $B$-degrees congruent to $3\ell$ modulo $q$ are exactly $D=qn+3\ell$ with $n\ge0$.
+Define $\Phi_0\colon\Fe B\to S/t^MS$ on $h\in B_{qn+3\ell}$ by
+\begin{equation}\label{eq:Phi}
+ \Phi_0(\Fe h)=\Tr\bigl(\Fe(t^{q-1-j}Gh)\bigr)\bmod t^M,
+\end{equation}
+and set it equal to zero on homogeneous elements of all other degrees.
+
+\emph{Linearity.} For $r\in B_m$ and $h\in B_D$, we have $r\cdot\Fe h=\Fe(r^qh)$ with $r^qh\in B_{qm+D}$.
+The congruences $D\equiv3\ell$ and $qm+D\equiv3\ell\pmod q$ are equivalent.
+By $S$-linearity of $\Tr$, $\Phi_0(\Fe(r^qh))=r\,\Phi_0(\Fe h)$.
+Thus $\Phi_0$ is $B$-linear.
+
+\emph{Image.} Let $h\in B_{qn+3\ell}$.
+Since $t^{q-1-j}Gh$ has degree $4qn+3(q-1)$, the image $\Phi_0(\Fe h)$ is homogeneous of degree $4n$.
+From $h\in J_\sigma^{qn+3\ell}$ and \eqref{eq:G} we get $t^{q-1-j}Gh\in J_\sigma^{qn+q-1}+t^{Mq}S$.
+By Lemma~\ref{lem:frobenius-power}, the latter ideal is contained in $(J_\sigma^n)^{[q]}+t^{Mq}S$, which $\Tr$ sends into $J_\sigma^n+t^MS$.
+Thus by Lemma~\ref{lem:split}(1) the image $\Phi_0(\Fe h)$ is represented by an element of $B_n+t^MS_{4n}$.
+Lemma~\ref{lem:split}(2) gives $(B+t^MS)/t^MS\cong B/t^MB$, so $\Phi_0$ takes values in $B/t^MB$.
+
+\emph{Normalization.} For $h=t^j\delta^\ell\in B_{3\ell}$ we have $t^{q-1-j}Gh=t^{q-1}G\Delta^{4\ell}$.
+Since $G\Delta^{4\ell}\equiv\Delta^{q-1}\pmod t$, this product is congruent to $(txyz)^{q-1}$ modulo $t^q$.
+As $\Fe(t^qs)=t\cdot\Fe s$, the element $\Phi_0(\Fe h)$ of $A/t^MA$ is congruent to $1$ modulo $t$, hence is a unit $\epsilon$.
+Set $\Phi=\epsilon^{-1}\Phi_0$.
+\end{proof}
+
+\begin{theorem}\label{thm:weak}
+The ring $R$ is weakly $F$-regular.
+\end{theorem}
+
+\begin{proof}
+Fix $\ell,M\ge1$.
+For sufficiently large $q=p^e$ take $H$ maximal with $\ell(3T_H+4)\le q-1$.
+Maximality gives $(H+1)(H+2)>2(q-1-4\ell)/(3\ell)$, while $T_H\le q/(3\ell)$ gives $H<\sqrt{2q/(3\ell)}$.
+Hence $H=\sqrt{2q/(3\ell)}+O_\ell(1)$ and
+\[
+ \Gamma_H=\frac{H(H-1)(H-2)}2=\sqrt{\frac2{27}}\,\ell^{-3/2}q^{3/2}+O_\ell(q).
+\]
+In particular $\Gamma_H/q\to\infty$, so $Mq\le\Gamma_H$ for all sufficiently large $q$.
+Proposition~\ref{prop:map} with $j=0$ now gives the hypothesis of Proposition~\ref{prop:criterion}.
+\end{proof}
