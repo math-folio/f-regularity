@@ -10,7 +10,7 @@
 
 A single construction gives negative answers to [Hochster’s Questions 2–6](https://sites.lsa.umich.edu/hochster/wp-content/uploads/sites/1337/2024/10/tcms.pdf#page=18) in positive characteristic and [Brenner’s Problems 8.1–8.3](https://arxiv.org/pdf/0901.3051v1#page=19). Hochster’s Question 2 and Brenner’s Problem 8.1 ask the same question. The tables below group equivalent formulations and distinguish results about the local ring from those about its completion and its affine model.
 
-**Use of AI.** ChatGPT-6 Pro found the counterexample in Theorem 1.2 during [this conversation](https://chatgpt.com/share/6b209aa3-e17c-83ec-9667-2e6fddfc0612). GPT-6.2 and GPT-6.3 formalized the proofs in Lean 4 and wrote and revised the paper. The manuscript has not undergone expert peer review. Priority has not been established.
+**Use of AI.** ChatGPT-6 Pro found the counterexample in Theorem 1.2 during [this conversation](https://chatgpt.com/share/6b209aa3-e17c-83ec-9667-2e6fddfc0612). GPT-6.2 and GPT-6.3 formalized the proofs in Lean 4 and wrote and revised the paper. The manuscript has not undergone expert peer review. We do not claim priority for any result in it. If a result appears in earlier work, the credit belongs to that work.
 
 ## What changes when we invert one element?
 
