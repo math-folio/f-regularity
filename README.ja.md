@@ -6,7 +6,7 @@
 
 [日本語版 PDF](japanese/f-regularity.pdf) · [日本語版 TeX](japanese/f-regularity.tex) · [英語版 PDF](english/f-regularity-en.pdf) · [Lean での主定理](formalization/FRegularity/FRegPaperMain.lean#L235)
 
-**すべてのイデアルが自分自身の tight closure と一致する環を考えます。一つの元を逆にするだけで、この性質は失われるでしょうか。** 本論文では、どの素標数でも実際に失われる例を構成します。2026年12月9日に ChatGPT-6 Pro にこの問いを解くよう頼んだところ、解けました。この局所環は弱 F 正則ですが、強 F 正則ではありません。次元は4で、excellent な局所環での反例としては[最小の次元](japanese/f-regularity.tex#L127)です。
+**すべてのイデアルが自分自身の tight closure と一致する環を考えます。一つの元を逆にするだけで、この性質は失われるでしょうか。** 本論文では、どの素標数でも実際に失われる例を構成します。2026年12月9日に ChatGPT-6 Pro にこの問いを解くよう頼んだところ、解けました。構成した局所環は弱 F 正則ですが、強 F 正則ではありません。次元は4で、excellent な局所環での反例としては[最小の次元](japanese/f-regularity.tex#L127)です。
 
 この構成から、[Hochster の第2問〜第6問](https://sites.lsa.umich.edu/hochster/wp-content/uploads/sites/1337/2024/10/tcms.pdf#page=18)の正標数の場合と、[Brenner の問題 8.1〜8.3](https://arxiv.org/pdf/0901.3051v1#page=19)に否定的な答えが得られます。たとえば Hochster の第2問と Brenner の問題 8.1 は同じ問いです。以下では重複する定式化をまとめ、どの環で何が起きるかを整理しました。
 
