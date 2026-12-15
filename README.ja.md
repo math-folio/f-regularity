@@ -10,7 +10,7 @@
 
 この構成から、[Hochster の第2問〜第6問](https://sites.lsa.umich.edu/hochster/wp-content/uploads/sites/1337/2024/10/tcms.pdf#page=18)の正標数の場合と、[Brenner の問題 8.1〜8.3](https://arxiv.org/pdf/0901.3051v1#page=19)に否定的な答えが得られます。たとえば Hochster の第2問と Brenner の問題 8.1 は同じ問いです。以下では重複する定式化をまとめ、どの環で何が起きるかを整理しました。
 
-**AI の利用について**　主定理の反例を発見したのは ChatGPT-6 Pro です。GPT-6.2 と GPT-6.3 が Lean 4 での証明の形式化と論文の執筆・改訂を担当しました。専門家による査読はまだ受けておらず、各結果の先取性も未確認です。
+**AI の利用について**　ChatGPT-6 Pro は[この対話](https://chatgpt.com/share/6b209aa3-e17c-83ec-9667-2e6fddfc0612)の中で主定理の反例を発見しました。GPT-6.2 と GPT-6.3 が Lean 4 での証明の形式化と論文の執筆・改訂を担当しました。専門家による査読はまだ受けておらず、各結果の先取性も未確認です。
 
 ## 一つの元を逆にすると何が変わるか
 
