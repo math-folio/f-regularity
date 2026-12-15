@@ -108,6 +108,8 @@ lake build FRegularity
 
 ## 修正履歴
 
+**2026年12月15日**　[第1.4節](japanese/f-regularity.tex#L309-L310)と英語版に、本論文のどの結果についても優先権を主張しないことを明記しました。Hexagon の第2版はこの版です。
+
 **2026年12月14日**　[第1.4節](japanese/f-regularity.tex#L225-L228)で、4次元の局所環に関する [Bhatt らの系 M](https://arxiv.org/pdf/2012.15801v3#page=8) の仮定 $p>5$ を明記しました。本論文の反例はすべての素標数で成り立ちます。
 
 ## 利用条件

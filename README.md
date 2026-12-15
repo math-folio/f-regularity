@@ -108,6 +108,8 @@ Each edition has one root file that loads the sections in order. The [English ro
 
 ## Revision history
 
+**December 15, 2026.** [§1.4](english/introduction.tex#L229-L231) and the Japanese edition now state that we do not claim priority for any result in the paper. This is the source of Hexagon version 2.
+
 **December 14, 2026.** [§1.4](english/introduction.tex#L129-L132) now states the hypothesis $p>5$ in the four-dimensional result of [Bhatt et al., Corollary M](https://arxiv.org/pdf/2012.15801v3#page=8). Our counterexample holds in every prime characteristic.
 
 ## Reuse
