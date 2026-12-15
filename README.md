@@ -6,7 +6,7 @@
 
 [Read the paper](english/f-regularity-en.pdf) · [English TeX](english/main.tex) · [Japanese PDF](japanese/f-regularity.pdf) · [Main theorem in Lean](formalization/FRegularity/FRegPaperMain.lean#L235)
 
-**If every ideal of a ring is tightly closed, can inverting just one element change that?** Yes, in every prime characteristic. On December 9, 2026, we asked ChatGPT-6 Pro to solve this question, and it did. Our example is weakly F-regular and fails to be strongly F-regular. Its dimension is four, the [smallest possible for such an excellent local ring](english/introduction.tex#L34).
+**If every ideal of a ring is tightly closed, can inverting just one element change that?** Yes, in every prime characteristic. Our example is weakly F-regular and fails to be strongly F-regular. Its dimension is four, the [smallest possible for such an excellent local ring](english/introduction.tex#L34). On December 9, 2026, we asked ChatGPT-6 Pro to settle whether weak and strong F-regularity are equivalent, and it did.
 
 A single construction gives negative answers to [Hochster’s Questions 2–6](https://sites.lsa.umich.edu/hochster/wp-content/uploads/sites/1337/2024/10/tcms.pdf#page=18) in positive characteristic and [Brenner’s Problems 8.1–8.3](https://arxiv.org/pdf/0901.3051v1#page=19). Hochster’s Question 2 and Brenner’s Problem 8.1 ask the same question. The tables below group equivalent formulations and distinguish results about the local ring from those about its completion and its affine model.
 
