@@ -1,64 +1,83 @@
 \section{Completion and two uniformity questions}\label{sec:complete}
 
-Let $T=\widehat R$ be the $\mm R$-adic completion, and put $\mathfrak n=\mm T$, $P=\pp T$, $L=IT$, and $w=X^2$.
-We pass to $T$ because both of Hochster's questions \cite[Epilogue, Questions 3 and 5]{Ho94} concern complete local rings.
+This section proves Theorem~\ref{thm:complete-intro} for the completion $T$ of $R$: part~\ref{item:complete-lc} is Theorem~\ref{thm:lc}, part~\ref{item:complete-koszul} is Theorem~\ref{thm:koszul} together with Corollary~\ref{cor:kernel-rate}, and part~\ref{item:complete-artin} is Proposition~\ref{prop:artin}.
+Hochster observed that affirmative answers to two questions on complete local rings \cite[Epilogue, Questions 3 and 5]{Ho94} would settle Questions~2 and~4 of the same list affirmatively.
+Namely, an affirmative answer to the special case of Question~3 stated in Section~\ref{subsec:lc} would imply that weakly $F$-regular locally excellent rings are $F$-regular, and an affirmative answer to Question~5 for $F$-finite weakly $F$-regular rings would imply that weakly $F$-regular $F$-finite rings are strongly $F$-regular.
+Both questions have a negative answer for $T$.
+For all large $q$, the least exponent $\lambda_e$ with $\mathfrak n^{\lambda_e}H^0_{\mathfrak n}(T/I^{[q]}T)=0$ is at least a positive multiple of $q^{3/2}$ (Theorem~\ref{thm:lc}), and the least stage $r_e$ from which the kernels of Question~5 are constant is at least a positive multiple of $\sqrt q$ (Corollary~\ref{cor:kernel-rate}).
+
+Lemma~\ref{lem:complete} collects the properties of $T$ used throughout the section.
+Its proof uses Corollary~\ref{cor:properties} and Theorems~\ref{thm:weak} and~\ref{thm:generic}.
+Corollary~\ref{cor:pt} and Sections~\ref{subsec:lc} and~\ref{subsec:artin} use Lemma~\ref{lem:complete}, and Section~\ref{subsec:lc} uses in addition Proposition~\ref{prop:denominator}.
+Section~\ref{subsec:koszul} uses Lemma~\ref{lem:complete}, Proposition~\ref{prop:structure}, the element $\zeta$ of Proposition~\ref{prop:artin}, and, for Corollary~\ref{cor:kernel-rate}, Proposition~\ref{prop:map} and the estimate of $\Gamma_H$ in the proof of Theorem~\ref{thm:weak}.
+
+Let $T=\widehat R$ be the $\mm R$-adic completion of $R$, and put $\mathfrak n=\mm T$.
+We write $\pp T$ and $IT$ for the extensions of $\pp$ and $I$ to $T$, and $I^{[q]}T$ for the Frobenius power $(IT)^{[q]}$.
 
 \begin{lemma}\label{lem:complete}
 The ring $T$ is a four-dimensional complete Cohen--Macaulay normal local domain that is $F$-finite and weakly $F$-regular.
-The ideal $P$ is prime, $L$ is $P$-primary, and
+The ideal $\pp T$ is prime, $IT$ is $\pp T$-primary, and
 \[
- T/P=\Fp[[t]],\qquad T/L\cong\Fp[[t]][X]/(X^3).
+ T/\pp T=\Fp[[t]],\qquad T/IT\cong\Fp[[t]][X]/(X^3).
 \]
-Moreover, $\delta\ne0$, we have $t^i w\notin L$ for every $i\ge0$, and $\delta w^q\in L^{[q]}T[1/t]$ for every $q$.
+Moreover, $\delta\ne0$ in $T$, we have $t^iX^2\notin IT$ for every $i\ge0$, and $\delta X^{2q}\in I^{[q]}T[1/t]$ for every $q$.
 \end{lemma}
 
 \begin{proof}
-Since $R$ is an excellent weakly $F$-regular local ring of characteristic $p$, Hochster and Huneke \cite[Corollary 7.28, Theorem 3.4(c)]{HHbase} show that $T$ is weakly $F$-regular and normal.
+Since $R$ is an excellent weakly $F$-regular local ring of characteristic $p$, its completion $T$ is weakly $F$-regular \cite[Corollary 7.28]{HHbase}, and a weakly $F$-regular ring is normal \cite[Theorem 6.3]{Ho22}.
 Being local, it is a domain.
 Completion preserves dimension and the Cohen--Macaulay property.
 As a quotient of a formal power series ring in seven variables over $\Fp$, the ring $T$ is also $F$-finite.
 It is excellent as a complete Noetherian local ring \cite[Tag 07QW]{Stacks}.
 The map $R\to T$ is faithfully flat, and completion of a finite module is tensor product with $T$ \cite[Tags 00MA and 00MC]{Stacks}.
-Thus $\delta\ne0$ in $T$, and the two quotients are the completions of $R/\pp$ and $R/I$.
+Thus $\delta\ne0$ in $T$, and the two quotients are the completions of $R/\pp$ and $R/IR$.
 In the latter, $X^3=0$, so the $(t,X)$-adic and $t$-adic topologies agree.
-In $T/L$ an element with zero constant term in $X$ is nilpotent.
+In $T/IT$ an element with zero constant term in $X$ is nilpotent.
 An element with nonzero constant term becomes a unit after inverting $t$, hence is a nonzerodivisor by freeness over $\Fp[[t]]$.
-Thus $L$ is $P$-primary.
-The basis $1,X,X^2$ gives $t^iw\notin L$.
-The last containment follows by mapping the relation of Theorem~\ref{thm:generic} into $T[1/t]$.
+Thus $IT$ is $\pp T$-primary.
+The basis $1,X,X^2$ gives $t^iX^2\notin IT$.
+The last containment follows by mapping the containment $\delta X^{2q}\in I^{[q]}\BK$ of Theorem~\ref{thm:generic} into $T[1/t]$.
 We do not assume that tight closure commutes with completion.
 \end{proof}
 
+The $F$-signature $s(T)$ and the Hilbert--Kunz multiplicity $e_{\mathrm{HK}}(\ia)$ of an $\mathfrak n$-primary ideal $\ia$ of $T$ are defined as in Section~\ref{subsec:signature}, with $T$ in place of $R$.
+Polstra and Tucker ask two questions about a complete local $F$-finite normal domain $E$ \cite[Questions 7.2 and 7.3]{PT}.
+Question~7.2 asks whether there are ideals $\ia\subsetneq\mathfrak b$ of $E$, primary to the maximal ideal, with $e_{\mathrm{HK}}(\ia)-e_{\mathrm{HK}}(\mathfrak b)=s(E)$.
+Question~7.3 asks whether there is such a pair with
+\begin{equation}\label{eq:pt-question}
+ \frac{\operatorname{frk}(\Fe E)}{[k_E^{1/q}:k_E]}=\frac{\ell_E(E/\ia^{[q]})-\ell_E(E/\mathfrak b^{[q]})}{\ell_E(\mathfrak b/\ia)}
+ \qquad\text{for every }e,
+\end{equation}
+where $k_E$ is the residue field of $E$ and $\operatorname{frk}(\Fe E)$ is the largest rank of a free direct summand of $\Fe E$.
+
 \begin{corollary}\label{cor:pt}
-We also have $s(T)=0$.
-Every pair of $\mathfrak n$-primary ideals $U\subsetneq V$ satisfies $e_{\mathrm{HK}}(U)-e_{\mathrm{HK}}(V)>0$.
-Neither equality asked for by Polstra and Tucker \cite[Questions 7.2 and 7.3]{PT} can be realized in this ring.
+The $F$-signature of $T$ is $s(T)=0$.
+All $\mathfrak n$-primary ideals $\ia\subsetneq\mathfrak b$ of $T$ satisfy $e_{\mathrm{HK}}(\ia)>e_{\mathrm{HK}}(\mathfrak b)$.
 \end{corollary}
 
 \begin{proof}
-Lemma~\ref{lem:complete} gives $w\in(LT[1/t])^*\setminus LT[1/t]$.
+Lemma~\ref{lem:complete} gives $X^2\in(IT[1/t])^*\setminus IT[1/t]$.
 Hence $T$ is not strongly $F$-regular.
 Since $T$ is an $F$-finite local domain, \cite[Theorem 5.1]{PT} gives $s(T)=0$.
 Completeness and weak $F$-regularity give strict positivity of the difference of multiplicities by \cite[Corollary 5.6]{PT}.
-Question~7.2 asks for a pair for which this difference equals $s(T)$.
-Since our residue field is perfect, the equality in Question~7.3 would say that for every $e$ the largest rank of a free direct summand of $\Fe T$ equals
-\[
- \frac{\ell_T(T/U^{[q]})-\ell_T(T/V^{[q]})}{\ell_T(V/U)}.
-\]
-After division by $q^4$ and passage to the limit, the rank side gives zero whereas the displayed expression gives a positive number.
 \end{proof}
+
+By Lemma~\ref{lem:complete}, $T$ is a complete local $F$-finite normal domain, and its residue field $\Fp$ is perfect.
+By Corollary~\ref{cor:pt}, no pair $\ia\subsetneq\mathfrak b$ of $\mathfrak n$-primary ideals of $T$ satisfies the equality of Question~7.2, because $s(T)=0$.
+No such pair satisfies \eqref{eq:pt-question}: for $E=T$ the left side is $\operatorname{frk}(\Fe T)$, and after division by $q^4$ and passage to the limit the left side gives $s(T)=0$, whereas the right side gives the positive number $(e_{\mathrm{HK}}(\ia)-e_{\mathrm{HK}}(\mathfrak b))/\ell_T(\mathfrak b/\ia)$.
+Thus $T$ answers \cite[Questions 7.2 and 7.3]{PT} in the negative.
 
 \subsection{Annihilation exponents in local cohomology}\label{subsec:lc}
 
-The submodule $H^0_{\mathfrak n}(N)$ consists of the elements of $N$ annihilated by some power of $\mathfrak n$.
-For finitely generated $N$, the ascending chain $0:_N\mathfrak n^r$ stabilizes.
-Hochster's Question~3 asks whether, as $N=T/L^{[q]}$ varies, one can bound the annihilation exponents by $bq$ for a single constant $b$.
-It singles out the case of a complete weakly $F$-regular local ring with $L$ a $P$-primary ideal and $\dim T/P=1$.
+For an ideal $\ia$ of a Noetherian local ring $E$ with maximal ideal $\mathfrak n_E$, the submodule $H^0_{\mathfrak n_E}(E/\ia)$ consists of the elements of $E/\ia$ annihilated by some power of $\mathfrak n_E$.
+The ascending chain $0:_{E/\ia}\mathfrak n_E^r$ stabilizes, so some power of $\mathfrak n_E$ annihilates $H^0_{\mathfrak n_E}(E/\ia)$.
+For a complete local ring $E$, Hochster's Question~3 asks, in the case of a cyclic module $E/\ia$, whether there is a constant $\beta$ such that $\mathfrak n_E^{\beta q}$ annihilates $H^0_{\mathfrak n_E}(E/\ia^{[q]})$ for all $q$ \cite[Epilogue, Question 3]{Ho94}.
+It singles out the special case in which $E$ is weakly $F$-regular and $\ia$ is primary to a prime $P$ with $\dim E/P=1$.
 
 \begin{theorem}\label{thm:lc}
-For $T,L$ as in Lemma~\ref{lem:complete}, set
+For $q=p^e$ set
 \[
- \lambda_e=\min\{r\ge0:\mathfrak n^r H^0_{\mathfrak n}(T/L^{[q]})=0\}.
+ \lambda_e=\min\{r\ge0:\mathfrak n^r H^0_{\mathfrak n}(T/I^{[q]}T)=0\}.
 \]
 Then
 \[
@@ -67,88 +86,93 @@ Then
 \end{theorem}
 
 \begin{proof}
-The class $\xi_e=\delta w^q\bmod L^{[q]}$ is killed by a power of $t$.
-Since $\sqrt{L^{[q]}+(t)}=\mathfrak n$, we have $\xi_e\in H^0_{\mathfrak n}(T/L^{[q]})$.
-This one element suffices.
-Indeed, if $t^r\xi_e=0$, faithful flatness gives $t^r\delta X^{2q}\in I^{[q]}R$.
-Both the element on the left and the ideal $I^{[q]}B$ are homogeneous.
-If we clear a denominator $g\in B\setminus\mm$ and compare components of the degree of the left side, only the constant term $g_0\in A^\times$ remains as a factor.
-Thus $t^r\delta X^{2q}\in I^{[q]}B$.
-The converse is immediate, so the least exponent of $t$ killing $\xi_e$ is precisely $s_q$ of Proposition~\ref{prop:denominator}.
-As $t^{\lambda_e}\xi_e=0$, we have $\lambda_e\ge s_q$, and the proposition gives the bound.
+By Lemma~\ref{lem:complete}, the class $\xi_e$ of $\delta X^{2q}$ in $T/I^{[q]}T$ is annihilated by a power of $t$.
+Since $\sqrt{I^{[q]}T+tT}=\mathfrak n$, we have $\xi_e\in H^0_{\mathfrak n}(T/I^{[q]}T)$.
+For $r\ge0$ we have $t^r\xi_e=0$ if and only if $t^r\delta X^{2q}\in I^{[q]}R$, because $R\to T$ is faithfully flat.
+By Proposition~\ref{prop:denominator}, the least such $r$ is $s_q$.
+As $t^{\lambda_e}\xi_e=0$, we have $\lambda_e\ge s_q$, and Proposition~\ref{prop:denominator} gives the bound.
 \end{proof}
 
-Thus even under all the hypotheses in the second part of Question~3, for each fixed $b$ we have $\mathfrak n^{bq}\xi_e\ne0$ for all sufficiently large $q$.
-For the general failure of linear annihilation, Trung and Truong \cite[Theorem A(1)]{TT} report an example in characteristic two with a two-dimensional quotient.
+By Lemma~\ref{lem:complete}, $T$ is a complete weakly $F$-regular local ring, and $IT$ is primary to the prime $\pp T$ with $\dim T/\pp T=1$.
+Thus $T$ and $IT$ satisfy all hypotheses of the special case of Question~3.
+By the proof of Theorem~\ref{thm:lc}, for each integer $\beta\ge1$ we have $\mathfrak n^{\beta q}\xi_e\ne0$ for all sufficiently large $q$.
+Hence $T$ answers \cite[Epilogue, Question 3]{Ho94} in the negative, already in the special case.
+Trung and Truong \cite[Theorem A(1)]{TT} report a four-dimensional graded normal hypersurface in characteristic two and a prime ideal of height two, with two-dimensional quotient, for which no constant $\beta$ as in Question~3 exists.
+In Theorem~\ref{thm:lc} the characteristic is arbitrary and the quotient $T/\pp T$ has dimension one.
 
 \subsection{Tight closure undetected by finitely generated submodules}\label{subsec:artin}
 
-We now see the same phenomenon within a single module.
-For a $T$-module $N$, write $\mathcal F^e(N)=T\otimes_{F^e,T}N$.
-The right action on the first factor is twisted by the $q$th power, so $1\otimes az=a^q\otimes z$.
-We write $z\in0_N^*$ if some $0\ne d\in T$ satisfies $d(1\otimes z)=0$ in $\mathcal F^e(N)$ for every sufficiently large $e$.
-Define $0_N^{*{\mathrm{fg}}}$ as the union of $0_{N'}^*$ over all finitely generated submodules $N'\subseteq N$.
+This subsection proves Theorem~\ref{thm:complete-intro}\ref{item:complete-artin}.
+For a $T$-module $U$, the module $\mathcal F^e(U)=T\otimes_{F^e,T}U$ and the tight closure of a submodule of $U$ are defined in Section~\ref{subsec:test-exponent}.
+In particular, an element $\xi\in U$ lies in the tight closure $0_U^*$ of zero in $U$ if some $0\ne d\in T$ satisfies $d(1\otimes\xi)=0$ in $\mathcal F^e(U)$ for every sufficiently large $e$.
+Define $0_U^{*{\mathrm{fg}}}$ as the union of $0_{U'}^*$ over all finitely generated submodules $U'\subseteq U$.
 Both membership conditions are preserved by module homomorphisms.
+Lyubeznik and Smith conjecture that, for an Artinian module $U$ over an excellent local ring, the tight closure in $U$ of a submodule is the union, over the finitely generated submodules $U'\subseteq U$, of the tight closures in $U'$ of the intersections of that submodule with $U'$ \cite[Conjecture 8.1]{LS01}.
+For the zero submodule the conjecture states that $0_U^*=0_U^{*{\mathrm{fg}}}$.
 
 \begin{proposition}\label{prop:artin}
-Put $D=T/L$ and $M=D[1/t]/D$. Then $M$ is Artinian and
+Put $\overline T=T/IT$ and $U=\overline T[1/t]/\overline T$. Then the $T$-module $U$ is Artinian and
 \[
- 0_M^{*{\mathrm{fg}}}=0,\qquad 0\ne \zeta=\frac{X^2}{t}+D\ \in 0_M^* .
+ 0_U^{*{\mathrm{fg}}}=0,\qquad 0\ne \zeta=\frac{X^2}{t}+\overline T\ \in 0_U^* .
 \]
-Thus the equality in Lyubeznik and Smith \cite[Conjecture 8.1]{LS01} fails already for the zero submodule.
 \end{proposition}
 
 \begin{proof}
-Since $D$ is free of rank three over $V_0=\Fp[[t]]$, the $V_0$-module $M$ is isomorphic to $(\Fp((t))/V_0)^3$.
-Every proper submodule of $\Fp((t))/V_0$ has the form $t^{-h}V_0/V_0$ and has finite length.
-Indeed, unbounded pole orders generate the entire module, whereas in the bounded nonzero case a single element of maximal pole order generates the submodule.
-Thus $M$ is Artinian over $V_0$, hence over $T$.
-The basis of $D$ shows that $\zeta\ne0$.
+Since $\overline T$ is free of rank three over $\Fp[[t]]$, the $\Fp[[t]]$-module $U$ is isomorphic to $(\Fp((t))/\Fp[[t]])^3$.
+Every proper submodule of $\Fp((t))/\Fp[[t]]$ has the form $t^{-h}\Fp[[t]]/\Fp[[t]]$ and has finite length.
+Indeed, a submodule containing elements of unbounded pole order is the entire module, and a nonzero submodule with bounded pole orders is generated by an element of maximal pole order.
+Thus $U$ is Artinian over $\Fp[[t]]$, hence over $T$.
+The basis of $\overline T$ shows that $\zeta\ne0$.
 
 Every finitely generated submodule lies in a single stage
 \[
- M_h=t^{-h}D/D\cong T/(L+t^hT).
+ U_h=t^{-h}\overline T/\overline T\cong T/(IT+t^hT).
 \]
-Since $T$ is weakly $F$-regular, $0_{M_h}^*=0$ for the cyclic module $M_h$.
-This proves $0_M^{*{\mathrm{fg}}}=0$.
+For an ideal $\ia$ of $T$ we have $\mathcal F^e(T/\ia)=T/\ia^{[q]}$, so $0_{T/\ia}^*=\ia^*/\ia$.
+Since $T$ is weakly $F$-regular, $0_{U_h}^*=0$ for the cyclic module $U_h$.
+This proves $0_U^{*{\mathrm{fg}}}=0$.
 On the other hand, right exactness of tensor product and localization give
 \[
- \mathcal F^e(M)\cong
- \operatorname{coker}\bigl(T/L^{[q]}\longrightarrow (T/L^{[q]})[1/t]\bigr).
+ \mathcal F^e(U)\cong
+ \operatorname{coker}\bigl(T/I^{[q]}T\longrightarrow (T/I^{[q]}T)[1/t]\bigr).
 \]
 We need no injectivity of the displayed arrow.
-The element $1\otimes\zeta$ corresponds to the class of $X^{2q}/t^q$, which $\delta$ kills by Lemma~\ref{lem:complete}.
+The element $1\otimes\zeta$ corresponds to the class of $X^{2q}/t^q$, and $\delta$ annihilates this class by Lemma~\ref{lem:complete}.
 \end{proof}
 
-The element $\zeta$ occurs at every stage $M_h$ for $h\ge1$, represented by $t^{h-1}X^2$.
-Its Frobenius image multiplied by $\delta$ vanishes in $\mathcal F^e(M)$ because we may pass to a later stage depending on the exponent.
-No stage fixed in advance gives this vanishing for every exponent.
+The ring $T$ is complete, hence excellent, and $U$ is an Artinian $T$-module with $0_U^{*{\mathrm{fg}}}\ne0_U^*$.
+Thus Proposition~\ref{prop:artin} disproves \cite[Conjecture 8.1]{LS01}, and the submodule concerned is the zero submodule of $U$.
+The element $\zeta$ lies in $U_h$ for every $h\ge1$, where it corresponds to the class of $t^{h-1}X^2$ in $T/(IT+t^hT)$.
+The element $\delta(1\otimes\zeta)$ of $\mathcal F^e(U)$ is zero for every $e$, whereas for each fixed $h$ the element $\delta(1\otimes\zeta)$ of $\mathcal F^e(U_h)$ is nonzero for infinitely many $e$, because $0_{U_h}^*=0$.
 
 \subsection{Koszul cohomology of a canonical ideal}\label{subsec:koszul}
 
-Let $J\subset T$ be an ideal isomorphic to the canonical module $\omega_T$.
-We verify existence in this example.
-By Proposition~\ref{prop:structure}, $T$ is finite free over $Q=\Fp[[t,X,Y,Z]]$.
+A \term{canonical ideal} of $T$ is an ideal $\omega\subset T$ isomorphic to the canonical module $\omega_T$ of $T$.
+We verify that a canonical ideal exists.
+By Proposition~\ref{prop:structure}, $T$ is finite free over $\mathcal O=\Fp[[t,X,Y,Z]]$.
 Indeed, $a^2=b^2=c^2=0$ in $B/(t,X,Y,Z)$, so $\mm$ is the only maximal ideal above $(t,X,Y,Z)$ and the two completion topologies agree.
-The regular local ring $Q$ has normalized dualizing complex $Q[4]$.
-Duality for a finite local map gives $\omega_T=\Hom_Q(T,Q)$ \cite[Tags 0AX1 and 0AWS]{Stacks}.
-Over the fraction fields this becomes the linear dual of the finite extension $\operatorname{Frac}(T)/\operatorname{Frac}(Q)$, which has dimension one over the larger field.
-Freeness over $Q$ gives an embedding of $\omega_T$ into this dual.
+The regular local ring $\mathcal O$ has normalized dualizing complex $\mathcal O[4]$.
+Duality for a finite local map gives $\omega_T=\Hom_{\mathcal O}(T,\mathcal O)$ \cite[Tags 0AX1 and 0AWS]{Stacks}.
+Over the fraction fields this becomes the linear dual of the finite extension $\operatorname{Frac}(T)/\operatorname{Frac}(\mathcal O)$, which has dimension one over the larger field.
+Freeness over $\mathcal O$ gives an embedding of $\omega_T$ into this dual.
 Clearing denominators realizes it as an ideal of $T$.
 
-For any system of parameters $\mathbf y=(y_1,\ldots,y_4)$, write $b_{\mathbf y}=y_1\cdots y_4$ and $Q_i=(y_1^i,\ldots,y_4^i)T$.
-The maps of Hochster \cite[Epilogue, Question 5]{Ho94} are
+Let $\omega$ be a canonical ideal of $T$.
+For any system of parameters $\mathbf y=(y_1,\ldots,y_4)$ of $T$, write $\pi_{\mathbf y}=y_1\cdots y_4$ and $Q_i=(y_1^i,\ldots,y_4^i)T$.
+We consider the maps
 \[
- \theta_{e,r}\colon J^{[q]}/Q_q J^{[q]}
- \ \xrightarrow{\ \cdot b_{\mathbf y}^{q(r-1)}\ }\ J^{[q]}/Q_{qr} J^{[q]}
+ \theta_{e,r}\colon \omega^{[q]}/Q_q \omega^{[q]}
+ \ \xrightarrow{\ \cdot \pi_{\mathbf y}^{q(r-1)}\ }\ \omega^{[q]}/Q_{qr} \omega^{[q]}
  \qquad (r\ge1).
 \]
-We have written the denominators explicitly to indicate quotienting the module $J^{[q]}$ by powers of the parameters.
+Here $Q_i\omega^{[q]}$ is the product of the two ideals, so the source and the target are quotients of the $T$-module $\omega^{[q]}$.
 For each fixed $e$ the source has finite length, so the increasing kernels stabilize.
-The question is whether one can choose a system of parameters for which a single stage of stabilization works for every $e$.
+Question~5 is posed for a complete local Cohen--Macaulay domain, an ideal isomorphic to its canonical module, a system of parameters, and multiplication maps of this kind; we read them as the maps $\theta_{e,r}$ defined above.
+It asks whether one can choose a system of parameters and an integer $r_0$ independent of $e$ such that $\ker\theta_{e,r}=\ker\theta_{e,r_0}$ for all $r\ge r_0$ and all $e$.
+In the proof of Theorem~\ref{thm:koszul}, the injective hull of the residue field of $T$ is the direct limit of the modules $\omega/Q_i\omega$, and an element of the tight closure of zero in it gives elements of $\ker\theta_{e,r}$ for a stage $r$ that depends on $e$.
 
 \begin{theorem}\label{thm:koszul}
-For every canonical ideal $J$ of $T$, every system of parameters $\mathbf y$, and every $r_0\ge1$, there exist $e\ge1$ and $r>r_0$ such that
+For every canonical ideal $\omega$ of $T$, every system of parameters $\mathbf y$, and every $r_0\ge1$, there exist $e\ge1$ and $r>r_0$ such that
 \[
  \ker\theta_{e,r_0}\subsetneq\ker\theta_{e,r}.
 \]
@@ -156,82 +180,89 @@ For every canonical ideal $J$ of $T$, every system of parameters $\mathbf y$, an
 
 \begin{proof}
 Let $E_T$ denote the injective hull of the residue field.
-Since $T$ is a complete Cohen--Macaulay local ring, its normalized dualizing complex is $J[4]$.
+Since $T$ is a complete Cohen--Macaulay local ring, its normalized dualizing complex is $\omega[4]$.
 Thus
 \[
- E_T\simeq H^4_{\mathfrak n}(J)
-   \simeq \varinjlim_{i\ge1} J/Q_iJ
- \qquad\text{(transition maps given by }{\cdot b_{\mathbf y}}\text{)}
+ E_T\simeq H^4_{\mathfrak n}(\omega)
+   \simeq \varinjlim_{i\ge1} \omega/Q_i\omega
+ \qquad\text{(transition maps given by }{\cdot \pi_{\mathbf y}}\text{)}
 \]
 by \cite[Tags 0AWS and 0A82]{Stacks} and the top degree of the \v{C}ech complex.
-Since $J$ is maximal Cohen--Macaulay, $\mathbf y$ is a regular sequence on $J$.
-Hence $(Q_{i+1}J:_J b_{\mathbf y})=Q_iJ$, so the transition maps are injective.
+Since $\omega$ is maximal Cohen--Macaulay, $\mathbf y$ is a regular sequence on $\omega$.
+Hence $(Q_{i+1}\omega:_\omega \pi_{\mathbf y})=Q_i\omega$, so the transition maps are injective.
 For the colon equality, take colons successively by the $y_j$.
 Modulo powers of the other three parameters, $y_j$ is a nonzerodivisor, so each step lowers just the exponent of $y_j$ by one.
-In particular the first stage $J/Q_1J$ is a nonzero submodule of $E_T$.
+In particular the first stage $\omega/Q_1\omega$ is a nonzero submodule of $E_T$.
 By essentiality of the injective hull it contains the socle $0:_{E_T}\mathfrak n$.
 
 The element $\zeta$ of Proposition~\ref{prop:artin} is annihilated by $\mathfrak n$.
-Indeed, the maximal ideal of $T/L$ is $(t,X)$, and $t\zeta=X^2+D=0$ and $X\zeta=0$.
-By injectivity extend an isomorphism from $T\zeta$ to the socle of $E_T$ to a map $M\to E_T$.
-Represent the image of $\zeta$ at the first stage by $z\in J$.
-Then $z\notin Q_1J$, and $\delta(1\otimes\bar z)=0$ in $\mathcal F^e(E_T)$ for every $e$, where $\bar z$ denotes the image of $z$ in $E_T$.
+Indeed, the maximal ideal of $\overline T=T/IT$ is $(t,X)$, and $t\zeta=X^2+\overline T=0$ and $X\zeta=0$.
+Since $E_T$ is injective, an isomorphism from $T\zeta$ onto the socle of $E_T$ extends to a map $U\to E_T$.
+Represent the image of $\zeta$ at the first stage by $g\in\omega$.
+Then $g\notin Q_1\omega$, and $\delta(1\otimes\bar g)=0$ in $\mathcal F^e(E_T)$ for every $e$, where $\bar g$ denotes the image of $g$ in $E_T$.
 
 We translate this vanishing into a condition on $\theta_{e,r}$.
 The functor $\mathcal F^e$ commutes with direct limits, and at each stage there is a natural surjection
 \[
- \mathcal F^e(J/Q_iJ)\longrightarrow J^{[q]}/Q_{iq}J^{[q]},
- \qquad a'\otimes\bar z'\longmapsto a'(z')^q.
+ \mathcal F^e(\omega/Q_i\omega)\longrightarrow \omega^{[q]}/Q_{iq}\omega^{[q]},
+ \qquad f\otimes\bar g'\longmapsto f\,(g')^q\qquad(f\in T,\ g'\in\omega).
 \]
-The transition maps on the right are multiplication by $b_{\mathbf y}^q$, and the surjections commute with the transitions.
-Thus the class of $\delta z^q$ vanishes in the direct limit on the right.
-For each $e$ there is therefore a stage $r$ with $\theta_{e,r}(\overline{\delta z^q})=0$.
-We have used no injectivity of $\mathcal F^e(J)\to J^{[q]}$.
+The transition maps on the right are multiplication by $\pi_{\mathbf y}^q$, and the surjections commute with the transitions.
+Thus the class of $\delta g^q$ vanishes in the direct limit on the right.
+For each $e$ there is therefore a stage $r$ with $\theta_{e,r}(\overline{\delta g^q})=0$.
+We have used no injectivity of $\mathcal F^e(\omega)\to \omega^{[q]}$.
 
 If $r_0$ were a common stage of stabilization for all $e\ge1$, then for every $q=p^e$ with $e\ge1$ we would have
 \[
- \delta\bigl(b_{\mathbf y}^{r_0-1}z\bigr)^q
-    \in Q_{qr_0}J^{[q]}=(Q_{r_0}J)^{[q]}.
+ \delta\bigl(\pi_{\mathbf y}^{r_0-1}g\bigr)^q
+    \in Q_{qr_0}\omega^{[q]}=(Q_{r_0}\omega)^{[q]}.
 \]
 The right side is a Frobenius power of a fixed ideal.
-Since $\delta\ne0$ and $T$ is weakly $F$-regular, we obtain $b_{\mathbf y}^{r_0-1}z\in Q_{r_0}J$.
+Since $\delta\ne0$ and $T$ is weakly $F$-regular, we obtain $\pi_{\mathbf y}^{r_0-1}g\in Q_{r_0}\omega$.
 Thus a nonzero element at the first stage would vanish at stage $r_0$, contradicting injectivity of the transition maps.
 \end{proof}
 
-Finally we estimate how many stages are needed for stabilization.
-The precision of the maps used to prove weak $F$-regularity enters once more.
+By Theorem~\ref{thm:koszul}, for no canonical ideal and no system of parameters of $T$ is there an integer $r_0$ with $\ker\theta_{e,r}=\ker\theta_{e,r_0}$ for all $r\ge r_0$ and all $e$.
+By Lemma~\ref{lem:complete}, $T$ is a complete local Cohen--Macaulay domain, and it is $F$-finite and weakly $F$-regular.
+Thus $T$ answers \cite[Epilogue, Question 5]{Ho94} in the negative.
 
+The next corollary bounds from below the least stage from which the kernels are constant.
+Since $Q_1$ is $\mathfrak n$-primary, some power of $t$ lies in $Q_1$.
+
+\needspace{6\baselineskip}
 \begin{corollary}\label{cor:kernel-rate}
-Fix $J,\mathbf y$ and let $r_e$ be the least $r$ from which $\ker\theta_{e,r}$ remains constant.
-For every integer $c\ge1$ with $t^c\in Q_1$ we have
+Fix $\omega$ and $\mathbf y$, and let $r_e$ be the least $r\ge1$ such that $\ker\theta_{e,r'}=\ker\theta_{e,r}$ for all $r'\ge r$.
+For every integer $m\ge1$ with $t^m\in Q_1$ we have
 \[
- \liminf_{e\to\infty}\frac{r_e}{\sqrt q}\ \ge\ \frac{1}{4c}\sqrt{\frac{2}{27}} .
+ \liminf_{e\to\infty}\frac{r_e}{\sqrt q}\ \ge\ \frac{1}{4m}\sqrt{\frac{2}{27}} .
 \]
 If $y_1=t$, the right side can be replaced by $\sqrt{2/27}$.
 \end{corollary}
 
 \begin{proof}
-Choose $H$ as in Proposition~\ref{prop:denominator} and put $M_e=\lfloor\Gamma_H/q\rfloor=\sqrt{2/27}\sqrt q+O(1)$.
-For all sufficiently large $q$, apply Proposition~\ref{prop:map} with $\ell=1$ and $j=0$, localize at $\mm$, and complete to obtain a $T$-linear map
+For $q$ sufficiently large let $H$ be the largest integer with $3T_H+4\le q-1$, as in the proof of Theorem~\ref{thm:weak} with $\ell=1$, and put $M_e=\lfloor\Gamma_H/q\rfloor$.
+By the estimate $\Gamma_H=\sqrt{2/27}\,q^{3/2}+O(q)$ of that proof, $M_e=\sqrt{2/27}\sqrt q+O(1)$.
+For all sufficiently large $q$, apply Proposition~\ref{prop:map} with $\ell=1$, $M=M_e$, and $j=0$, localize at $\mm$, and complete to obtain a $T$-linear map
 \[
  \Phi_e\colon\Fe T\longrightarrow T/t^{M_e}T,\qquad \Phi_e(\Fe\delta)=1.
 \]
 Indeed, $\Fe R$ is finite and $(\mm R)^i\Fe R=\Fe((\mm^{[q]}R)^i)$.
 For each fixed $e$ the ideal $\mm^{[q]}R$ is $\mm R$-primary, so this completion is $\Fe T$.
 
-With $z$ from the proof of Theorem~\ref{thm:koszul}, set $u_e=b_{\mathbf y}^{r_e-1}z$.
-Stabilization of the kernels gives $\delta u_e^q\in(Q_{r_e}J)^{[q]}$ for each $e$.
-Applying $\Phi_e$ and using $u_e\in J$ gives
+The second and third paragraphs of the proof of Theorem~\ref{thm:koszul} give an element $g\in\omega\setminus Q_1\omega$ such that, for every $e\ge1$, the class of $\delta g^q$ lies in $\ker\theta_{e,r}$ for some $r$.
+By the definition of $r_e$, this class lies in $\ker\theta_{e,r_e}$.
+Set $g_e=\pi_{\mathbf y}^{r_e-1}g$.
+Then $\delta g_e^q\in Q_{qr_e}\omega^{[q]}=(Q_{r_e}\omega)^{[q]}$ for each $e$.
+Applying $\Phi_e$ and using $g_e\in \omega$ gives
 \[
- u_e\in Q_{r_e}J+(J\cap t^{M_e}T).
+ g_e\in Q_{r_e}\omega+(\omega\cap t^{M_e}T).
 \]
-On the other hand, injectivity of the transitions gives $u_e\notin Q_{r_e}J$.
-The ascending chain $(J:_T t^i)$ is constant from some stage $a$ onward.
-For $M_e\ge a$ we have $J\cap t^{M_e}T=t^{M_e}(J:_T t^a)\subseteq t^{M_e-a}J$.
-Hence $t^{M_e-a}\notin Q_{r_e}$.
+On the other hand, injectivity of the transitions gives $g_e\notin Q_{r_e}\omega$.
+The ascending chain $(\omega:_T t^i)$ is constant for $i\ge i_0$, for some $i_0\ge0$.
+For $M_e\ge i_0$ we have $\omega\cap t^{M_e}T=t^{M_e}(\omega:_T t^{i_0})\subseteq t^{M_e-i_0}\omega$.
+Hence $t^{M_e-i_0}\notin Q_{r_e}$.
 
-Such a $c$ exists since $Q_1$ is $\mathfrak n$-primary.
-In a product of $4(r-1)+1$ of the four generators, at least one occurs $r$ times, so $Q_1^{4(r-1)+1}\subseteq Q_r$.
-Thus $M_e-a<c(4(r_e-1)+1)$, giving the bound.
-If $y_1=t$, then $t^{r_e}\in Q_{r_e}$ gives $M_e-a<r_e$ directly.
+In a product of $4(r-1)+1$ of the four generators of $Q_1$, at least one occurs $r$ times, so $Q_1^{4(r-1)+1}\subseteq Q_r$.
+Thus $M_e-i_0<m(4(r_e-1)+1)$, giving the bound.
+If $y_1=t$, then $t^{r_e}\in Q_{r_e}$ gives $M_e-i_0<r_e$ directly.
 \end{proof}

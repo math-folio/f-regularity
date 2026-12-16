@@ -1,5 +1,11 @@
 \section{Interpolation polynomials}\label{sec:interpolation}
 
+The maps required by Proposition~\ref{prop:criterion} will be Frobenius traces on $S$ twisted by a polynomial $G$ (Section~\ref{sec:frobenius}).
+There it suffices that $G$ be congruent to $\Delta^{q-1-4\ell}$ modulo $t$ and lie in $J_\sigma^{q-1-3\ell}+t^{Mq}S$ for each $\sigma$.
+The power $\Delta^{q-1-4\ell}$ lies in $J_\sigma^{q-1-4\ell}$ but not in $J_\sigma^{q-4\ell}$, so it falls short by $\ell$ in the exponent.
+This section constructs polynomials $P_H$ that are congruent to $\Delta^{3L}$ modulo $t$ and lie in $J_\sigma^{3L+1}$ modulo a power $t^{\Gamma_H}$ of $t$.
+In Section~\ref{sec:frobenius} the product of $\ell$ such factors with a power of $\Delta$ makes up the shortfall.
+
 \subsection{The interpolation problem}
 
 Write $T_j=j(j+1)/2$ for the $j$th triangular number, $j\ge0$. Our goal is the following proposition.
@@ -15,7 +21,7 @@ There exists a homogeneous polynomial $P_H\in S$ of degree $9L$ such that
 Although $\Delta^{3L}$ belongs to each $J_\sigma^{3L}$, it does not belong to $J_x^{3L+1}$, since the coefficient $(yz)^{3L}$ of $x^{3L}$ is not divisible by $D_x$ (Lemma~\ref{lem:monic}).
 We correct this deficiency modulo $t^{\Gamma_H}$ by adding a multiple of $t$ to $\Delta^{3L}$.
 The resulting polynomial is $P_H$.
-The difference between the quadratic growth of $L$ and the cubic growth of $\Gamma_H$ in $H$ gives arbitrary precision in Section~\ref{sec:frobenius}.
+Since $L$ grows quadratically in $H$ and $\Gamma_H$ cubically, the choice of $H$ in Section~\ref{sec:frobenius} gives $\Gamma_H\ge Mq$ for fixed $\ell$ and $M$ and all large $q$.
 
 We seek $P_H$ as an $A$-linear combination of the monomials
 \[
@@ -23,6 +29,17 @@ We seek $P_H$ as an $A$-linear combination of the monomials
 \]
 for integers $i,j,l$ with $i+j+l=0$.
 By Lemma~\ref{lem:monic}, membership in $J_x^{3L+1}$ amounts to divisibility by a prescribed power of $D_x$ for each fixed exponent $3L+3i$ of $x$, that is, for each row of the lattice.
+
+Explicitly, $P_H$ will have the form
+\[
+ P_H=\sum_{\lambda=(i,j,l)\in\Lambda\cup\{O\}}t^{w_\lambda}b_\lambda\,x^{3L+3i}y^{3L+3j}z^{3L+3l},
+\]
+where $O$ is the origin, with $w_O=0$ and $b_O=1$, the set $\Lambda$ is a finite set of lattice points, the $w_\lambda\ge1$ are integers called weights, and the coefficients $b_\lambda\in A$ are to be determined.
+The term of $O$ is $\Delta^{3L}$, and the other terms are divisible by $t$.
+Section~\ref{subsec:weights} introduces the functions of the row index that govern the weights.
+Section~\ref{subsec:points} selects $3n+1$ points on row $n$ in each of the three directions, for $0\le n\le N$, and assigns their weights.
+Section~\ref{subsec:system} determines the $b_\lambda$ by a linear system which expresses that, on each of these rows, the terms of $P_H$ add up to a multiple of $D_\sigma^{3n+1}$.
+Section~\ref{subsec:proofPH} proves Proposition~\ref{prop:PH}: the rows with $n\le N$ lie in $J_\sigma^{3L+1}$ by the linear system, and on the rows with $n>N$ every term is divisible by $t^{\Gamma_H}$.
 
 \subsection{Weights}\label{subsec:weights}
 
@@ -33,6 +50,9 @@ Define
  \mu(n)=g(n)+2n,\qquad
  \varphi(n)=g(n)+3n.
 \]
+The selected points on row $n$ will have the weights $\mu(n)-s$, where $s$ is the position of the point along the row.
+The function $g$ measures the precision: every term of $P_H$ on a row $n>N$ will be divisible by $t^{g(n)}$, and $g(N)=\Gamma_H$.
+The function $\varphi$ enters only through the inequalities \eqref{eq:gamma-phi}, which compare the weight of a selected point with the weights on the rows through it in the other two directions (Lemma~\ref{lem:rows}).
 For $0\le n\le10$ we obtain the following values.
 \[
 \renewcommand{\arraystretch}{1.1}
@@ -40,7 +60,8 @@ For $0\le n\le10$ we obtain the following values.
  n&0&1&2&3&4&5&6&7&8&9&10\\ \hline
  \kappa(n)&1&2&2&3&3&3&4&4&4&4&5\\
  g(n)&0&0&1&3&6&9&12&16&21&25&30\\
- \mu(n)&0&2&5&9&14&19&24&30&37&43&50
+ \mu(n)&0&2&5&9&14&19&24&30&37&43&50\\
+ \varphi(n)&0&3&7&12&18&24&30&37&45&52&60
 \end{array}
 \]
 
@@ -185,7 +206,7 @@ Equality would force both $m>n$ and $n>m$ by \eqref{eq:row-comparison}, a contra
 The origin has coordinate zero on row zero in every direction, whereas the point of $\Lambda_\sigma(0)$ has coordinate $-1$.
 \end{proof}
 
-\subsection{The linear system}
+\subsection{The linear system}\label{subsec:system}
 
 For $\lambda\in\Lambda\cup\{O\}$ on row $n$ in direction $\sigma$, $0\le n\le N$, write $s_\lambda$ for its coordinate on that row and set
 \[
@@ -201,23 +222,24 @@ With unknowns $b_\lambda\in A$ for $\lambda\in\Lambda$ and $b_O=1$, consider the
 \end{equation}
 The sum runs over $\lambda\in\Lambda\cup\{O\}$ on row $n$ in direction $\sigma$.
 The origin contributes only to the three equations for $n=0$, with value $1$.
+By Lemma~\ref{lem:divisibility} below, the equations for a fixed pair $(\sigma,n)$ imply that the terms of $P_H$ on row $n$ in direction $\sigma$ add up to a multiple of $D_\sigma^{3n+1}$.
 
 \begin{proposition}\label{prop:system}
 System~\eqref{eq:system} has a unique solution $(b_\lambda)_{\lambda\in\Lambda}$ over $A$.
 \end{proposition}
 
 \begin{proof}
-For each pair $(\sigma,n)$ there are $3n+1$ unknowns $b_\lambda$ with $\lambda\in\Lambda_\sigma(n)$ and as many equations, indexed by $0\le h\le3n$ (Corollary~\ref{cor:disjoint}).
-Thus the coefficient matrix is square.
+For each pair $(\sigma,n)$ there are $3n+1$ unknowns $b_\lambda$ with $\lambda\in\Lambda_\sigma(n)$ and as many equations, indexed by $0\le h\le3n$.
+By Corollary~\ref{cor:disjoint} the unknowns for different pairs are distinct, so the coefficient matrix is square.
 Order the unknowns and equations by increasing $n$.
 An unknown $b_\lambda$ with $\lambda\in\Lambda_{\sigma'}(m)$ can occur in the equations for $(\sigma,n)$ only if $\lambda$ lies on row $n$ in direction $\sigma$.
 If $\sigma'=\sigma$, then $m=n$.
 Otherwise \eqref{eq:row-comparison} shows that either the coefficient is divisible by $t$ or $n>m$.
 Thus modulo $t$ the matrix is block lower triangular in $n$, with each diagonal block a direct sum over the directions.
 
-Put $c=L-n-\kappa(n)\ge0$.
-The diagonal block for $(\sigma,n)$ has entries $\binom{c+k}h$ for $0\le h,k\le3n$.
-Vandermonde's identity $\binom{c+k}h=\sum_\rho\binom c{h-\rho}\binom k\rho$ factors this matrix as the product of a lower triangular matrix with entries $\binom c{h-\rho}$ and an upper triangular matrix with entries $\binom k\rho$.
+Put $k_0=L-n-\kappa(n)\ge0$.
+The diagonal block for $(\sigma,n)$ has entries $\binom{k_0+k}h$ for $0\le h,k\le3n$.
+By Vandermonde's identity $\binom{k_0+k}h=\sum_\rho\binom{k_0}{h-\rho}\binom k\rho$, this matrix is the product of a lower triangular matrix with entries $\binom{k_0}{h-\rho}$ and an upper triangular matrix with entries $\binom k\rho$.
 Both have diagonal entries $1$, so the determinant is $1$.
 The full determinant is therefore congruent to $1$ modulo $t$ and is a unit of $A$.
 \end{proof}
@@ -240,28 +262,29 @@ We can read off the residues satisfying the four equations modulo $t$ from the f
 \[
 \begin{aligned} &-t\,x^{3L}y^{3L-3}z^{3L-9}D_y^4\\ &\quad=-t\,x^{3L}y^{3L-3}z^{3L-9}\bigl(z^{12}-4tz^9x^3+6t^2z^6x^6-4t^3z^3x^9+t^4x^{12}\bigr).\end{aligned}
 \]
-The coefficient of $x^{3L}y^{3L-3}z^{3L+3}$ is $-t$, the representative for $\lambda_0$.
+The coefficient of $x^{3L}y^{3L-3}z^{3L+3}$, the monomial of $\lambda_0$ in $P_H$, is $-t$; it agrees modulo $t^2$ with the coefficient $t^{w_{\lambda_0}}b_{\lambda_0}=t\,b_{\lambda_0}$ of this monomial in $P_H$, since $b_{\lambda_0}\equiv-1\pmod t$.
 The other coefficients are $4t^2,-6t^3,4t^4,-t^5$.
 Since the block has determinant $1$, the solution is unique, giving $b\equiv4,-6,4,-1\pmod t$ for $s=0,-1,-2,-3$, respectively.
 In Figure~\ref{fig:lattice} the points with power $t^0$ on $j=-1$ are the blue point $\lambda_0$ and four red points.
 \end{example}
 
-\subsection{Proof of Proposition~\ref{prop:PH}}
+\subsection{Proof of Proposition~\ref{prop:PH}}\label{subsec:proofPH}
 
+\needspace{9\baselineskip}
 \begin{lemma}\label{lem:divisibility}
-Let $n\ge0$ and let $c_s\in A$ be given for finitely many integers $s$ satisfying $L+s\ge0$ and $L+n-s\ge0$.
+Let $n\ge0$ and let $\gamma_s\in A$ be given for finitely many integers $s$ satisfying $L+s\ge0$ and $L+n-s\ge0$.
 Suppose that for every $0\le h\le3n$,
 \[
- \sum_s\binom{L+s}h\,t^{L+s-h}\,c_s=0,
+ \sum_s\binom{L+s}h\,t^{L+s-h}\,\gamma_s=0,
 \]
-where terms with $h>L+s$ are taken to be zero. Then $D_x^{3n+1}$ divides $G=\sum_sc_s\,y^{3(L+s)}z^{3(L+n-s)}$ in $A[y,z]$.
+where terms with $h>L+s$ are taken to be zero. Then $D_x^{3n+1}$ divides $Q=\sum_s\gamma_s\,y^{3(L+s)}z^{3(L+n-s)}$ in $A[y,z]$.
 \end{lemma}
 
 \begin{proof}
-Put $f(Y)=\sum_sc_sY^{L+s}\in A[Y]$.
-After substituting $Y=t+V$, the coefficient of $V^h$ is the sum in the hypothesis.
-Hence $f(Y)=(Y-t)^{3n+1}g(Y)$.
-Homogenizing $f$ to degree $2L+n$ and setting $Y=y^3$, $Z=z^3$ gives $G$, which is therefore divisible by $(Y-tZ)^{3n+1}=D_x^{3n+1}$ after substitution.
+Put $f(\xi)=\sum_s\gamma_s\xi^{L+s}\in A[\xi]$, a polynomial in one variable $\xi$.
+After substituting $\xi=t+\nu$, the coefficient of $\nu^h$ is the sum in the hypothesis.
+Hence $f(\xi)=(\xi-t)^{3n+1}f_1(\xi)$ with $f_1\in A[\xi]$.
+Homogenizing $f$ to degree $2L+n$ with a second variable $\zeta$ and setting $\xi=y^3$, $\zeta=z^3$ gives $Q$, which is therefore divisible by $(y^3-tz^3)^{3n+1}=D_x^{3n+1}$.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:PH}]
@@ -272,42 +295,44 @@ With the solution $(b_\lambda)$ of Proposition~\ref{prop:system}, put
 All exponents are nonnegative by Lemma~\ref{lem:rows}(1), and $P_H$ is homogeneous of degree $9L$.
 Since $w_\lambda\ge1$ on $\Lambda$, we have $P_H\equiv\Delta^{3L}\pmod t$.
 
-To show $P_H\in J_x^{3L+1}+t^{\Gamma_H}S$, write $P_H=\sum_ix^{3L+3i}G_i$ with $G_i\in A[y,z]$.
+To show $P_H\in J_x^{3L+1}+t^{\Gamma_H}S$, write $P_H=\sum_ix^{3L+3i}Q_i$ with $Q_i\in A[y,z]$.
 Terms with $i\ge1$ are divisible by $x^{3L+3}$ and hence belong to $J_x^{3L+1}$.
 
 Suppose $i=-n$ with $0\le n\le N$.
-Then $G_{-n}$ is the sum over row $n$ in the $x$ direction.
-Setting $c_s=t^{w_\lambda}b_\lambda$ for $s=s_\lambda$ gives $G_{-n}=\sum c_sy^{3(L+s)}z^{3(L+n-s)}$.
+Then $Q_{-n}$ is the sum over row $n$ in the $x$ direction.
+Setting $\gamma_s=t^{w_\lambda}b_\lambda$ for $s=s_\lambda$ gives $Q_{-n}=\sum_s\gamma_sy^{3(L+s)}z^{3(L+n-s)}$.
 We have $t^{w_\lambda+L+s_\lambda-h}=t^{L+\mu(n)-h}\,t^{\epsilon_{x,n}(\lambda)}$ with $L+\mu(n)-h\ge L+g(n)-n>0$.
 Thus the sum in Lemma~\ref{lem:divisibility} is $t^{L+\mu(n)-h}$ times the left side of \eqref{eq:system} and vanishes.
-Consequently $D_x^{3n+1}$ divides $G_{-n}$ and $x^{3L-3n}G_{-n}\in(x^{3L-3n}D_x^{3n+1})\subset J_x^{3L+1}$.
+Consequently $D_x^{3n+1}$ divides $Q_{-n}$ and $x^{3L-3n}Q_{-n}\in(x^{3L-3n}D_x^{3n+1})\subset J_x^{3L+1}$.
 
 Now suppose $i=-n$ with $N<n\le L$.
 A contributing point $\lambda$ on row $n$ in the $x$ direction is neither the origin nor a point selected in the $x$ direction.
 It belongs to $\Lambda_y(m)$ or $\Lambda_z(m)$ for some $m\le N$.
-Applying Lemma~\ref{lem:rows} cyclically, its coordinate $s'$ on the $x$-row is either $n+m$ or $-m$, both at most $2n$.
-By \eqref{eq:row-comparison} and Lemma~\ref{lem:weights},
+Apply Lemma~\ref{lem:rows} to $\lambda$ with the directions permuted cyclically and with the roles of $n$ and $m$ exchanged: its coordinate $s'$ on row $n$ in the $x$ direction is $n+m$ if $\lambda\in\Lambda_z(m)$ and $-m$ if $\lambda\in\Lambda_y(m)$, and both are at most $2n$.
+By \eqref{eq:row-comparison} in the same form and Lemma~\ref{lem:weights},
 \[
- w_\lambda\ge\mu(n)-s'\ge g(n)\ge g(N)=\Gamma_H.
+ w_\lambda\ge\mu(n)-s'\ge\mu(n)-2n=g(n)\ge g(N)=\Gamma_H.
 \]
-Thus $G_{-n}\in t^{\Gamma_H}A[y,z]$. No row with $n>L$ contributes, since no component is less than $-L$.
+Thus $Q_{-n}\in t^{\Gamma_H}A[y,z]$. No row with $n>L$ contributes, since no component is less than $-L$.
 
 This proves $P_H\in J_x^{3L+1}+t^{\Gamma_H}S$.
 The set $\Lambda$, the weights, and \eqref{eq:system} are invariant under $\tau$ and cyclic permutation of the variables.
-The same row argument therefore applies to $J_y$ and $J_z$.
+The same argument, with the equations of \eqref{eq:system} for $\sigma=y$ and $\sigma=z$ and with Lemmas~\ref{lem:rows} and~\ref{lem:divisibility} permuted cyclically, therefore applies to the rows in the $y$ and $z$ directions and gives the statements for $J_y$ and $J_z$.
 \end{proof}
 
-\section{Construction of Frobenius maps}\label{sec:frobenius}
+\section{Frobenius maps modulo powers of \texorpdfstring{$t$}{t} and weak \texorpdfstring{$F$}{F}-regularity}\label{sec:frobenius}
+
+We twist the Frobenius trace of $S$ by a product of a power of $P_H$ and a power of $\Delta$ to obtain the maps $\Fe B\to B/t^MB$ required by Proposition~\ref{prop:criterion}, and deduce that $R$ is weakly $F$-regular (Theorem~\ref{thm:weak}).
 
 Let $q=p^e$.
 Since $\Fp$ is perfect, $\Fe\Fp[t,x,y,z]$ is free with basis $\Fe\nu$ for the monomials $\nu$ with every exponent less than $q$.
 Localizing at $\Fp[t]\setminus(t)$ gives the same basis for the free $S$-module $\Fe S$.
 Let $\Tr\colon\Fe S\to S$ be the $S$-linear map extracting the coefficient of $\Fe\bigl((txyz)^{q-1}\bigr)$.
 For $h\in S$ homogeneous of degree $D$, the trace $\Tr(\Fe h)$ is homogeneous of degree $(D-3(q-1))/q$ and vanishes if this number is not a nonnegative integer.
-Indeed, uniqueness of the expansion $h=\sum_\nu s_\nu^q\nu$ forces each $s_\nu^q\nu$ to be homogeneous of degree $D$.
+Indeed, by uniqueness of the expansion $h=\sum_\nu s_\nu^q\nu$, each $s_\nu^q\nu$ is homogeneous of degree $D$.
 
 \begin{lemma}\label{lem:frobenius-power}
-If $J$ is generated by two elements and $n\ge0$, then $J^{qn+q-1}\subset(J^n)^{[q]}$.
+If $J$ is an ideal of $S$ generated by two elements and $n\ge0$, then $J^{qn+q-1}\subset(J^n)^{[q]}$.
 \end{lemma}
 
 \begin{proof}
@@ -326,6 +351,9 @@ For each $0\le j<q$ there exists a $B$-linear map $\Phi$ with
  \Phi\colon\Fe B\longrightarrow B/t^MB,\qquad \Phi\bigl(\Fe(t^j\delta^\ell)\bigr)=1.
 \]
 \end{proposition}
+
+The case $j=0$ gives Theorem~\ref{thm:weak}.
+The cases $j>0$ are used only in the proof of Proposition~\ref{prop:denominator}.
 
 \begin{proof}
 Using $P_H$ from Proposition~\ref{prop:PH}, set

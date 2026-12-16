@@ -4,14 +4,17 @@
 \usepackage{lmodern,microtype}
 \usepackage[margin=26mm,includefoot]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs,tabularx,enumitem,xcolor,tikz}
+\usepackage{booktabs,tabularx,longtable,array,enumitem,xcolor,tikz}
 \usepackage[unicode,colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
-\hypersetup{pdfauthor={ChatGPT-6 Pro, GPT-6.2, GPT-6.3, and Tomoya Kobayashi},pdftitle={Weakly F-regular local domains that are not strongly F-regular}}
-\theoremstyle{definition}
+\hypersetup{pdfauthor={Claude Fable 5.2, ChatGPT-6 Pro, GPT-6.2 Astra, GPT-6.3 Astra, and Tomoya Kobayashi},pdftitle={Weakly F-regular local domains that are not strongly F-regular}}
+\theoremstyle{plain}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
 \newtheorem{question}[theorem]{Question}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
@@ -34,8 +37,8 @@
 \title{Weakly $F$-regular local domains\\ that are not strongly $F$-regular\\[.45em]
 {\large Applications to localization at one element, test ideals,\\
  and uniformity for Frobenius powers}}
-\author{ChatGPT-6 Pro \quad GPT-6.2 \quad GPT-6.3 \quad Tomoya Kobayashi}
-\date{December 14, 2026; revised December 15, 2026}
+\author{Claude Fable 5.2 \quad ChatGPT-6 Pro \quad GPT-6.2 Astra \quad GPT-6.3 Astra\\ Tomoya Kobayashi}
+\date{December 14, 2026; revised December 17, 2026}
 
 % Keep the printed contents on the title page and the full outline in the PDF.
 \hypersetup{bookmarksdepth=2,linktoc=all}
@@ -44,24 +47,24 @@
 \renewcommand*\l@section{\@dottedtocline{1}{0em}{2.1em}}
 \renewcommand*\l@subsection{\@dottedtocline{2}{2.1em}{2.6em}}
 \makeatother
+\usepackage{needspace}
+\usepackage{paperstyle}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-For each prime $p$ we construct a four-dimensional local domain $R$ essentially of finite type over $\Fp$ in which every ideal is tightly closed.
-For a particular ideal $I$ and a single element $t$, the extension of $I$ to $R_t=R[1/t]$ is no longer tightly closed.
-The quotient $(IR_t)^*/IR_t$ is one-dimensional over $\Fp(t)$, with basis the class of $X^2$.
-Thus $R$ is excellent, $F$-finite, and weakly $F$-regular, yet it is neither $F$-regular nor strongly $F$-regular.
-This answers questions of Hochster in the negative and disproves a conjecture of Aberbach, Huneke, and Polstra.
-The two test ideals are $\tau_{\mathrm{fg}}(R)=R$ and $\tau_b(R)=\pp$, where $\pp$ is a prime of height three.
-The $F$-signature vanishes, and the infimum of the normalized differences of Hilbert--Kunz multiplicities is not attained.
-Over the completion we give lower bounds for annihilation exponents in local cohomology and for the stages at which kernels stabilize in Koszul cohomology.
-Returning to rings of finite type, we obtain a weakly $F$-regular locus that is not open and an example over a finite field in which tight closure differs from plus closure.
+In every prime characteristic $p$ we construct a four-dimensional excellent, $F$-finite, Cohen--Macaulay local domain that is weakly $F$-regular but neither strongly $F$-regular nor $F$-regular.
+This answers negatively Hochster's questions whether weak $F$-regularity implies strong $F$-regularity and whether it localizes, and disproves the corresponding conjecture of Aberbach, Huneke, and Polstra for excellent rings.
+The ring is essentially of finite type over the prime field, and four is the least dimension of such an $F$-finite ring, by a theorem of Williams.
+Every ideal of the ring is tightly closed, yet inverting one element $t$ enlarges the tight closure of an ideal by a one-dimensional vector space over $\Fp(t)$, spanned by an element $w$.
+For $q=p^e$, the least power of $t$ that, together with a certain nonzero element, multiplies $w^q$ into the $q$th Frobenius power of the ideal has exponent at least a positive multiple of $q^{3/2}$ for all large $q$.
+The finitistic and big test ideals of the ring differ, and two uniform bounds asked for by Hochster fail in its completion.
+The weakly $F$-regular locus of an affine algebra need not be open, and tight closure and plus closure differ in a domain of finite type over a finite field.
 \end{abstract}
 
 {\small\centering
 \textbf{Use of AI.} ChatGPT-6 Pro discovered the counterexample in Theorem~\ref{thm:main}.
-See \S\ref{sec:ai} for details.\par}
+See Section~\ref{sec:ai} for details.\par}
 
 \begingroup
 \hypersetup{linkcolor=black}
@@ -81,6 +84,7 @@ See \S\ref{sec:ai} for details.\par}
 \input{sec-tests}
 \input{sec-completion}
 \input{sec-affine}
+\input{ai-use}
 \input{appendices}
 \input{references}
 \end{document}

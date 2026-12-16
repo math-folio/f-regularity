@@ -1,30 +1,47 @@
-\section{Two test ideals and the \texorpdfstring{$F$}{F}-signature}\label{sec:tests}
+\section{Test ideals, the anticanonical algebra, the \texorpdfstring{$F$}{F}-signature, and splinters}\label{sec:tests}
 
-To test weak $F$-regularity we can compute the tight closure of each ideal.
-Strong $F$-regularity involves all Frobenius maps with values in $R$.
-We express the distinction between these tests as equalities of ideals.
+This section proves Theorem~\ref{thm:tests-intro}, as Theorem~\ref{thm:tests}, and four of the statements of Table~\ref{tab:applications}.
+Theorem~\ref{thm:tests} computes the finitistic test ideal and the big test ideal of $R$, $R[1/t]$, and $R_\pp$.
+Proposition~\ref{prop:anticanonical} shows that every anticanonical algebra of $R$ is non-Noetherian at some point of the punctured spectrum.
+Corollary~\ref{cor:signature} computes the largest rank of a free direct summand of $\Fe R$ and the $F$-signature of $R$.
+Corollary~\ref{cor:test-exponent} determines the elements $d$ for which a test exponent exists, and Corollary~\ref{cor:splinter} shows that $R$ and $R_\pp$ are splinters.
 
-\subsection{Two definitions}
+From Sections~\ref{sec:ring}--\ref{sec:closure} we use Proposition~\ref{prop:structure}, Corollary~\ref{cor:properties}, Lemma~\ref{lem:delta}, Lemma~\ref{lem:frobenius-power}, Proposition~\ref{prop:map}, Theorems~\ref{thm:weak}, \ref{thm:generic}, and~\ref{thm:closure}, and Proposition~\ref{prop:p-compatible}.
+Two lemmas are proved in Sections~\ref{subsec:regular-away} and~\ref{subsec:splittings}.
+Lemma~\ref{lem:regular-away}, on the regular locus of $\BK$, is used only in the proof of Theorem~\ref{thm:tests}.
+Lemma~\ref{lem:exact-traces} provides $R$-linear maps $\psi_j\colon\Fe R\to R$.
+It is used in the proof of Theorem~\ref{thm:tests} and in Sections~\ref{subsec:signature} and~\ref{subsec:test-exponent}, where the maps $\psi_j$ give the largest rank of a free direct summand of $\Fe R$ and the elements $d$ for which a test exponent exists.
+The proof of Corollary~\ref{cor:splinter} does not use the maps $\psi_j$.
+It uses Lemma~\ref{lem:delta}(1), the maps $\Fe B\to B/t^MB$ of Proposition~\ref{prop:map}, which take values modulo powers of $t$ and exist for exponents $q$ that depend on $M$, and Krull's intersection theorem.
+Section~\ref{subsec:anticanonical} uses Theorem~\ref{thm:main}, a theorem of Aberbach, Huneke, and Polstra, and the normality of weakly $F$-regular rings.
 
-Let $D$ be a domain essentially of finite type over a perfect field.
-Following Schwede and Tucker \cite[Definitions 3.12 and 5.12, Remark 5.13]{ST}, we call
+\subsection{The two test ideals}\label{subsec:test-ideals}
+
+Let $E$ be a domain essentially of finite type over a perfect field.
+Following Schwede and Tucker \cite[Definitions 3.12 and 5.12, Remark 5.13]{ST}, we define two ideals of $E$.
+The \term{finitistic test ideal} is
 \[
- \tau_{\mathrm{fg}}(D)=\bigcap_{L\subseteq D}(L:L^*)
+ \tau_{\mathrm{fg}}(E)=\bigcap_{\ia}(\ia:\ia^*),
 \]
-the \term{finitistic test ideal}, where the intersection runs over all ideals.
-In \cite[Definition 5.7]{ST} the containment with multiplier $d\ne0$ is required for every $e\ge0$.
-If it holds for $e\ge e_0$ as in our definition and $0\ne u\in L$, replacing $d$ by $du^{p^{e_0}}$ handles the smaller exponents as well.
-For $L=0$ use the domain hypothesis.
-The \term{big test ideal} $\tau_b(D)$ is the smallest nonzero ideal $H$ of $D$ satisfying
+where $\ia$ runs over all ideals of $E$.
+The \term{big test ideal} $\tau_b(E)$ is the smallest nonzero ideal $\mathfrak b$ of $E$ such that
 \begin{equation}\label{eq:compatible}
-  \theta(F_*^e H)\subseteq H\qquad
-  (e\ge1,\ \theta\in\Hom_D(F_*^e D,D)).
+  \varphi(\Fe\mathfrak b)\subseteq\mathfrak b\qquad
+  \text{for all $e\ge1$ and all }\varphi\in\Hom_E(\Fe E,E).
 \end{equation}
-By \cite[Theorem 3.19]{ST}, the equality $\tau_b(D)=D$ is equivalent to strong $F$-regularity.
-For the rings in this section we also prove minimality directly.
+By definition, $\tau_{\mathrm{fg}}(E)=E$ exactly when $E$ is weakly $F$-regular.
+By \cite[Theorem 3.19]{ST}, the equality $\tau_b(E)=E$ is equivalent to strong $F$-regularity.
+For $E=R$, $R[1/t]$, and $R_\pp$, the proof of Theorem~\ref{thm:tests} shows directly that a smallest nonzero ideal satisfying \eqref{eq:compatible} exists.
+
+The tight closure $\ia^*$ is defined in Section~\ref{sec:reduction} by the containment $dw^q\in\ia^{[q]}$ for all sufficiently large $q$.
+In \cite[Definition 5.7]{ST} the containment $dw^{p^e}\in\ia^{[p^e]}$ is required for every $e\ge0$.
+The two definitions give the same ideal $\ia^*$.
+Indeed, suppose that $0\ne d\in E$ and $dw^{p^e}\in\ia^{[p^e]}$ for all $e\ge e_0$.
+If $\ia\ne0$, choose $0\ne f\in\ia$; since $f^{p^{e_0}}\in\ia^{[p^e]}$ for $e\le e_0$, the nonzero element $df^{p^{e_0}}$ satisfies $df^{p^{e_0}}w^{p^e}\in\ia^{[p^e]}$ for every $e\ge0$.
+If $\ia=0$, then $dw^{p^{e_0}}=0$, so $w=0$ because $E$ is a domain.
 
 \begin{theorem}\label{thm:tests}
-For the ring of Theorem~\ref{thm:main} we have
+For the ring $R$ of Definition~\ref{def:ring} we have
 \[
  \tau_b(R)=\pp\ \subsetneq\ R=\tau_{\mathrm{fg}}(R).
 \]
@@ -34,39 +51,42 @@ Moreover, for $E=R[1/t]$ or $R_\pp$,
 \]
 \end{theorem}
 
-The first formula gives a counterexample to \cite[Conjecture 5.14]{ST}.
-Proposition~\ref{prop:p-compatible} already gives $\tau_b(R)\subseteq\pp$, and weak $F$-regularity gives $\tau_{\mathrm{fg}}(R)=R$.
-These suffice to separate the two ideals.
-The reverse inclusion identifies where they differ and which test ideal fails to commute with localization.
+The proof is given in Section~\ref{subsec:splittings}, after Lemmas~\ref{lem:regular-away} and~\ref{lem:exact-traces}.
+Schwede and Tucker conjecture that $\tau_{\mathrm{fg}}(E)=\tau_b(E)$ for every domain $E$ essentially of finite type over a perfect field \cite[Conjecture 5.14]{ST}.
+The ring $R$ is such a domain, so the strict inclusion $\tau_b(R)\subsetneq\tau_{\mathrm{fg}}(R)$ disproves this conjecture.
+For this strict inclusion it suffices to know that $\tau_b(R)\subseteq\pp$, which follows from Proposition~\ref{prop:p-compatible}, and that $\tau_{\mathrm{fg}}(R)=R$, which is the weak $F$-regularity of $R$ (Theorem~\ref{thm:weak}).
+The inclusion $\pp\subseteq\tau_b(R)$ and the second display show in addition that $\tau_b(E)=\tau_b(R)E$ and $\tau_{\mathrm{fg}}(E)\ne\tau_{\mathrm{fg}}(R)E$ for $E=R[1/t]$ and $E=R_\pp$.
 
-\subsection{The generic fiber away from the vertex}
+\subsection{The generic fiber away from the vertex}\label{subsec:regular-away}
+
+The vertex of $\operatorname{Spec}\BK$ is the point $(\BK)_+=(a,b,c,X,Y,Z)\BK$.
 
 \begin{lemma}\label{lem:regular-away}
 The local ring of $\BK$ at every prime other than $(\BK)_+$ is regular.
 \end{lemma}
 
 \begin{proof}
-Write $C=\BK$ and base change the presentation in Proposition~\ref{prop:structure} to $K$.
+Base change to $K$ of the presentation of $B$ in Proposition~\ref{prop:structure} presents $\BK$ as a quotient of the polynomial ring in six variables over $K$.
 First suppose at least one of $a,b,c$ is outside the prime.
 By \eqref{eq:quadratic} and $\eta\ne0$, at least two are outside.
 After a cyclic permutation invert $ab$ and set
 \[
- r=b/a=y/x,\qquad s=c/a=z/x,\qquad h=Y/a-t^2s^2.
+ y'=b/a=y/x,\qquad z'=c/a=z/x,\qquad Y'=Y/a-t^2z'^2.
 \]
-The formulas for the generators give
+By \eqref{eq:generators},
 \[
- sh=1-tr^3,\qquad X/a=(s^2-th)/r,\qquad
- Z/a=(r^3-ts^3+t^2)/r .
+ z'Y'=1-ty'^3,\qquad X/a=(z'^2-tY')/y',\qquad
+ Z/a=(y'^3-tz'^3+t^2)/y' .
 \]
-Hence $C[1/(ab)]=K[a^{\pm1},r^{\pm1},s,h]$.
-Since $t=(1-sh)/r^3$, this is the localization of $\Fp[a^{\pm1},r^{\pm1},s,h]$ obtained by inverting the nonzero elements of $\Fp[t]$.
-The elements $a,r,s,h$ are algebraically independent over $\Fp$.
+Hence $\BK[1/(ab)]=K[a^{\pm1},y'^{\pm1},z',Y']$.
+Since $t=(1-z'Y')/y'^3$, this is the localization of $\Fp[a^{\pm1},y'^{\pm1},z',Y']$ obtained by inverting the nonzero elements of $\Fp[t]$.
+The elements $a,y',z',Y'$ are algebraically independent over $\Fp$.
 Indeed, they generate the field $K(a,b,c)$, of transcendence degree four over $\Fp$ by the lattice calculation in Corollary~\ref{cor:properties}(2).
 This open set is therefore regular.
-Even in characteristic three the argument requires no assumption that $K$ is perfect.
+This argument applies in every characteristic and does not use separability over the imperfect field $K$.
 
 Now suppose the prime contains $a,b,c$.
-Since we are away from the vertex, we may assume after cyclic permutation that it does not contain $X$.
+Since it is not the vertex, we may assume after cyclic permutation that it does not contain $X$.
 Let $\mathfrak q$ be its inverse image in the polynomial ring in six variables over $K$.
 Consider the linear parts of the relations over the residue field at $\mathfrak q$.
 The differentials of the first two equations in \eqref{eq:quadratic} are
@@ -77,13 +97,13 @@ and are linearly independent.
 If either $Y$ or $Z$ is nonzero in the residue field, the differential of \eqref{eq:cubic} has a nonzero coefficient of $dZ$ or $dY$.
 If both vanish, that differential is $tX^2\,da$.
 In either case the three differentials are independent, so the classes of the three equations are independent in the localization of $\mathfrak q/\mathfrak q^2$.
-The kernel of the presentation is a prime of height $6-3=3$, since the fraction field of $C$ is $K(a,b,c)$.
+The kernel of the presentation is a prime of height $6-3=3$, since the fraction field of $\BK$ is $K(a,b,c)$.
 In the regular local ring, the three equations extend to a regular system of parameters.
 The quotient by them is therefore a regular local domain.
 The prime they generate and the kernel of the presentation have the same height, so they coincide after localization.
 \end{proof}
 
-\subsection{Maps that remove denominators}
+\subsection{Splittings of Frobenius and the proof of Theorem~\ref{thm:tests}}\label{subsec:splittings}
 
 \begin{lemma}\label{lem:exact-traces}
 For each $q=p^e$, $e\ge1$, there are $R$-linear maps $\psi_j\colon\Fe R\to R$ for $0\le j<q$ such that
@@ -92,7 +112,7 @@ For each $q=p^e$, $e\ge1$, there are $R$-linear maps $\psi_j\colon\Fe R\to R$ fo
  \begin{cases}1&i=j,\\0&i\ne j\end{cases}
  \qquad(0\le i<q).
 \]
-In particular, any ideal $H$ of $R$ satisfying \eqref{eq:compatible} satisfies $H=H[1/t]\cap R$.
+In particular, any ideal $\mathfrak b$ of $R$ satisfying \eqref{eq:compatible} satisfies $\mathfrak b=\mathfrak bR[1/t]\cap R$.
 \end{lemma}
 
 \begin{proof}
@@ -101,139 +121,196 @@ Over $B$ define, for $h\in B_{qn}$,
  \psi_j(\Fe h)=\Tr\bigl(\Fe(t^{q-1-j}\Delta^{q-1}h)\bigr),
 \]
 and set the map equal to zero in other degrees.
-The degree calculation of Proposition~\ref{prop:map} gives $B$-linearity and shows that the values lie in $S_{4n}$.
-Since $\Delta^{q-1}h\in J_\sigma^{qn+q-1}$, Lemma~\ref{lem:frobenius-power} places the values in each $J_\sigma^n$, hence in $B_n$.
+The steps \emph{Linearity} and \emph{Image} of the proof of Proposition~\ref{prop:map}, with $\Delta^{q-1}$ in place of $G$ and the degree $qn$ in place of $qn+3\ell$, give $B$-linearity and show that the values lie in $S_{4n}$.
+Since $\Delta^{q-1}h\in J_\sigma^{qn+q-1}$, the values lie in each $J_\sigma^n$ by Lemma~\ref{lem:frobenius-power}, hence in $B_n$.
 Here we need no approximation modulo powers of $t$.
 The values on $t^i$ follow from the definition of the trace.
 Localizing at $\mm$ gives the desired maps.
 
-If $t^N z\in H$, take $q>N$. Then $t^N z^q\in H$, so $z=\psi_N(\Fe(t^N z^q))\in H$.
+Let $\mathfrak b$ be an ideal of $R$ satisfying \eqref{eq:compatible}, and let $w\in R$ and $i\ge0$ with $t^iw\in\mathfrak b$.
+Take $q=p^e>i$ with $e\ge1$.
+Then $t^iw^q\in\mathfrak b$, so $w=\psi_i(\Fe(t^iw^q))\in\mathfrak b$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:tests}]
-First let $H$ be a nonzero ideal of $E$ satisfying \eqref{eq:compatible}.
-This property passes to every localization.
-Indeed, $\Hom$ commutes with localization because $\Fe E$ is finitely presented, and the isomorphism of Section~\ref{sec:reduction} identifies the localization of $\Fe H$ with the Frobenius pushforward of the localized ideal.
-The ideal $\pp E$ is maximal, and all other points are regular by Lemma~\ref{lem:regular-away}.
-Their local rings are regular domains essentially of finite type over the perfect field $\Fp$, hence strongly $F$-regular \cite[Theorems 3.19 and 3.21]{ST}.
-Locally at each such point, a Frobenius map sends a nonzero element of $H$ to $1$, so $H$ becomes the unit ideal there.
-Hence $\pp E\subseteq\sqrt H$.
-Localizing $\psi_0$ of Lemma~\ref{lem:exact-traces} shows that $z^q\in H$ implies $z=\psi_0(\Fe z^q)\in H$.
-Thus $H$ is radical.
-By Proposition~\ref{prop:p-compatible}, $\pp E$ itself satisfies the condition, proving $\tau_b(E)=\pp E$.
+Let $E$ be one of $R$, $R[1/t]$, and $R_\pp$, and let $W\subset E$ be a multiplicative set.
+If an ideal $\mathfrak b$ of $E$ satisfies \eqref{eq:compatible}, then the ideal $W^{-1}\mathfrak b$ of $W^{-1}E$ satisfies \eqref{eq:compatible}.
+Indeed, $\Hom$ commutes with localization because $\Fe E$ is finitely presented, and fact~(2) of Section~\ref{sec:reduction} identifies $W^{-1}(\Fe\mathfrak b)$ with $\Fe(W^{-1}\mathfrak b)$.
+By Proposition~\ref{prop:p-compatible}, the ideal $\pp$ of $R$ satisfies \eqref{eq:compatible}; hence the ideal $\pp E$ of $E$ satisfies \eqref{eq:compatible} for $E=R[1/t]$ and for $E=R_\pp$.
 
-If a nonzero ideal of $R$ satisfies the same condition, the preceding argument shows that it contains the extension of $\pp$ after inverting $t$.
-Lemma~\ref{lem:exact-traces} gives containment already over $R$.
-Together with Proposition~\ref{prop:p-compatible} this proves $\tau_b(R)=\pp$.
+Now let $E=R[1/t]$ or $E=R_\pp$, and let $\mathfrak b$ be a nonzero ideal of $E$ satisfying \eqref{eq:compatible}.
+The ideal $\pp E$ is maximal, and the local rings of $E$ at all other primes are regular by Lemma~\ref{lem:regular-away}.
+These local rings are regular domains essentially of finite type over the perfect field $\Fp$, hence strongly $F$-regular \cite[Theorems 3.19 and 3.21]{ST}.
+In each of them some map as in \eqref{eq:compatible} sends a given nonzero element of the extension of $\mathfrak b$ to $1$, so this extension is the unit ideal.
+Hence $\pp E\subseteq\sqrt{\mathfrak b}$.
+Localizing $\psi_0$ of Lemma~\ref{lem:exact-traces} shows that $w^q\in\mathfrak b$ implies $w=\psi_0(\Fe w^q)\in\mathfrak b$.
+Thus $\mathfrak b$ is radical, and $\pp E\subseteq\mathfrak b$.
+Since $\pp E$ satisfies \eqref{eq:compatible}, it is the smallest nonzero ideal with this property, that is, $\tau_b(E)=\pp E$.
 
-Finally let $L$ be an ideal of $E$ and $z\in L^*$. Choose $0\ne d\in E$ and $e_0\ge1$ such that $dz^q\in L^{[q]}$ for $e\ge e_0$. The ideal
+Next let $\mathfrak b$ be a nonzero ideal of $R$ satisfying \eqref{eq:compatible}.
+The ideal $\mathfrak bR[1/t]$ satisfies \eqref{eq:compatible}, so $\pp R[1/t]\subseteq\mathfrak bR[1/t]$ by the preceding paragraph.
+Lemma~\ref{lem:exact-traces} gives $\mathfrak b=\mathfrak bR[1/t]\cap R$, hence $\pp\subseteq\mathfrak b$.
+Since $\pp$ satisfies \eqref{eq:compatible}, this proves $\tau_b(R)=\pp$.
+The equality $\tau_{\mathrm{fg}}(R)=R$ holds because $R$ is weakly $F$-regular (Theorem~\ref{thm:weak}).
+
+Finally let $E=R[1/t]$ or $E=R_\pp$, let $\ia$ be an ideal of $E$, and let $w\in\ia^*$.
+Choose $0\ne d\in E$ and $e_0\ge1$ such that $dw^q\in\ia^{[q]}$ for $e\ge e_0$.
+The ideal
 \[
- H_d=\sum_{e\ge e_0}\ \sum_{\theta\in\Hom_E(\Fe E,E)}
-                \theta(\Fe(dE))
+ \mathfrak b_d=\sum_{e\ge e_0}\ \sum_{\varphi\in\Hom_E(\Fe E,E)}
+                \varphi(\Fe(dE))
 \]
 is nonzero.
 Indeed, over the fraction field there is a linear functional nonzero on $\Fe d$, and finite presentation of $\Fe E$ allows us to clear denominators.
-For $\varphi\colon F_*^f E\to E$, the composite $\varphi\circ F_*^f\theta$ has exponent $e+f$, so $H_d$ satisfies \eqref{eq:compatible}.
-Thus $\pp E\subseteq H_d\subseteq(L:z)$, where the second inclusion follows from $z\,\theta(\Fe(du))=\theta(\Fe(duz^q))\in L$.
-Conversely, take $L=IE$ and $z=X^2$.
-By Theorem~\ref{thm:closure} and $E/IE=K[X]/(X^3)$, we have $z\in L^*$ and $(IE:X^2)=\pp E$.
+For $e'\ge1$ and $\varphi'\in\Hom_E(F^{e'}_*E,E)$, the composite $\varphi'\circ F^{e'}_*\varphi$ is an $E$-linear map $F^{e+e'}_*E\to E$, so $\mathfrak b_d$ satisfies \eqref{eq:compatible}.
+Thus $\pp E\subseteq\mathfrak b_d\subseteq(\ia:w)$, where the second inclusion follows from $w\,\varphi(\Fe(df))=\varphi(\Fe(dfw^q))\in\ia$ for $f\in E$.
+Hence $\pp E\subseteq\tau_{\mathrm{fg}}(E)$.
+Conversely, take $\ia=IE$ and $w=X^2$.
+By Theorem~\ref{thm:closure} and $E/IE=K[X]/(X^3)$, we have $X^2\in(IE)^*$ and $(IE:X^2)=\pp E$.
 This proves $\tau_{\mathrm{fg}}(E)=\pp E$.
 \end{proof}
 
 \begin{remark}\label{rem:prior}
-The preliminary draft \cite[\S1.3, Theorem C]{AL} also reports, in each prime characteristic, a four-dimensional complete normal local domain in which the two test ideals differ.
-As described there, the ring is not Cohen--Macaulay and has imperfect residue field.
-Our ring $R$ is Cohen--Macaulay with residue field $\Fp$ and satisfies $\tau_{\mathrm{fg}}(R)=R$.
-Inequality of two proper test ideals alone does not give weak $F$-regularity.
-Our computation is independent of that draft.
+The preliminary draft \cite[\S1.3, Theorem C]{AL} reports, for each prime $p$, a four-dimensional complete excellent $F$-finite normal local domain with $\tau_b\subsetneq\tau_{\mathrm{fg}}$ that is not Cohen--Macaulay and has imperfect residue field.
+The ring $R$ is Cohen--Macaulay with residue field $\Fp$, and $\tau_{\mathrm{fg}}(R)=R$.
+A strict inclusion $\tau_b\subsetneq\tau_{\mathrm{fg}}$ does not by itself give a weakly $F$-regular ring.
 \end{remark}
+
+\subsection{The anticanonical algebra}\label{subsec:anticanonical}
+
+Let $E$ be a normal local domain with a canonical module.
+An \term{anticanonical ideal} of $E$ is an ideal $\mathfrak h$ representing the inverse of the canonical class.
+We write $\mathfrak h^{(n)}$ for its $n$th symbolic power and call $\bigoplus_{n\ge0}\mathfrak h^{(n)}$ the \term{anticanonical algebra}.
+This algebra is \term{Noetherian on the punctured spectrum} if the ring $\bigoplus_{n\ge0}\mathfrak h^{(n)}E_{\mathfrak q}$ is Noetherian for every prime $\mathfrak q$ of $E$ other than the maximal ideal.
+The ring $E$ is \term{$\mathbb Q$-Gorenstein} if $\mathfrak h^{(n)}$ is principal for some $n\ge1$, and \term{$\mathbb Q$-Gorenstein on the punctured spectrum} if $E_{\mathfrak q}$ is $\mathbb Q$-Gorenstein for every prime $\mathfrak q$ other than the maximal ideal.
+For an excellent weakly $F$-regular local ring whose anticanonical algebra is Noetherian on the punctured spectrum, Aberbach, Huneke, and Polstra prove strong $F$-regularity \cite[Theorem B]{AHP}.
+The ring $R$ must therefore fail this hypothesis.
+
+\begin{proposition}\label{prop:anticanonical}
+The ring $R$ is normal and has a canonical module.
+Let $\mathfrak h$ be an anticanonical ideal of $R$.
+Then there is a prime $\mathfrak q\ne\mm R$ of $R$ such that the ring $\bigoplus_{n\ge0}\mathfrak h^{(n)}R_{\mathfrak q}$ is not Noetherian.
+For every such prime $\mathfrak q$, the ring $R_{\mathfrak q}$ is not $\mathbb Q$-Gorenstein.
+In particular, $R$ is not $\mathbb Q$-Gorenstein on the punctured spectrum, and $R$ is not $\mathbb Q$-Gorenstein.
+\end{proposition}
+
+\begin{proof}
+A weakly $F$-regular ring is normal \cite[Theorem 6.3]{Ho22}.
+As a quotient of a regular local ring, $R$ has a canonical module, so an anticanonical ideal $\mathfrak h$ exists.
+Since $R$ is excellent and weakly $F$-regular but not strongly $F$-regular (Theorem~\ref{thm:main}), the contrapositive of \cite[Theorem B]{AHP} gives a prime $\mathfrak q\ne\mm R$ such that $\bigoplus_{n\ge0}\mathfrak h^{(n)}R_{\mathfrak q}$ is not Noetherian.
+
+Let $\mathfrak q$ be such a prime.
+The canonical module and the symbolic powers of $\mathfrak h$ commute with localization, so $\mathfrak hR_{\mathfrak q}$ is an anticanonical ideal of $R_{\mathfrak q}$ with $n$th symbolic power $\mathfrak h^{(n)}R_{\mathfrak q}$.
+Suppose that $\mathfrak h^{(n)}R_{\mathfrak q}=fR_{\mathfrak q}$ for some $n\ge1$ and $f\in R_{\mathfrak q}$.
+Let $i\ge0$ and $0\le j<n$.
+The ideals $\mathfrak h^{(in+j)}R_{\mathfrak q}$ and $f^i\mathfrak h^{(j)}R_{\mathfrak q}$ of the normal domain $R_{\mathfrak q}$ are divisorial and have the same localization at every prime of height one, so they are equal.
+Hence the $R_{\mathfrak q}$-algebra $\bigoplus_{m\ge0}\mathfrak h^{(m)}R_{\mathfrak q}$ is generated by its components of degree at most $n$, which are finitely generated modules, and is therefore Noetherian, a contradiction.
+Thus $R_{\mathfrak q}$ is not $\mathbb Q$-Gorenstein.
+If $\mathfrak h^{(n)}$ were principal for some $n\ge1$, then $\mathfrak h^{(n)}R_{\mathfrak q}$ would be principal; hence $R$ is not $\mathbb Q$-Gorenstein.
+\end{proof}
+
+Aberbach, Huneke, and Polstra conjecture that the symbolic Rees algebra of an ideal of pure height one in an excellent strongly $F$-regular ring is Noetherian \cite[Conjecture 1.4]{AHP}.
+Since $R$ is not strongly $F$-regular, Proposition~\ref{prop:anticanonical} does not address this conjecture.
 
 \subsection{Free summands and Hilbert--Kunz multiplicities}\label{subsec:signature}
 
-Let $a_e$ be the largest rank of a free $R$-module occurring as a direct summand of $\Fe R$.
-Since the residue field is $\Fp$ and $\dim R=4$, the $F$-signature is $s(R)=\lim_e a_e/q^4$ \cite[Theorem 3.2]{PT}.
-For an $\mm R$-primary ideal $L$, write $e_{\mathrm{HK}}(L)=\lim_e\ell_R(R/L^{[q]})/q^4$ for its Hilbert--Kunz multiplicity \cite[Theorem 8.27]{ST}.
-Here the normalized differences of multiplicities have infimum $s(R)$ but no minimum.
+Let $\operatorname{frk}(\Fe R)$ be the largest rank of a free $R$-module occurring as a direct summand of $\Fe R$.
+Since the residue field is $\Fp$ and $\dim R=4$, the $F$-signature is $s(R)=\lim_e\operatorname{frk}(\Fe R)/q^4$ \cite[Theorem 3.2]{PT}.
+For an $\mm R$-primary ideal $\ia$, write $e_{\mathrm{HK}}(\ia)=\lim_e\ell_R(R/\ia^{[q]})/q^4$ for its Hilbert--Kunz multiplicity \cite[Theorem 8.27]{ST}.
+For a local domain essentially of finite type over a perfect field and distinct ideals $\ia\subseteq\mathfrak b$ primary to its maximal ideal, Schwede and Tucker record that the $F$-signature is at most
+\[
+ \frac{e_{\mathrm{HK}}(\ia)-e_{\mathrm{HK}}(\mathfrak b)}{\ell(\mathfrak b/\ia)},
+\]
+and they ask whether there always exist such ideals for which equality holds \cite[Question 8.37]{ST}.
 
 \begin{corollary}\label{cor:signature}
-For every $e\ge1$ we have $a_e=q$. For each strict inclusion $L\subsetneq N$ of $\mm R$-primary ideals, put
+For every $e\ge1$ we have $\operatorname{frk}(\Fe R)=q$.
+For all $\mm R$-primary ideals $\ia\subsetneq\mathfrak b$ of $R$ we have $e_{\mathrm{HK}}(\ia)>e_{\mathrm{HK}}(\mathfrak b)$, and
 \[
- d(L,N)=\frac{e_{\mathrm{HK}}(L)-e_{\mathrm{HK}}(N)}{\ell_R(N/L)}.
+ \inf_{\ia\subsetneq\mathfrak b}\frac{e_{\mathrm{HK}}(\ia)-e_{\mathrm{HK}}(\mathfrak b)}{\ell_R(\mathfrak b/\ia)}=s(R)=0,
 \]
-Then
-\[
- d(L,N)>0,\qquad \inf_{L\subsetneq N}d(L,N)=s(R)=0 .
-\]
-Thus no pair realizes the equality in Schwede and Tucker \cite[Question 8.37]{ST}.
+where the infimum is over all pairs of $\mm R$-primary ideals $\ia\subsetneq\mathfrak b$.
 \end{corollary}
 
 \begin{proof}
 The $q$ maps of Lemma~\ref{lem:exact-traces} together send the $\Fe t^i$ to the standard basis, giving a split surjection $\Fe R\to R^q$.
-Conversely, reduce any surjection $\Fe R\to R^a$ modulo the maximal ideal of the target.
+Conversely, reduce any surjection $\Fe R\to R^r$ modulo the maximal ideal of the target.
 Proposition~\ref{prop:p-compatible} shows that $\Fe\pp$ maps to zero, as does $\Fe(t^qR)=t\Fe R$.
 Thus we obtain a surjection
 \[
- \Fe\bigl(R/(\pp+t^qR)\bigr)\cong\Fe(A/t^qA)\longrightarrow\Fp^a.
+ \Fe\bigl(R/(\pp+t^qR)\bigr)\cong\Fe(A/t^qA)\longrightarrow\Fp^r.
 \]
-The left side has $\Fp$-dimension $q$, so $a\le q$. Hence $a_e=q$ and $s(R)=0$.
+The left side has $\Fp$-dimension $q$, so $r\le q$. Hence $\operatorname{frk}(\Fe R)=q$ and $s(R)=0$.
 
-As we verify at the start of Section~\ref{sec:complete}, $T=\widehat R$ is an $F$-finite weakly $F$-regular complete local domain.
+Let $\ia\subsetneq\mathfrak b$ be $\mm R$-primary ideals.
+By Lemma~\ref{lem:complete}, the completion $T=\widehat R$ is an $F$-finite weakly $F$-regular complete local domain.
+The proof of that lemma uses Corollary~\ref{cor:properties} and Theorems~\ref{thm:weak} and~\ref{thm:generic}, and no result of the present section.
 Completion is faithfully flat and preserves lengths of finite-length modules.
-Thus $LT\subsetneq NT$, and the lengths of the quotients by the respective Frobenius powers are unchanged.
-If the two multiplicities were equal, the Hochster--Huneke length criterion for complete $F$-finite local domains (\cite[Corollary 5.6]{PT}, originally \cite[Theorem 8.17]{HH90}) would give $(LT)^*=(NT)^*$, hence $LT=NT$, a contradiction.
-Comparing lengths for each $q$ now yields $d(L,N)>0$.
+Thus $\ia T\subsetneq\mathfrak bT$, and the lengths of the quotients by the respective Frobenius powers are unchanged.
+If the two multiplicities were equal, the Hochster--Huneke length criterion for complete $F$-finite local domains (\cite[Corollary 5.6]{PT}, originally \cite[Theorem 8.17]{HH90}) would give $(\ia T)^*=(\mathfrak bT)^*$, hence $\ia T=\mathfrak bT$, a contradiction.
+Since $\ia^{[q]}\subseteq\mathfrak b^{[q]}$ for each $q$, we have $e_{\mathrm{HK}}(\ia)\ge e_{\mathrm{HK}}(\mathfrak b)$, and therefore $e_{\mathrm{HK}}(\ia)>e_{\mathrm{HK}}(\mathfrak b)$.
 
-Since $R$ is $F$-finite and local, the infimum formula of Polstra and Tucker \cite[Theorem A, Corollary 6.5]{PT} applies.
-Their formula also allows $N=R$, in which case the ratio is $e_{\mathrm{HK}}(L)/\ell_R(R/L)$.
-Their expression using pairs of colength difference one shows that excluding $N=R$ leaves the infimum unchanged.
-Indeed, the only such pair with $N=R$ has $L=\mm R$, and its value $e_{\mathrm{HK}}(\mm R)$ is positive by $(\mm R)^{[q]}\subseteq(\mm R)^q$ and positivity of the leading coefficient of the Hilbert--Samuel polynomial.
-Thus the infimum over pairs of proper primary ideals is still zero.
+Since $R$ is $F$-finite and local, the formula of Polstra and Tucker \cite[Theorem A, Corollary 6.5]{PT} applies: $s(R)$ is the infimum of the quotients $(e_{\mathrm{HK}}(\ia)-e_{\mathrm{HK}}(\mathfrak b))/\ell_R(\mathfrak b/\ia)$ over all ideals $\ia\subsetneq\mathfrak b\subseteq R$ with $\ell_R(R/\ia)<\infty$, and it is also the infimum of the differences $e_{\mathrm{HK}}(\ia)-e_{\mathrm{HK}}(\ia+fR)$ over all such ideals $\ia$ and all elements $f$ with $(\ia:f)=\mm R$.
+In both infima the larger ideal may be $R$, and $e_{\mathrm{HK}}(R)=0$.
+In the second infimum, $\ia+fR=R$ occurs only for $\ia=\mm R$, and the difference is then $e_{\mathrm{HK}}(\mm R)$, which is positive by $(\mm R)^{[q]}\subseteq(\mm R)^q$ and positivity of the leading coefficient of the Hilbert--Samuel polynomial.
+Since the second infimum is $s(R)=0$, the infimum of the differences over the pairs with $\ia+fR\ne R$ is zero.
+For such a pair the ideals $\ia\subsetneq\ia+fR$ are $\mm R$-primary and $\ell_R((\ia+fR)/\ia)=1$.
+Thus the infimum over pairs of $\mm R$-primary ideals is zero.
 \end{proof}
 
-\subsection{Can a single Frobenius power detect membership?}
+The ring $R$ is a local domain essentially of finite type over the perfect field $\Fp$.
+By Corollary~\ref{cor:signature}, no pair of $\mm R$-primary ideals $\ia\subsetneq\mathfrak b$ gives equality in the inequality of Schwede and Tucker, because $s(R)=0$ and every quotient in the display is positive.
+Thus $R$ answers \cite[Question 8.37]{ST} in the negative.
 
-Since $R$ is weakly $F$-regular, every submodule of a finitely generated module is tightly closed \cite[Theorem 6.1]{Ho22}.
+\subsection{Test exponents}\label{subsec:test-exponent}
+
+Let $E$ be a Noetherian domain of characteristic $p$.
+For an $E$-module $U$ write $\mathcal F^e(U)=E\otimes_{F^e,E}U$, where $E$ acts on the first factor from the right through the $q$th power map, so that $1\otimes f\xi=f^q\otimes\xi$ for $f\in E$ and $\xi\in U$.
+For a submodule $U'\subseteq U$, an element $\xi\in U$ lies in the \term{tight closure} of $U'$ in $U$ if some $0\ne d\in E$ satisfies $d(1\otimes\bar\xi)=0$ in $\mathcal F^e(U/U')$ for every sufficiently large $e$, where $\bar\xi$ is the class of $\xi$ in $U/U'$.
+For $U=E$ and $U'=\ia$ this is the tight closure $\ia^*$ of Section~\ref{sec:reduction}, because $\mathcal F^e(E/\ia)=E/\ia^{[q]}$.
+An element $0\ne d\in E$ is a \term{test element} for finitely generated modules if $d(1\otimes\bar\xi)=0$ in $\mathcal F^e(U/U')$ for every $e\ge0$ whenever $U$ is a finitely generated $E$-module and $\xi$ lies in the tight closure of a submodule $U'$ in $U$.
+
+Since $R$ is weakly $F$-regular, every submodule of a finitely generated $R$-module is tightly closed \cite[Theorem 6.1]{Ho22}.
 Thus every $0\ne d\in R$ is a test element for finitely generated modules.
 Whether a single large $q$ suffices to test membership depends on the choice of $d$.
-Following Hochster and Huneke \cite[Definition 2.2]{HHtest}, we call a power $q_0$ of $p$ a \term{test exponent} for $d,L$ if
+Following Hochster and Huneke \cite[Definition 2.2]{HHtest}, we call a power $q_0$ of $p$ a \term{test exponent} for $d$ and an ideal $\ia$ of $R$ if
 \[
- dz^q\in L^{[q]}\ \Longrightarrow\ z\in L^*
+ dw^q\in\ia^{[q]}\ \Longrightarrow\ w\in\ia^*
 \]
-for all $q=p^e\ge q_0$ and all $z\in R$.
+for all $q=p^e\ge q_0$ and all $w\in R$.
 
 \begin{corollary}\label{cor:test-exponent}
 Let $0\ne d\in R$.
-A test exponent for $d,I$ exists if and only if $d\notin\pp$.
+A test exponent for $d$ and $IR$ exists if and only if $d\notin\pp$.
 In that case one can choose a test exponent depending only on $d$ that works for every ideal of $R$.
 \end{corollary}
 
 \begin{proof}
-If $d\in\pp$, Theorem~\ref{thm:generic} gives $dX^{2q}\in I^{[q]}R_t$ for each $q$.
-Clearing denominators and taking $h$ sufficiently large gives $d(t^hX^2)^q\in I^{[q]}R$.
-Yet $t^hX^2\notin I^*=I$.
-Here $h$ may be chosen separately for each $q$.
+If $d\in\pp$, Theorem~\ref{thm:generic} gives $dX^{2q}\in I^{[q]}R[1/t]$ for each $q$.
+Clearing denominators gives, for each $q$, an integer $h\ge0$ with $d(t^hX^2)^q\in I^{[q]}R$.
+Yet $t^hX^2\notin IR=(IR)^*$, by Corollary~\ref{cor:properties}(1) and Theorem~\ref{thm:weak}.
+Hence no test exponent for $d$ and $IR$ exists.
 
-If $d\notin\pp$, write its image in $R/\pp=A$ as $u_0t^i$ with $u_0\in A^\times$ and $i\ge0$.
+If $d\notin\pp$, write its image in $R/\pp=A$ as $\epsilon t^i$ with $\epsilon\in A^\times$ and $i\ge0$.
 For any $q>i$ with $e\ge1$, Lemma~\ref{lem:exact-traces} and Proposition~\ref{prop:p-compatible} give
 \[
- \psi_i\bigl(\Fe(u_0^{-1}d)\bigr)\equiv1\pmod\pp .
+ \psi_i\bigl(\Fe(\epsilon^{-1}d)\bigr)\equiv1\pmod\pp .
 \]
 The left side is a unit of the local ring $R$.
-If $dz^q\in L^{[q]}$ for any ideal $L$, multiplying by $u_0^{-1}$ and applying $\psi_i$ puts the product of this unit and $z$ in $L$.
-Thus $z\in L$.
+If $dw^q\in\ia^{[q]}$ for an ideal $\ia$ of $R$ and an element $w\in R$, multiplying by $\epsilon^{-1}$ and applying $\psi_i$ shows that the product of this unit and $w$ lies in $\ia$.
+Thus $w\in\ia$.
 \end{proof}
 
-For $L=I$ alone, $q_0=1$ suffices when $d\notin\pp$.
-Indeed, $d$ is a unit of $R_\pp$, so $z^q\in I^{[q]}R_\pp$.
-For $q>1$, apply the localized $\psi_0$ to obtain $z\in IR_\pp$, which is immediate for $q=1$.
-Since $R/I$ embeds in $R_\pp/IR_\pp=K[X]/(X^3)$, we get $z\in I$.
-The uniform exponent for all ideals need not be $1$.
-For example, with $d=t^p$, $L=tR$, and $q=p$, we have $d\cdot 1^q\in L^{[q]}$ but $1\notin L$.
+For the ideal $IR$ and $d\notin\pp$, already $q_0=1$ is a test exponent: if $q$ is a power of $p$ and $dw^q\in I^{[q]}R$, then $w\in IR$.
+Indeed, $d$ is a unit of $R_\pp$, so $w^q\in I^{[q]}R_\pp$.
+This gives $w\in IR_\pp$ at once if $q=1$, and after applying the localization of $\psi_0$ if $q>1$.
+Since $R/IR$ embeds in $R_\pp/IR_\pp=K[X]/(X^3)$, we get $w\in IR$.
+A test exponent for $d$ that works for every ideal of $R$ need not be $1$: for $d=t^p$, $\ia=tR$, and $q=p$ we have $d\cdot 1^q\in\ia^{[q]}$ but $1\notin\ia$.
 
-\subsection{Splitting finite extensions and splitting Frobenius maps}
+\subsection{Splinters}\label{subsec:splinter}
 
-A domain $D$ is a \term{splinter} if every module-finite domain extension $D\subseteq U$ splits as a map of $D$-modules.
-This agrees with the definition using arbitrary finite $D$-algebras inducing surjections on spectra.
+A domain $E$ is a \term{splinter} if every module-finite domain extension $E\subseteq E'$ splits as a map of $E$-modules.
+This agrees with the definition using arbitrary finite $E$-algebras inducing surjections on spectra.
 Indeed, quotienting such an algebra by a prime over zero gives a domain extension, and composing the quotient map with a retraction gives the desired retraction.
 
 \begin{corollary}\label{cor:splinter}
@@ -241,33 +318,35 @@ The ring $R$ is a splinter. Moreover, the three-dimensional local domain $R_\pp$
 \end{corollary}
 
 \begin{proof}
-Let $R\subseteq U$ be a module-finite domain extension.
-Choose a linear form over the fraction field sending $1$ to $1$ and clear denominators on finitely many generators to obtain an $R$-linear map $\lambda\colon U\to R$ with $d=\lambda(1)\ne0$.
-The proof of Lemma~\ref{lem:delta} gives $e',\ell$ and an $R$-linear map $\psi\colon F_*^{e'}R\to R$ with $\psi(F_*^{e'}d)=\delta^\ell$.
+Let $R\subseteq E'$ be a module-finite domain extension.
+Choose a linear form over the fraction field sending $1$ to $1$ and clear denominators on finitely many generators to obtain an $R$-linear map $\lambda\colon E'\to R$ with $d=\lambda(1)\ne0$.
+Lemma~\ref{lem:delta}(1) gives $e',\ell$ and an $R$-linear map $\psi\colon F_*^{e'}R\to R$ with $\psi(F_*^{e'}d)=\delta^\ell$.
 Thus
 \[
- \lambda'(v)=\psi\bigl(F_*^{e'}\lambda(v^{p^{e'}})\bigr)
+ \lambda'(g)=\psi\bigl(F_*^{e'}\lambda(g^{p^{e'}})\bigr)\qquad(g\in E')
 \]
 is also $R$-linear and satisfies $\lambda'(1)=\delta^\ell$.
 For each $M\ge1$, localize the map of Proposition~\ref{prop:map} to obtain $q$ and $\Phi$ with $\Phi(\Fe\delta^\ell)=1$.
-Then $v\mapsto\Phi(\Fe\lambda'(v^q))$ is an $R$-linear map $U\to R/t^MR$ sending $1$ to $1$.
+Then $g\mapsto\Phi(\Fe\lambda'(g^q))$ is an $R$-linear map $E'\to R/t^MR$ sending $1$ to $1$.
 
-Include $1$ among the generators in a finite presentation of $U$.
+Include $1$ among the generators in a finite presentation of $E'$.
 A retraction exists exactly when the images of the generators satisfy the relations and the image of $1$ is $1$.
-This is a fixed finite linear system $A_0 v_0=b_0$.
-The construction above puts the class of $b_0$ in $t^M\operatorname{coker} A_0$ for every $M$.
-Since the cokernel is finitely generated and $t\in\mm R$, Krull's intersection theorem makes this class zero, giving a splitting over $R$.
+This is a fixed finite system of linear equations over $R$, with a matrix $\Xi$ and a right-hand side $\mathbf r$.
+By the maps $E'\to R/t^MR$ of the first paragraph, the class of $\mathbf r$ lies in $t^M\operatorname{coker}\Xi$ for every $M$.
+Since the cokernel is finitely generated and $t\in\mm R$, this class is zero by Krull's intersection theorem, which gives a splitting over $R$.
 
 For a module-finite domain extension of $R_\pp$, multiply the generators by elements of $R\setminus\pp$ to clear denominators in their monic equations and make them integral over $R$.
 Localize the splitting for the finite $R$-algebra they generate.
 The dimension of $R_\pp$ and failure of weak $F$-regularity follow from Theorem~\ref{thm:main}.
 \end{proof}
 
-In this proof we can vary $q$ while keeping $U$ fixed.
-For the splittings required by strong $F$-regularity, the source $\Fe R$ itself varies with $q$, so the argument cannot use a single finite linear system.
-The ring $R$ itself contradicts the expectation in Bhatt et al.~\cite[Remark 6.16]{BMP} that the splinter property should imply strong $F$-regularity locally.
-Take $\operatorname{Spec}R$ with boundary zero in Section~6 of that paper.
-The ring $R$ is an $F$-finite normal local domain and has a dualizing complex as a quotient of a regular local ring.
-As seen in Section~1.4, it is not $\mathbb Q$-Gorenstein.
-A three-dimensional complete local splinter that is not weakly $F$-regular is also reported in \cite[Theorem B]{AL}.
-Here the phenomenon occurs at a height-three prime of a weakly $F$-regular local ring.
+In this proof $q$ varies with $M$ while $E'$ and the linear system are fixed.
+For the splittings required by strong $F$-regularity the source $\Fe R$ varies with $q$, so no single finite linear system is available.
+
+In \cite[Remark 6.16]{BMP}, Bhatt et al.\ write that it is reasonable to expect the converse of their Lemma~6.14, which states that a globally $F$-regular $F$-finite normal integral scheme is globally $+$-regular.
+For the spectrum of a local ring that is not $\mathbb Q$-Gorenstein, with boundary divisor zero, they note that this expectation is the open conjecture that splinters are strongly $F$-regular.
+The standing hypotheses of Section~6 of \cite{BMP} hold for $\operatorname{Spec}R$: the ring $R$ is an $F$-finite excellent normal local domain of characteristic $p$, and it has a dualizing complex as a quotient of a regular local ring.
+By Proposition~\ref{prop:anticanonical}, $R$ is not $\mathbb Q$-Gorenstein.
+Since $R$ is a splinter and is not strongly $F$-regular, it disproves this conjecture.
+The preliminary draft \cite[Theorem B]{AL} reports, for each prime $p$, a three-dimensional complete $F$-finite normal Cohen--Macaulay local splinter that is not weakly $F$-regular.
+In this paper such a splinter occurs as the localization $R_\pp$ of a weakly $F$-regular local ring.

@@ -1,6 +1,10 @@
 \section{Containment on the generic fiber}\label{sec:generic}
 
-We now work in $\SK=K[x,y,z]$ and write $J_\sigma$ for $J_\sigma\SK$. Lemma~\ref{lem:monic} holds over $\SK$.
+We prove that, after $t$ is inverted, every element of $\BK$ of positive degree multiplies $X^{2q}$ into $I^{[q]}\BK$, for every $q$ (Theorem~\ref{thm:generic}).
+Hence $X^2$ lies in the tight closure of $I$ in every localization of $\BK$, and $R$ is not strongly $F$-regular (Corollary~\ref{cor:not-strong}).
+The proof restricts forms in powers of the $J_\sigma$ to the three sides of the coordinate triangle $xyz=0$ and lifts decompositions from the sides.
+
+We work in $\SK=K[x,y,z]$ and write $J_\sigma$ for $J_\sigma\SK$. Lemma~\ref{lem:monic} holds over $\SK$.
 
 \subsection{Forms on the sides of the triangle}
 
@@ -32,6 +36,7 @@ For $F\in V(d,m)$, Lemma~\ref{lem:monic} shows that $D_x^m$ divides $F(0,y,z)$. 
 Since $D_x(0,1)=-t$ and $D_y(1,0)=1$, evaluating $F$ at $(0,0,1)$ in two ways gives $f_y(1,0)=F(0,0,1)=(-t)^mf_x(0,1)$.
 Thus $\rho_m\colon V(d,m)\to W(d,m)$ is linear and satisfies $\rho_{m+m'}(FF')=\rho_m(F)\rho_{m'}(F')$.
 
+\needspace{8\baselineskip}
 \begin{lemma}\label{lem:restriction}
 Let $d\ge1$ and $m\ge0$.
 \begin{enumerate}
@@ -183,15 +188,21 @@ Put $q=p^e$.
 By Theorem~\ref{thm:generic}, $\delta X^{2q}\in I^{[q]}\BK$, so $t^s\delta X^{2q}\in I^{[q]}B$ for some $s\ge0$.
 Choose $h$ with $qh\ge s$ and set $\zeta=t^hX^2$.
 Then $\zeta^q\delta=t^{qh}\delta X^{2q}\in I^{[q]}R$.
-Tensoring with $R/I$ gives
+Tensoring the map $R\to\Fe R$ with $R/IR$ gives
 \[
- R/I\longrightarrow\Fe R\otimes_RR/I=\Fe(R/I^{[q]}R),\qquad\bar\zeta\longmapsto\Fe(\zeta^q\delta)=0.
+ R/IR\longrightarrow\Fe R\otimes_RR/IR=\Fe(R/I^{[q]}R),\qquad\bar\zeta\longmapsto\Fe(\zeta^q\delta)=0.
 \]
-But $R/I\cong A[X]/(X^3)$ is free over $A$ with basis $1,X,X^2$, so $\bar\zeta=t^hX^2\ne0$.
-The tensor product map fails to be injective, proving failure of purity.
+But $R/IR\cong A[X]/(X^3)$ is free over $A$ with basis $1,X,X^2$, so $\bar\zeta=t^hX^2\ne0$.
+Thus the map is not injective after tensoring with $R/IR$, so it is not pure.
 \end{proof}
 
-\section{Tight closure after localization}\label{sec:closure}
+\section{Tight closure after inverting \texorpdfstring{$t$}{t}}\label{sec:closure}
+
+By Theorem~\ref{thm:generic}, $X^2$ lies in the tight closure of $I$ after $t$ is inverted.
+In this section we show that the tight closure is no larger (Theorem~\ref{thm:closure}), which completes the proofs of Theorems~\ref{thm:main} and~\ref{thm:one-element}.
+We then bound from below the power of $t$ needed to clear the denominator in each containment $\delta X^{2q}\in I^{[q]}\BK$ (Proposition~\ref{prop:denominator}), show that $\pp$ is stable under every $R$-linear map $\Fe R\to R$ (Proposition~\ref{prop:p-compatible}), and record the consequences for principal open sets of $\operatorname{Spec}R$ (Corollary~\ref{cor:sheaf}).
+
+\subsection{The tight closure of \texorpdfstring{$IE$}{IE} and the proof of Theorems~\ref{thm:main} and~\ref{thm:one-element}}
 
 \begin{theorem}\label{thm:closure}
 For each of $E=\BK$, $R[1/t]$, and $R_\pp$ we have
@@ -207,7 +218,7 @@ It remains to exclude $X$ from $(IE)^*$.
 Since both maps $\BK\to R[1/t]\to R_\pp$ are localizations and tight closure membership persists under localization, it suffices to prove $X\notin(IR_\pp)^*$.
 
 Suppose $X\in(IR_\pp)^*$.
-By Lemma~\ref{lem:delta} there exists $\ell\ge1$ with $\delta^\ell X^q\in I^{[q]}R_\pp$ for all sufficiently large $q$.
+By Lemma~\ref{lem:delta}(2) there exists $\ell\ge1$ with $\delta^\ell X^q\in I^{[q]}R_\pp$ for all sufficiently large $q$.
 Since $R_\pp$ is the localization of $\BK$ at $(\BK)_+$, for each such $q$ some $s\in\BK\setminus(\BK)_+$ satisfies $s\delta^\ell X^q\in I^{[q]}\BK$.
 The constant component $s_0\in K$ is nonzero and $I^{[q]}\BK$ is homogeneous.
 Taking the component of degree $3\ell+q$ gives $\delta^\ell X^q\in I^{[q]}\BK$.
@@ -234,27 +245,33 @@ Thus $\Delta$ divides $X^q$, so in particular $y$ divides $X^q$.
 But $X(x,0,z)=x(z^3-tx^3)\ne0$, contradicting $y\mid X$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
-Take $R$ as in Definition~\ref{def:ring} and $\delta,I,X,\pp$ as in Section~\ref{sec:ring}.
-Corollary~\ref{cor:properties} gives the ring-theoretic properties of $R$.
-Part~(1) is Theorem~\ref{thm:weak} and (2) is Corollary~\ref{cor:not-strong}.
-For (3), Corollary~\ref{cor:properties}(1) gives $R/I\cong A[X]/(X^3)$ and $E/IE\cong K[X]/(X^3)$, while Theorem~\ref{thm:closure} gives $(IE)^*=IE+X^2E\ne IE$.
-Weak $F$-regularity gives $(IR)^*R[1/t]=IR[1/t]$, which differs from $(IR[1/t])^*$.
+\begin{proof}[Proof of Theorems~\ref{thm:main} and~\ref{thm:one-element}]
+Take $R$ and $\pp$ as in Definition~\ref{def:ring} and $\delta,I,X$ as in Corollary~\ref{cor:properties}.
+Corollary~\ref{cor:properties}(3) gives the ring-theoretic properties of $R$ and of $\pp$.
+The ring $R$ is weakly $F$-regular by Theorem~\ref{thm:weak}, and the failure of purity for $\delta$ is Corollary~\ref{cor:not-strong}.
+Corollary~\ref{cor:properties}(1) gives $R/IR\cong A[X]/(X^3)$ and $E/IE\cong K[X]/(X^3)$ for $E=R[1/t]$ and $E=R_\pp$, while Theorem~\ref{thm:closure} gives $(IE)^*=IE+X^2E\ne IE$.
+In particular $R_\pp$ is not weakly $F$-regular, so $R$ is not $F$-regular.
+Weak $F$-regularity gives $(IR)^*R[1/t]=IR[1/t]$, which differs from $(IR[1/t])^*=IR[1/t]+X^2R[1/t]$, and the quotient of the two is spanned over $K$ by the class of $X^2$.
 \end{proof}
 
-\section{What changes when one element is inverted?}\label{sec:further}
-
-\subsection{Growth of the required power of \texorpdfstring{$t$}{t}}
+\subsection{Growth of the required power of \texorpdfstring{$t$}{t}}\label{sec:further}
 
 \begin{proposition}\label{prop:denominator}
-For $q=p^e$ let $s_q$ be the least $s\ge0$ such that $t^s\delta X^{2q}\in I^{[q]}B$. Such an $s$ exists by Theorem~\ref{thm:generic}. Then
+For $q=p^e$ let $s_q$ be the least $s\ge0$ such that $t^s\delta X^{2q}\in I^{[q]}B$. Such an $s$ exists by Theorem~\ref{thm:generic}.
+Then $s_q$ is also the least $s\ge0$ such that $t^s\delta X^{2q}\in I^{[q]}R$, and
 \[
  \liminf_{q\to\infty}\frac{s_q}{q^{3/2}}\ge\sqrt{\frac2{27}}.
 \]
 \end{proposition}
 
 \begin{proof}
-Write $s_q=qh+j$ with $0\le j<q$.
+For the first assertion, suppose that $t^s\delta X^{2q}\in I^{[q]}R$.
+Then $g\,t^s\delta X^{2q}\in I^{[q]}B$ for some $g\in B\setminus\mm$.
+The element $t^s\delta X^{2q}$ and the ideal $I^{[q]}B$ are homogeneous, so the component of degree $2q+3$ gives $g_0\,t^s\delta X^{2q}\in I^{[q]}B$, where $g_0\in B_0=A$ is the component of $g$ of degree zero.
+Since $g\notin\mm=tB+B_+$, the element $g_0$ is a unit of $A$, whence $t^s\delta X^{2q}\in I^{[q]}B$.
+The converse is clear.
+
+For the bound, write $s_q=qh+j$ with $0\le j<q$.
 For $q$ sufficiently large take $H$ maximal as in the proof of Theorem~\ref{thm:weak} with $\ell=1$ and set $M=\lfloor\Gamma_H/q\rfloor\ge1$.
 Choose $\Phi$ from Proposition~\ref{prop:map} with $\Phi(\Fe(t^j\delta))=1$.
 Applying it to $t^{s_q}\delta X^{2q}=(t^hX^2)^q\,t^j\delta$ gives $t^hX^2\in I+t^MB$.
@@ -263,13 +280,10 @@ Thus $s_q\ge qM\ge\Gamma_H-q$.
 The result follows from $\Gamma_H=\sqrt{2/27}\,q^{3/2}+O(q)$.
 \end{proof}
 
-This bound says more than the failure of a single $t^N$ to clear the denominators.
-For $t^N X^2$ to belong to $I^*$ with witness $\delta$, we would need $s_q\le Nq$ for all sufficiently large $q$.
-Even this linear allowance is insufficient.
-The least exponent computed in $B$ is unchanged in $R$.
-Indeed, for membership of a homogeneous element in a homogeneous ideal, clear a denominator $g\in B\setminus\mm$ and take the component of the original degree.
-The constant term of $g$ is a unit of $A$.
-The equality $I^*=I$ and freeness of $R/I$ already exclude every other possible witness as well.
+Proposition~\ref{prop:denominator} quantifies a consequence of weak $F$-regularity.
+Since $R/IR$ is free over $A$ with basis $1,X,X^2$ and $(IR)^*=IR$, no $t^hX^2$ with $h\ge0$ lies in $(IR)^*$.
+For the multiplier $\delta$, the relation $\delta(t^hX^2)^q\in I^{[q]}R$ holds exactly when $s_q\le hq$.
+Hence weak $F$-regularity alone implies that $s_q/q$ is unbounded, and the proposition shows that $s_q$ is at least a positive multiple of $q^{3/2}$ for all large $q$.
 
 \subsection{The prime \texorpdfstring{$\pp$}{p} and Frobenius maps}
 
@@ -287,34 +301,39 @@ Since $X^2\notin IR_\pp$, the element $\theta(\Fe b_0)$ cannot be a unit in $R_\
 
 In particular, the maps of Section~\ref{sec:frobenius} cannot be lifted to $R$-valued maps while keeping the value at $\Fe\delta^\ell$ a unit.
 
-\subsection{Weak \texorpdfstring{$F$}{F}-regularity and principal open sets}\label{subsec:epstein}
+\subsection{Principal open sets: semi \texorpdfstring{$F$}{F}-regularity and quasi-coherence}\label{subsec:epstein}
 
-Epstein \cite[Theorem 4.15(d), Definition 4.16, Proposition 4.18]{Ep} calls a ring \term{semi $F$-regular} if $R_f$ is weakly $F$-regular for every $f$.
+Epstein calls a Noetherian ring $E$ of characteristic $p$ \term{semi $F$-regular} if $E[1/f]$ is weakly $F$-regular for every $f\in E$ \cite[Theorem 4.15(d), Definition 4.16]{Ep}.
 We have the implications
 \[
  \text{strongly $F$-regular}\ \Longrightarrow\ \text{$F$-regular}\ \Longrightarrow\ \text{semi $F$-regular}\ \Longrightarrow\ \text{weakly $F$-regular}.
 \]
-The first uses the fact that strong $F$-regularity localizes and implies weak $F$-regularity.
-The others follow from the definitions.
-Only the rightmost property holds for the ring of Theorem~\ref{thm:main}.
-This answers Epstein's question just before Proposition~4.20 in \cite{Ep} about the equivalence of weak and semi $F$-regularity in the negative, even for local rings.
-The example does not decide the converses of the first two implications.
+The first holds because strong $F$-regularity passes to localizations and implies weak $F$-regularity (Section~\ref{sec:reduction}).
+The other two follow from the definitions and are stated in \cite[Proposition 4.18]{Ep}.
+Epstein asks whether semi $F$-regularity is equivalent to weak $F$-regularity \cite[the question before Proposition 4.20]{Ep}.
+Only the rightmost property holds for the ring $R$ of Definition~\ref{def:ring}: it is weakly $F$-regular by Theorem~\ref{thm:weak}, and $R[1/t]$ is not weakly $F$-regular by Theorem~\ref{thm:closure}.
+Thus $R$ answers Epstein's question in the negative, even for local rings.
+The ring $R$ does not decide the converses of the first two implications.
+
+For an ideal $\ia$ of a Noetherian $\Fp$-algebra $E$, Epstein defines the tight closure $(\widetilde{\ia})^*$ of the coherent ideal sheaf $\widetilde{\ia}$ on $\operatorname{Spec}E$.
+It is a sheaf of ideals whose sections on each affine open subset form the tight closure, in the coordinate ring of that subset, of the ideal of sections of $\widetilde{\ia}$ \cite[Theorem 2.5, Remark 4.13]{Ep}.
+We write $D(t)=\operatorname{Spec}R[1/t]$ for the principal open subset of $\operatorname{Spec}R$ defined by $t$.
 
 \begin{corollary}\label{cor:sheaf}
-On $U=\operatorname{Spec}R$, the tight closure $\mathcal J=(\widetilde{IR})^*$ of the coherent ideal sheaf $\widetilde{IR}$ in Epstein's sense is not quasi-coherent.
-In fact $\mathcal J(U)=IR$, whereas on $D(t)$ we have
+The tight closure $\mathcal J=(\widetilde{IR})^*$ of the coherent ideal sheaf $\widetilde{IR}$ on $\operatorname{Spec}R$, in Epstein's sense, is not quasi-coherent.
+In fact $\mathcal J(\operatorname{Spec}R)=IR$, whereas
 \[
- \mathcal J(D(t)) / \mathcal J(U)_t=K\cdot\overline{X^2}.
+ \mathcal J(D(t)) \big/ \mathcal J(\operatorname{Spec}R)R[1/t]=K\cdot\overline{X^2}.
 \]
 \end{corollary}
 
 \begin{proof}
-Since $R$ is a Noetherian $\Fp$-algebra, \cite[Remark 4.13, Theorem 4.14]{Ep} applies.
-Sections on an affine open set are given by tight closure in its coordinate ring.
-This gives $IR$ on $U$ by weak $F$-regularity and $IR_t+X^2R_t$ on $D(t)$ by Theorem~\ref{thm:closure}.
-Since $R_t/IR_t=K[X]/(X^3)$, the quotient has the indicated dimension one.
-Quasi-coherence would make $\mathcal J(U)_t\to\mathcal J(D(t))$ an isomorphism.
+Since $R$ is a Noetherian $\Fp$-algebra, \cite[Theorem 2.5, Remark 4.13, Theorem 4.14]{Ep} applies, and the sections of $\mathcal J$ on an affine open set are given by tight closure in its coordinate ring.
+This gives $\mathcal J(\operatorname{Spec}R)=(IR)^*=IR$ by Theorem~\ref{thm:weak} and $\mathcal J(D(t))=(IR[1/t])^*=IR[1/t]+X^2R[1/t]$ by Theorem~\ref{thm:closure}.
+Since $R[1/t]/IR[1/t]\cong K[X]/(X^3)$ by Corollary~\ref{cor:properties}(1), the quotient is the one-dimensional $K$-vector space spanned by the class of $X^2$.
+If $\mathcal J$ were quasi-coherent, the map $\mathcal J(\operatorname{Spec}R)\otimes_RR[1/t]\to\mathcal J(D(t))$ would be an isomorphism.
 \end{proof}
 
-The only open neighborhood of the closed point of the local scheme $U$ is $U$ itself.
-Thus the new section $X^2$ on $D(t)$ does not extend to a section of $\mathcal J$ on $U$ even after multiplication by any power of $t$.
+The only open neighborhood of the closed point of the local scheme $\operatorname{Spec}R$ is $\operatorname{Spec}R$ itself.
+By Corollary~\ref{cor:properties}(1), the ring $R/IR\cong A[X]/(X^3)$ is free over $A$ with basis $1,X,X^2$, so $t^iX^2\notin IR$ for every $i\ge0$.
+Thus the section $X^2$ of $\mathcal J$ on $D(t)$ does not extend to a section of $\mathcal J$ on $\operatorname{Spec}R$, even after multiplication by a power of $t$.

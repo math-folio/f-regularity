@@ -2,15 +2,17 @@
 
 # 弱 F 正則だが強 F 正則でない局所整域とその応用
 
-**ChatGPT-6 Pro、GPT-6.2、GPT-6.3、Tomoya Kobayashi** · 2026年12月14日
+**Claude Fable 5.2、ChatGPT-6 Pro、GPT-6.2 Astra、GPT-6.3 Astra、Tomoya Kobayashi** · 2026年12月14日
 
 [日本語版 PDF](japanese/f-regularity.pdf) · [日本語版 TeX](japanese/f-regularity.tex) · [英語版 PDF](english/f-regularity-en.pdf) · [Lean での主定理](formalization/FRegularity/FRegPaperMain.lean#L235)
+
+> **日本語版についての注意**　日本語版（PDF と TeX）は2026年12月15日の版で、英語版の第3版（2026年12月17日改訂）より古いものです。英語版では主定理を Theorem A・B に分け、応用を Theorem C〜E として述べており、節と定理の番号が変わりました。この README の節・定理の番号は日本語版のもので、英語版の番号とは対応しません。日本語版は後で英語版に合わせて直します。
 
 **すべてのイデアルが自分自身の tight closure と一致する環を考えます。一つの元を逆にするだけで、この性質は失われるでしょうか。** 本論文では、どの素標数でも実際に失われる例を構成します。この局所環は弱 F 正則ですが、強 F 正則ではありません。次元は4で、excellent な局所環での反例としては[最小の次元](japanese/f-regularity.tex#L127)です。2026年12月9日に ChatGPT-6 Pro に、弱 F 正則性と強 F 正則性が同値かという問題を解くよう頼んだところ、解けました。
 
 この構成から、[Hochster の第2問〜第6問](https://sites.lsa.umich.edu/hochster/wp-content/uploads/sites/1337/2024/10/tcms.pdf#page=18)の正標数の場合と、[Brenner の問題 8.1〜8.3](https://arxiv.org/pdf/0901.3051v1#page=19)に否定的な答えが得られます。たとえば Hochster の第2問と Brenner の問題 8.1 は同じ問いです。以下では重複する定式化をまとめ、どの環で何が起きるかを整理しました。
 
-**AI の利用について**　ChatGPT-6 Pro は[この対話](https://chatgpt.com/share/6b209aa3-e17c-83ec-9667-2e6fddfc0612)の中で主定理の反例を発見しました。GPT-6.2 と GPT-6.3 が Lean 4 での証明の形式化と論文の執筆・改訂を担当しました。専門家による査読はまだ受けていません。どの結果についても優先権は主張しません。先行する研究に同じ結果があれば、その功績は先行研究に帰属します。
+**AI の利用について**　ChatGPT-6 Pro は[この対話](https://chatgpt.com/share/6b209aa3-e17c-83ec-9667-2e6fddfc0612)の中で主定理の反例を発見しました。GPT-6.2 Astra と GPT-6.3 Astra が Lean 4 での証明の形式化と論文の執筆・改訂を担当しました。英語版の第3版では、Claude Fable 5.2 が構成を組み直しました。専門家による査読はまだ受けていません。どの結果についても優先権は主張しません。先行する研究に同じ結果があれば、その功績は先行研究に帰属します。
 
 ## 一つの元を逆にすると何が変わるか
 
@@ -107,6 +109,8 @@ lake build FRegularity
 ```
 
 ## 修正履歴
+
+**2026年12月17日**　英語版を第3版に改訂しました（構成の組み直し、著者に Claude Fable 5.2 を追加、第11節「Use of AI」、付録 A の Lean 対応表の書き直し。命題 2.7・8.5 と命題 7.2 の前半を番号付きの結果にし、命題 8.5 の結論を強めました。ほかの結果の数学の内容は変えていません）。日本語版はまだ改訂していません。
 
 **2026年12月15日**　[第1.4節](japanese/f-regularity.tex#L309-L310)と英語版に、本論文のどの結果についても優先権を主張しないことを明記しました。Hexagon の第2版はこの版です。
 

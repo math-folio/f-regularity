@@ -1,58 +1,194 @@
 \appendix
 \section{Verification in Lean}\label{app:lean}
 
-Statements corresponding to Theorem~\ref{thm:main} and the other results of this paper were verified in Lean~4.36.0 with mathlib at commit \texttt{fc4f59e577fe}.
-The main declaration is
-\texttt{FRegularity.PaperMain.closed\_vertex\_main}.
-For each prime $p$, it treats the same explicit $R,I,X,\pp$ throughout.
-It gives the dimension, embedding dimension, Cohen--Macaulay property, excellence, $F$-finiteness, weak $F$-regularity, failure of purity for $\delta$ at every positive exponent, and the quotient and tight closure identities at both localizations.
-Splitting of the ordinary Frobenius map was verified separately from failure of purity for $\delta$.
+Statements corresponding to Theorems~\ref{thm:main} and~\ref{thm:one-element} and to the other results listed in Table~\ref{tab:lean} were verified in Lean~4.36.0 with mathlib at commit \texttt{fc4f59e577fe}.
+The Lean sources are in the directory \texttt{formalization/} of the repository
+\begin{center}
+\url{https://github.com/math-folio/f-regularity}
+\end{center}
+and the report \texttt{verification/2026-12-14-f-regularity-fresh-replay.md} in the same repository identifies the verified source snapshot by checksums and describes the verified statements.
+This appendix states which printed results have a row in Table~\ref{tab:lean}, what was checked, and what was not.
 
 \paragraph{Correspondence with the paper.}
-The declaration names below are relative to the namespace \texttt{FRegularity}.
-The report \texttt{2026-12-14-f-regularity-fresh-replay.md} records the full names and the results to which they correspond.
-\begin{enumerate}
-\item \emph{Section~\ref{sec:ring}.}
-In addition to the free basis of rank seven and the presentation by four relations, the formalization includes
-\texttt{PaperSpecialFiber.closedSpecialFiber\_jump}, which distinguishes the strong $F$-regularity behavior of $R/tR$ and $R$.
-The statement \texttt{generic\_piece\_iff\_nine\_point\_powers} characterizes membership of a form over $K$ by vanishing at the nine points after base change to an algebraic closure in characteristic different from three.
-\item \emph{Sections~\ref{sec:interpolation}--\ref{sec:closure}.}
-The verification covers the unique solution of the interpolation system, the construction of $P_H$, the Frobenius maps modulo $t^M$, both containments on the generic fiber, and the nonmembership of $X$ in the tight closure.
-For instance, the containment in \texttt{PaperAudit.interpolation\_generic\_containments} applies to the entire positive-degree ideal of the generic fiber, including elements that need not come from the original ring.
-\item \emph{Section~\ref{sec:further}.}
-The lower bound on the least denominator exponent and the invariance of $\pp$ were verified.
-The declaration \texttt{interpolation\_epstein\_ideal\_\allowbreak subsheaf\_not\_\allowbreak quasiCoherent} gives failure of quasi-coherence for the tight closure ideal subsheaf on the spectrum itself.
-The declaration \texttt{interpolation\_away\_defect\_line} expresses the defect on the specified principal open set by a $K$-linear isomorphism with basis $\overline{X^2}$.
-\item \emph{Section~\ref{sec:tests}.}
-The verification covers both test ideals in the three rings, the criterion for test exponents, the number of free summands, the differences of Hilbert--Kunz multiplicities and the infimum, and the splinter property.
-The declarations \texttt{PaperAnti.closed\_anti\_puncture} and
-\texttt{PaperAnti.closed\_not\_QGorenstein} prove the two consequences in Section~1.4 directly from explicit descriptions of the dual of a canonical ideal and its reflexive powers.
-\item \emph{Section~\ref{sec:complete}.}
-The properties and quotients of the completion, the difference of Hilbert--Kunz multiplicities, the lower bound on the annihilation exponent, and the explicit element of the Artinian module were verified.
-The declaration \texttt{PaperDual.vertex\_series\_kernels} treats the canonical ideal via the relative dual over a power series ring in four variables.
-It establishes nonuniformity of the Koszul kernels and the lower bound on the stabilization stage for every canonical ideal and every system of parameters.
-\item \emph{Section~\ref{sec:affine}.}
-The declaration \texttt{WeakLocus.affineQ6} treats the weakly $F$-regular locus along the line.
-The declaration \texttt{PaperAffine.brenner83} separates tight closure from plus closure in a ring of finite type over a finite field.
-The latter result identifies the definitions of plus closure via finite domain extensions and via the absolute integral closure.
-\end{enumerate}
+Table~\ref{tab:lean} lists the printed results for which this appendix names Lean declarations, with those declarations.
+Where the declarations of a row state only a part of the printed result, the remark in its third column says so, and for some rows the text after the table gives details.
+A row without a remark means that the declarations of the row together state the printed result.
+The printed results without a row are listed after the table.
+The declaration names are relative to the namespace \texttt{FRegularity}.
+The declarations concern the objects of the printed results in their rows: forms in $S$ and the ideals $J_\sigma$, the algebra $B$ and its reduction modulo $t$, the generic fiber $\BK$, the ring $R$ of Definition~\ref{def:ring} with its localizations $R[1/t]$ and $R_\pp$, the completion $T$ of $R$, and, for Lemma~\ref{lem:affine}, the rings $C$ and $C[1/t]$ of Section~\ref{sec:affine}.
+In the rows of Lemma~\ref{lem:split}, Proposition~\ref{prop:structure}, and Propositions~\ref{prop:system} and~\ref{prop:PH}, most declarations are stated for the same construction over a more general coefficient ring in place of $A$, and the first declaration in the row of Lemma~\ref{lem:delta} is stated for every localization of $B$ that is a domain; they specialize to the rings of the paper, as stated after the table.
+The two declarations in the rows of Theorems~\ref{thm:locus} and~\ref{thm:plus} assert the existence of rings with the stated properties, as the remarks in those rows say.
+In the declaration names, \texttt{interpolationClosedRing} denotes $R$ and \texttt{completedVertex} denotes $T$; \texttt{affineLeast} is the exponent $s_q$ of Proposition~\ref{prop:denominator}, and \texttt{hatIndex} is the integer $\lambda_e$ of Theorem~\ref{thm:lc}.
+
+The main declaration \texttt{PaperMain.closed\_vertex\_main} is a single statement, for each prime $p$, about the ring $R$ with the same $t$, $I$, $X$, $\pp$, and $\delta$ throughout.
+Its components are the following.
+The ring $R$ is a Noetherian local domain of characteristic $p$, essentially of finite type over $\Fp$, excellent, and $F$-finite.
+It has dimension four, a regular sequence of length four, and embedding dimension seven.
+It is weakly $F$-regular and not strongly $F$-regular; moreover $\delta\ne0$, and for every $e$ the map $R/IR\to\Fe R\otimes_RR/IR$ sending $1$ to the class of $\Fe\delta$ is not injective and no $R$-linear map $\Fe R\to R$ sends $\Fe\delta$ to $1$.
+The ideal $\pp$ is a prime of height three with $t\notin\pp$.
+There is an isomorphism $A[X]/(X^3)\cong R/IR$ of $A$-algebras that sends $X$ to the class of $X$, and $(IR)^*=IR$.
+For $E=R[1/t]$ and for $E=R_\pp$ there is an isomorphism $K[X]/(X^3)\cong E/IE$ that sends $X$ to the class of $X$; we have $(IE)^*=IE+X^2E$; the ideal $(IE)^*$ strictly contains $IE$ and $(IR)^*E$; and $E$ is not weakly $F$-regular.
+The last assertion of Theorem~\ref{thm:one-element}, that the quotient $(IR[1/t])^*/(IR)^*R[1/t]$ is the one-dimensional $K$-vector space spanned by the class of $X^2$, is not a component of the main declaration; it is the declaration \texttt{PaperEpstein.interpolation\_away\_defect\_line}, listed in the row of Corollary~\ref{cor:sheaf}.
+
+{\small
+\newcommand{\lean}[1]{\nolinkurl{#1}}%
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.47\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}@{}}
+\caption{Printed results and the corresponding Lean declarations.}\label{tab:lean}\\
+\toprule
+Result & Declarations & Remarks\\
+\midrule
+\endfirsthead
+\toprule
+Result & Declarations & Remarks\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Theorems~\ref{thm:main}, \ref{thm:one-element}; Corollary~\ref{cor:properties}(3); Theorem~\ref{thm:weak} &
+\lean{PaperMain.closed_vertex_main} &
+one combined statement, with the components listed before the table\\
+Excellence of $R$ in Corollary~\ref{cor:properties}(3) &
+\lean{interpolationClosedRing_excellent} &
+also a component of the combined statement; proved for this ring, without the cited general theorem\\
+Lemma~\ref{lem:split} &
+\lean{PaperIntegral.integral_split}, \lean{PaperIntegral.integral_rank}, \lean{interpolationGluing}, \lean{interpolationSaturation} &
+(2) is stated for $B$, not for each $B_n$\\
+Proposition~\ref{prop:structure} &
+\lean{PaperFreeBasis.interpolationPaperBasis}, \lean{PaperPresentation.sixVariablePresentation}, \lean{PaperLiteralStructure.large_algebraicIndependent} &
+(3), (4), and the relations in (1); see the text after the table\\
+Remark~\ref{rem:geometry} &
+\lean{PaperNinePointGeometry.generic_piece_iff_nine_point_powers} &
+characteristic different from three\\
+Proposition~\ref{rem:special-fibre} &
+\lean{PaperSpecialFiber.gradedQuotientEquiv}, \lean{PaperSpecialFiber.stronglyFRegular_specialGraded}, \lean{PaperSpecialFiber.closedSpecialFiber_jump} &
+see the text after the table\\
+Lemma~\ref{lem:delta}, Proposition~\ref{prop:criterion} &
+\lean{PaperReduction.delta_power_witness_localization}, \lean{PaperReduction.weaklyFRegular_of_graded_approximations} &
+for Lemma~\ref{lem:delta}, only (2)\\
+Propositions~\ref{prop:system}, \ref{prop:PH} &
+\lean{PaperInterpolation.unique_solution}, \lean{PaperInterpolation.homogeneous_polynomial} & \\
+Proposition~\ref{prop:map} &
+\lean{PaperPrecision.graded_approximation_of_feasible_cut} & \\
+Theorem~\ref{thm:generic} &
+\lean{PaperAudit.interpolation_generic_containments} &
+both inclusions, for the whole positive-degree ideal of $\BK$, and $\delta X^{2q}\in I^{[q]}\BK$; $X^2\in(IE)^*$ is in the row of Theorem~\ref{thm:closure}\\
+Corollary~\ref{cor:not-strong} &
+\lean{interpolationClosedRing_failures} &
+the failure of purity; that $R$ is not strongly $F$-regular is in the combined statement\\
+Theorem~\ref{thm:closure} &
+\lean{PaperEdge.interpolation_generic_algebra_exact}, \lean{PaperEdge.interpolation_away_exact}, \lean{PaperEdge.interpolation_stalk_exact} &
+the equalities; $(IE)^*\ne IE$ is in the combined statement for $R[1/t]$ and $R_\pp$, and in no named declaration for $\BK$\\
+Proposition~\ref{prop:denominator} &
+\lean{PaperPrecision.affineLeast_vertex}, \lean{PaperPrecision.affineLeast_liminf} &
+both assertions\\
+Proposition~\ref{prop:p-compatible} &
+\lean{PaperMain.closed_vertex_cartier} & \\
+Section~\ref{subsec:epstein}, Corollary~\ref{cor:sheaf} &
+\lean{PaperEpstein.interpolation_principal_open_not_weak}, \lean{PaperEpstein.interpolation_epstein_ideal_subsheaf_not_quasiCoherent}, \lean{PaperEpstein.interpolation_away_defect_line} &
+see the text after the table\\
+Lemma~\ref{lem:exact-traces} &
+\lean{PaperTests.interpolationClosedRing_exact_traceSections}, \lean{PaperMain.closed_vertex_frobenius_splits} &
+the maps $\psi_j$; the second sentence is not stated; the second declaration is the splitting of Frobenius ($j=0$)\\
+Theorem~\ref{thm:tests} &
+\lean{PaperTests.closedRing_big_test_exact}, \lean{PaperTests.closedRing_finitisticTestIdeal_eq_top}, \lean{PaperTests.parameterLocalization_big_test_exact}, \lean{PaperTests.parameterLocalization_finitistic_test_exact}, \lean{PaperTests.lineStalk_big_test_exact}, \lean{PaperTests.lineStalk_finitistic_test_exact} &
+the equalities; the strict inclusions and $E=\tau_{\mathrm{fg}}(R)E$ are not among these statements\\
+Proposition~\ref{prop:anticanonical} &
+\lean{PaperAnti.closed_anti_puncture}, \lean{PaperAnti.closed_not_QGorenstein} &
+for an explicit ideal; see the text after the table\\
+Corollary~\ref{cor:signature} &
+\lean{PaperTests.closedRing_frobeniusQuotient_exact}, \lean{PaperFree.closedVertex_signature_corollary} & \\
+Corollary~\ref{cor:test-exponent} &
+\lean{PaperTests.fiberIdeal_testExponent_iff}, \lean{PaperTests.uniform_testExponent_iff} & \\
+Corollary~\ref{cor:splinter} &
+\lean{PaperSplinter.closed_splinter}, \lean{PaperSplinter.three_dimensional_splinter} & \\
+Lemma~\ref{lem:complete} &
+\lean{completedVertex_counterexample}, \lean{completedVertex_complete}, \lean{PaperFree.completedVertex_normal}, \lean{PaperQuotientIso.completedVertex_cubic}, \lean{completedVertex_dimension}, \lean{PaperCM.completed_parameter_certificate}, \lean{completedVertex_regularObstruction} &
+Cohen--Macaulayness as a regular sequence of length four\\
+Corollary~\ref{cor:pt} &
+\lean{PaperFree.completedVertex_real_signature}, \lean{PaperFree.completedVertex_hk_limit}, \lean{PaperFree.completedVertex_hk_gap}, \lean{PaperFree.completedVertex_real_PT73}, \lean{PaperFree.completedVertex_no_PT_pair} &
+the last two declarations concern \cite[Questions 7.2 and 7.3]{PT}: a strict inequality for all large $e$, and the negation of both\\
+Theorem~\ref{thm:lc} &
+\lean{PaperPrecision.vertex_hatIndex_liminf} & \\
+Proposition~\ref{prop:artin} &
+\lean{PaperArtin.completedVertex_artinian_obstruction} & \\
+Theorem~\ref{thm:koszul}, Corollary~\ref{cor:kernel-rate} &
+\lean{PaperDual.vertex_series_kernels}, \lean{PaperPrecision.vertex_kernel_liminf} &
+every ideal isomorphic to $\Hom_{\mathcal O}(T,\mathcal O)$ and every system of parameters; see the text after the table\\
+Lemma~\ref{lem:affine} &
+\lean{PaperAffine.affine_all_powers} & \\
+Theorem~\ref{thm:locus} &
+\lean{WeakLocus.affineQ6} &
+existential; see the text after the table\\
+Theorem~\ref{thm:plus} &
+\lean{PaperAffine.brenner83} &
+existential; see the text after the table\\
+\end{longtable}}
+
+The following printed results have no row in Table~\ref{tab:lean}: Lemma~\ref{lem:monic}; Corollary~\ref{cor:properties}(1) and~(2); Lemmas~\ref{lem:weights} and~\ref{lem:rows}; Corollary~\ref{cor:disjoint}; Lemmas~\ref{lem:divisibility}, \ref{lem:frobenius-power}, \ref{lem:restriction}, \ref{lem:edge}, \ref{lem:descent}, \ref{lem:last}, and~\ref{lem:regular-away}.
+The formalization contains statements on some of the same subjects: the verification report mentions tests by coefficients and by normal monomials, the locality of $B/I$, the identification of a localization of $B$ with the subalgebra generated by three of the generators and their inverses, bounds for rows and weights, dimensions on the sides of the triangle, and the descent on the generic fiber.
+This appendix does not assert that these statements are the printed ones.
+Theorems~\ref{thm:tests-intro}, \ref{thm:complete-intro}, and~\ref{thm:affine-intro} restate results of Sections~\ref{sec:tests}--\ref{sec:affine} and have no separate declarations.
+The definitions, the remarks other than Remark~\ref{rem:geometry}, Example~\ref{ex:rows}, and the assertions made in running text have no row, except where a row names them.
+
+The three declarations in the row of Proposition~\ref{rem:special-fibre} are an isomorphism of $B/tB$ with the algebra defined by the formulas of Definition~\ref{def:ring} with $t$ replaced by $0$ over $\Fp$, the strong $F$-regularity of that algebra, and the statement that $R/tR$ is strongly $F$-regular while $R$ is not.
+The description of this algebra by the monomial inequalities of the proposition is a further declaration, \texttt{PaperSpecialFiber.mem\_zero\_iff\_support}.
+In the row of Proposition~\ref{prop:denominator}, the exponent \texttt{affineLeast} is defined as the least exponent for $I^{[q]}B$; the first declaration states that it is also the least exponent for $I^{[q]}R$, and the second states the lower limit.
+
+In the row of Lemma~\ref{lem:split}, the third declaration is assertion~(1), and the fourth states that the elements of $B$ that lie in $t^MS$ form the ideal $t^MB$; assertion~(2) for each $B_n$ follows by taking homogeneous components.
+In the row of Proposition~\ref{prop:structure}, the first two declarations are definitions, a basis of $B$ over $A[X,Y,Z]$ indexed by seven elements and an isomorphism of $B$ with the quotient of a polynomial ring in six variables by the four relations \eqref{eq:quadratic} and~\eqref{eq:cubic}; lemmas that are not in the table, stated for the maps from which these definitions are built, give the basis vectors as the elements of $\mathcal E$, the images $a,b,c,X,Y,Z$ of the variables, and the kernel, and the membership in $B_1$ in~(1) and the bases of the modules $B_n$ in~(2) are not stated by the declarations of this row.
+In the row of Section~\ref{subsec:epstein} and Corollary~\ref{cor:sheaf}, the first two declarations are definitions whose statements are the inferred types of their bodies, namely that $R[1/t]$ is not weakly $F$-regular and that no quasi-coherent ideal sheaf on $\operatorname{Spec}R$, in the sense of the structure \texttt{IdealSheafData} of mathlib, has on every affine open subset the sections of the tight closure subsheaf of $\widetilde{IR}$ formalized there; semi $F$-regularity itself does not occur in these declarations.
+The third declaration of that row computes the quotient for ideals of $R[1/t]$, not for sections of sheaves, and the equality $\mathcal J(\operatorname{Spec}R)=IR$ appears as $(IR)^*=IR$ in the combined statement.
+
+In the row of Proposition~\ref{prop:anticanonical}, put $J=(a,b,c)R$.
+The first declaration states that the algebra $\bigoplus_{n\ge0}(a^n:J^n)$, localized at a specified prime of height three other than $\mm R$, is not Noetherian, and the second states that $(J^n)^{**}$ is not isomorphic to $R$ for $n\ge1$.
+The further declarations \texttt{PaperAnti.closed\_canonical}, \texttt{PaperAnti.closed\_anti\_ideal}, \texttt{PaperAnti.closed\_inverse\_power}, and \texttt{PaperAnti.closed\_inverse\_ring\_mem}, which are not in the table, state that $J$ is isomorphic to $\Hom_{A_0}(R,A_0)$ for a four-dimensional regular local ring $A_0$ over which $R$ is free of rank seven, that $(a):J$ is isomorphic to the dual of $J$, and that $(a^n:J^n)=(a^n:(a^n:\mathfrak h^n))$ for $\mathfrak h=(a):J$ and every $n$; the last of the four restates this equality for the graded algebra with these components.
+With the standard identification of $\Hom_{A_0}(R,A_0)$ with the canonical module of $R$ and the standard description of the $n$th symbolic power of $\mathfrak h$ as $(a^n:(a^n:\mathfrak h^n))$, this makes $J$ a canonical ideal, $\mathfrak h$ an anticanonical ideal, and the algebra above its symbolic Rees algebra; this description of a canonical ideal is not printed in this paper, the normality of $R$ is not part of these declarations, and no declaration of the row states that $R_{\mathfrak q}$ is not $\mathbb Q$-Gorenstein or that $R$ is not $\mathbb Q$-Gorenstein on the punctured spectrum.
+
+In the row of Theorem~\ref{thm:koszul} and Corollary~\ref{cor:kernel-rate}, $\mathcal O=\Fp[[t,X,Y,Z]]$ as in Section~\ref{subsec:koszul}; the identification of $\Hom_{\mathcal O}(T,\mathcal O)$ with $\omega_T$ is the cited duality and is not formalized, and the first declaration states Corollary~\ref{cor:kernel-rate} and Theorem~\ref{thm:koszul}, the latter with every sufficiently large $e$ in place of some $e$.
+The second declaration is a conditional form of Corollary~\ref{cor:kernel-rate}: it concerns every nonzero ideal $\mathfrak c$ in place of $\omega$ and assumes that an injective module is presented as the direct limit of the corresponding quotients $\mathfrak c/Q_i\mathfrak c$.
+
+The declaration in the row of Theorem~\ref{thm:locus} is existential: for every perfect field $k$ of characteristic $p$, some domain of finite type over $k$ has a non-open weakly $F$-regular locus, also among closed points; the ring $C$ and the description of the locus on $V(P_C)$ are not part of the statement.
+The declaration in the row of Theorem~\ref{thm:plus} is existential: some domain of finite type over $\Fp$, an element $t$, an ideal, and an element have the properties of the theorem, with plus closure taken by module-finite extensions; the ring $C$, the ideal $I_C$, and $X^2$ are not named.
+
+Except in the rows of Theorems~\ref{thm:locus} and~\ref{thm:plus}, the declarations of Table~\ref{tab:lean} are statements about the explicit rings, about the same construction over a more general coefficient ring in place of $A$, or about an arbitrary localization of $B$ that is a domain, and the general statements specialize to the explicit rings.
+Over a more general coefficient ring are stated the declarations in the rows of Lemma~\ref{lem:split}, Proposition~\ref{prop:structure}, and Propositions~\ref{prop:system} and~\ref{prop:PH}, except the third declaration in the row of Proposition~\ref{prop:structure}, and the declaration \texttt{PaperSpecialFiber.mem\_zero\_iff\_support} named above.
+The declaration in the row of Lemma~\ref{lem:affine} is stated for every field $k$ of characteristic $p$, perfect or not.
+This coefficient ring is a local ring with $t$ in its maximal ideal; for the first two declarations in the row of Proposition~\ref{prop:structure} it is moreover a Noetherian domain and $t\ne0$; for \texttt{interpolationSaturation} it is any ring in which $t$ is a nonzerodivisor; and for \texttt{PaperSpecialFiber.mem\_zero\_iff\_support} it is any ring.
+The declaration about localizations of $B$ is the first one in the row of Lemma~\ref{lem:delta}.
+The arguments of the formalization sometimes differ from the written proofs.
+For instance, the formalization gives a constructive decomposition of forms on the sides of the triangle in Section~\ref{sec:generic}, and it proves the assertions of Proposition~\ref{prop:anticanonical} named in the table directly instead of invoking the cited theorem.
+The table does not classify its rows by the relation between the Lean statement and the printed statement beyond the remarks in its third column and the text after it.
+
+The correspondence in Table~\ref{tab:lean} was established for the statements as printed in the version of this paper dated December~14, 2026, and the verification report covers that version.
+The Lean sources have not changed since.
+The present version differs from that version in the following respects.
+Proposition~\ref{rem:special-fibre} was a remark, and the assertions of Proposition~\ref{prop:anticanonical} were made in running text.
+The first assertion of Proposition~\ref{prop:denominator} and the last sentence of Theorem~\ref{thm:one-element} were made in running text.
+The statement of Proposition~\ref{prop:anticanonical} has been extended by the assertion that $R_{\mathfrak q}$ is not $\mathbb Q$-Gorenstein at every prime $\mathfrak q$ where the anticanonical algebra is not Noetherian.
+The other statements have been regrouped, renumbered, and reworded.
+For the present version, every row of Table~\ref{tab:lean} was compared with the statements of the Lean declarations as they stand in the sources, and the remarks in the table and the text after it record the result; the proofs were not run again for this version.
 
 \paragraph{Scope and procedure.}
-The 250 modules in the fixed source snapshot and the additional audit module
-\texttt{FRegPaperAuditFull} were compiled with warnings treated as errors.
-The official \texttt{leanchecker} ran in a separate process for each module.
+The verified source snapshot consists of 250 modules: 169 modules written for this paper, an earlier test module, and 80 earlier modules of the project.
+With the additional audit module \texttt{FRegPaperAuditFull} there are 251 targets.
+Each target was compiled with warnings treated as errors, into an output directory that was empty at the start, so that no previously compiled file of the project was used; this is the sense of ``fresh replay'' in the name of the verification report.
+Lean and mathlib themselves were not rebuilt.
+For each target the program \texttt{leanchecker}, the checker distributed with Lean, which replays the declarations of a compiled module against the modules it imports, ran in a separate process.
 All 251 processes exited successfully.
-The ledger \texttt{2026-12-14-f-regularity-kernel-ledger.tsv} records each target and exit status.
+The ledger \texttt{verification/2026-12-14-f-regularity-kernel-ledger.tsv} in the repository is a table with one row for each target; it records the source commit, the exit status of the checker, and checksums of the files.
 Replaying the checks requires rebuilding the project artifacts with the pinned dependencies and checking each target separately as in the verification report.
 
-The axiom audit was separate.
-Following dependencies from all 5,783 declarations in 246 modules and four specified earlier declarations yielded only
+The check by \texttt{leanchecker} does not determine which axioms a declaration uses.
+The axiom audit was separate; it was carried out by the module \texttt{FRegPaperAuditFull}.
+It covered all declarations of 246 of the 250 modules, namely the 169 modules written for this paper and 77 of the 80 earlier modules; these are 5,783 declarations, a count that includes declarations generated by the compiler.
+The four modules that were not audited as whole modules are the earlier test module and the three earlier modules \texttt{LCWeak1ad3}, \texttt{WeakFLocusHochster1ad3}, and \texttt{FExcellent}, which declare or use two statements from the literature as assumptions.
+These four modules were compiled and checked by \texttt{leanchecker} with the others.
+The audit covered in addition four declarations of earlier modules by name: \texttt{counterexample}, \texttt{singleElementCounterexample}, \texttt{affineStalkFailure}, and \texttt{WeakLocus.affineQ6}.
+Following dependencies from all audited declarations yielded only the axioms
 \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
-No dependency on \texttt{sorryAx} occurred.
+No dependency on \texttt{sorryAx} or on the two assumptions from the literature occurred.
 This restriction on axioms is asserted only for the audited declarations and their dependencies.
-It does not extend to every auxiliary declaration in earlier versions.
+Every declaration named in Table~\ref{tab:lean} belongs to the audited set: each lies in one of the 246 modules audited as a whole, except \texttt{WeakLocus.affineQ6}, which is one of the four audited by name.
 
-The formalization verifies mathematical statements corresponding to the text.
-Its arguments sometimes differ from the written proofs.
-For instance, it gives a constructive decomposition of forms on the sides and proves the assertion on the anticanonical algebra in Section~1.4 directly instead of invoking the cited theorem.
-The formal verification does not cover illustrative computations, interpretation of references, or questions of priority.
+The formal verification does not cover Example~\ref{ex:rows} and the other illustrative computations, the general theorems cited from the literature, the interpretation of the cited questions and conjectures, or questions of priority.

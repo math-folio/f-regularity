@@ -1,13 +1,22 @@
-\section{Construction of the ring \texorpdfstring{$R$}{R}}\label{sec:ring}
+\section{The graded ring \texorpdfstring{$B$}{B} and the local ring \texorpdfstring{$R$}{R}}\label{sec:ring}
 
-Throughout this section let $p$ be a prime and put
+We define $R$ as the localization at the vertex of a graded subalgebra $B$ of a polynomial ring in three variables over a discrete valuation ring.
+We compute a presentation of $B$ by six generators and four relations.
+From the presentation we read off the ring-theoretic properties of $R$ asserted in Theorem~\ref{thm:main}, the ideal $I$ and the prime $\pp$ of Theorem~\ref{thm:one-element}, and the quotient $R/IR$.
+The terms $F$-finite and strongly $F$-regular and the notation $\Fe$, which occur in Corollary~\ref{cor:properties} and Proposition~\ref{rem:special-fibre}, are defined at the beginning of Section~\ref{sec:reduction}.
+
+Throughout the paper $p$ is a prime and
 \[
  A=\Fp[t]_{(t)},\qquad K=\Fp(t),\qquad S=A[x,y,z],\qquad \SK=K[x,y,z],\qquad \Delta=xyz.
 \]
 We grade $S$ and $\SK$ by total degree in $x,y,z$, placing $A$ and $K$ in degree zero.
 Write $S_d$ and $(\SK)_d$ for their degree-$d$ components.
-We retain $D_\sigma$ and $J_\sigma$ from the introduction.
-Cyclic permutation sends $D_x\to D_y\to D_z$ and $J_x\to J_y\to J_z$.
+Put
+\[
+ D_x=y^3-tz^3,\quad D_y=z^3-tx^3,\quad D_z=x^3-ty^3,\qquad J_\sigma=(\sigma,D_\sigma)S\quad(\sigma\in\{x,y,z\}).
+\]
+We use $\sigma$ for any of $x,y,z$.
+Cyclic permutation means $x\to y\to z\to x$; it sends $D_x\to D_y\to D_z$ and $J_x\to J_y\to J_z$.
 
 \begin{definition}\label{def:ring}
 For $n\ge0$ put $B_n=J_x^n\cap J_y^n\cap J_z^n\cap S_{4n}$ and define
@@ -19,6 +28,18 @@ where $B_+=\bigoplus_{n\ge1}B_n$.
 
 Since $B_nB_m\subset B_{n+m}$, the ring $B$ is an $A$-subalgebra of $S$, graded with $B_n$ in degree $n$.
 The equalities $B/B_+=A$ and $B/\mm=\Fp$ show that $B_+$ is prime and $\mm$ is maximal.
+We call the point $\mm$ of $\operatorname{Spec}B$ the \term{vertex}; thus $R$ is the local ring of $B$ at the vertex.
+
+\begin{remark}\label{rem:geometry}
+The following geometric picture is not needed in the proofs.
+In characteristic different from $3$, the three roots of $\lambda^3=t$ over an algebraic closure of $K$ give three points on each side of the coordinate triangle $xyz=0$, of the respective forms
+$[0:\lambda:1]$, $[1:0:\lambda]$, and $[\lambda:1:0]$.
+The degree-$n$ component of $B[1/t]$ consists of the forms of degree $4n$ over $K$ that vanish to order at least $n$ at all nine points after base change to the algebraic closure; we omit the proof.
+The definition of $B$ was inspired by the preliminary draft \cite{AL}, whose Theorems~A and~B use the blowup of the projective plane at nine points of a plane cubic curve.
+We do not assume the conclusions of that draft.
+\end{remark}
+
+The first two lemmas describe $J_\sigma^n$ and $B_n$ as $A$-modules.
 
 \begin{lemma}\label{lem:monic}
 Let $n\ge0$ and write $f\in S$ as $f=\sum_\alpha x^\alpha f_\alpha$ with $f_\alpha\in A[y,z]$.
@@ -29,7 +50,7 @@ The analogous statements hold over $\SK$.
 
 \begin{proof}
 The elements $x^\alpha D_x^{n-\alpha}$ for $0\le\alpha\le n$ generate $J_x^n$.
-Write $f=\sum_{\alpha'<n}x^{\alpha'}D_x^{n-\alpha'}g_{\alpha'}+x^ng$ with $g_{\alpha'},g\in S$.
+If $f\in J_x^n$, write $f=\sum_{\alpha'<n}x^{\alpha'}D_x^{n-\alpha'}g_{\alpha'}+x^ng$ with $g_{\alpha'},g\in S$.
 For $\alpha<n$ the coefficient of $x^\alpha$ is a sum of multiples of $D_x^{n-\alpha'}$ with $\alpha'\le\alpha$, hence is divisible by $D_x^{n-\alpha}$.
 The converse is immediate.
 Since $D_x$ is monic of degree three in $y$, division by $D_x^{n-\alpha}$ gives a unique remainder of $y$-degree less than $3(n-\alpha)$.
@@ -130,7 +151,7 @@ proving \eqref{eq:cubic}.
  \binom{n+2}2+3\binom{n+1}2+3\binom n2=\frac{7n^2+3n+2}2=\rank_AB_n.
 \]
 By Lemma~\ref{lem:split}, $B_n/tB_n\to S_{4n}/tS_{4n}$ is injective.
-By Nakayama's lemma it therefore suffices to show that their images modulo $t$ are linearly independent over $\Fp$.
+By Nakayama's lemma it therefore suffices to show that the images of these products modulo $t$ are linearly independent over $\Fp$.
 Modulo $t$ we have
 \[
  X\equiv xz^3,\quad Y\equiv x^3y,\quad Z\equiv y^3z,\quad a=x^2yz,\quad b=xy^2z,\quad c=xyz^2,
@@ -138,7 +159,7 @@ Modulo $t$ we have
 so all the products become monomials.
 Assign to $x^\alpha y^\beta z^\gamma$ of degree $\alpha+\beta+\gamma=4n$ the integer $3\alpha+\beta-3n$.
 This function is additive under multiplication.
-Its values on $X,Z$ are zero, on $Y$ the value is $7$, and on $a,b,c$ the values are $4,2,1$, respectively.
+Its value is zero on $X$ and $Z$, it is $7$ on $Y$, and it is $4,2,1$ on $a,b,c$, respectively.
 Thus the residues modulo $7$ on $1,a,b,c,ab,bc,ca$ are $0,4,2,1,6,3,5$, all distinct.
 Distinct choices of $e$ therefore give distinct monomials.
 For fixed $e$, distinct triples $(i,j,l)$ also give distinct monomials, since the integer determinant of the exponent vectors $(1,0,3),(3,1,0),(0,3,1)$ of $xz^3,x^3y,y^3z$ is $28\ne0$.
@@ -185,7 +206,7 @@ The two lattices coincide, so all these Laurent monomials are Laurent monomials 
 The reverse inclusion follows from $a^{-1}=bc/\delta$ and its cyclic variants.
 
 (3) Since $B$ is a finitely generated $A$-algebra and a domain, $R$ is a Noetherian local domain essentially of finite type over $\Fp$.
-Rings of finite type over $\Fp$ and their localizations are $F$-finite and excellent (\cite[Tags 07QU and 07QW]{Stacks}, see also Kunz \cite[Theorem 2.5]{Kunz}).
+Rings of finite type over the perfect field $\Fp$ and their localizations are $F$-finite, and they are excellent (\cite[Tags 07QU and 07QW]{Stacks}; see also Kunz \cite[Theorem 2.5]{Kunz}).
 By Proposition~\ref{prop:structure}(4), $B$ is finite free over the regular ring $A[X,Y,Z]$, hence Cohen--Macaulay.
 The extension $A[X,Y,Z]\subset B$ is integral and flat.
 Going up and going down hold, and each prime of $B$ has the same height as its contraction to $A[X,Y,Z]$ by incomparability and going down.
@@ -195,19 +216,31 @@ Finally, $R$ is the quotient of the localization of $\Fp[t,a,b,c,X,Y,Z]$ at $(t,
 Thus the embedding dimension is $7$.
 \end{proof}
 
-\begin{remark}\label{rem:special-fibre}
-The following observation is independent of the proof.
-By Lemma~\ref{lem:split} and the calculation modulo $t$, the ring $B/tB$ is isomorphic to the subring $D$ of $\Fp[x,y,z]$ spanned by the monomials $x^\alpha y^\beta z^\gamma$ satisfying
+The special fiber of $B$ over $A$ is a semigroup ring.
+The next proposition is not used in the proofs of Theorems~\ref{thm:main} and~\ref{thm:one-element}.
+It shows that $R/tR$ is strongly $F$-regular.
+The element $t$ is a nonzerodivisor of the domain $R$, and $R$ is not strongly $F$-regular by Theorem~\ref{thm:main}.
+Thus strong $F$-regularity does not deform from $R/tR$ to $R$.
+Singh \cite[Theorem 1.1]{Si} gives three-dimensional $\mathbb N$-graded rings $E$, finitely generated over a field of characteristic $p>2$, with an element $t$ such that $E/tE$ is $F$-regular and $E$ is not $F$-regular.
+
+\needspace{7\baselineskip}
+\begin{proposition}\label{rem:special-fibre}
+The ring $B/tB$ is isomorphic to the subring $D$ of $\Fp[x,y,z]$ spanned by the monomials $x^\alpha y^\beta z^\gamma$ satisfying
 \[
  \alpha+\beta+\gamma=4n,\qquad 3\alpha+\beta\ge3n,\quad 3\beta+\gamma\ge3n,\quad 3\gamma+\alpha\ge3n\qquad(n\ge0).
 \]
-This is a normal affine semigroup ring obtained by intersecting a rational polyhedral cone with a lattice.
+The rings $B/tB$ and $R/tR$ are strongly $F$-regular.
+\end{proposition}
+
+\begin{proof}
+The isomorphism follows from Lemma~\ref{lem:split} and the calculation modulo $t$ in its proof.
+The ring $D$ is a normal affine semigroup ring, obtained by intersecting a rational polyhedral cone with a lattice; see \cite{Ho72,HH89} for the general theory.
 We give a direct proof of strong $F$-regularity.
 
-For $0\ne f\in D$, choose a monomial with nonzero coefficient in $f$, exponent vector $a=(a_1,a_2,a_3)$, and total degree $|a|=4n$.
+For $0\ne f\in D$, choose a monomial that occurs in $f$ with nonzero coefficient, and let $a=(a_1,a_2,a_3)$ be its exponent vector and $|a|=4n$ its total degree.
 Take $q=p^e$ larger than $3|a|$ and larger than every exponent of each variable in $f$.
 In an element of $\Fe D$, first retain only the terms of total degree congruent to $4n$ modulo $4q$.
-Next apply the Frobenius basis projection that transfers the coefficient at exponent $qb+a$ to exponent $b$ and kills all other terms.
+Next apply the Frobenius basis projection that transfers the coefficient at exponent $qb+a$ to exponent $b$ and sends all other terms to zero.
 Since monomials in $D$ have total degree divisible by four, the first step commutes with multiplication by $q$th powers from $D$.
 The composite is $D$-linear.
 
@@ -221,14 +254,25 @@ Thus the image lies in $D$.
 Only the chosen term of $f$ survives the projection.
 Scaling by the inverse of its coefficient sends $\Fe f$ to $1$.
 Hence $B/tB$ is strongly $F$-regular.
-Its localization $R/tR$ at the vertex is strongly $F$-regular as well, although $R$ itself is not.
-See \cite{Ho72,HH89} for the general theory of semigroup rings and \cite{Si} for failure of deformation of $F$-regularity.
-\end{remark}
+Strong $F$-regularity passes to localizations, so the localization $R/tR$ of $B/tB$ at the vertex is strongly $F$-regular as well.
+\end{proof}
 
 \section{A criterion for weak \texorpdfstring{$F$}{F}-regularity}\label{sec:reduction}
 
-In this section $E$ is a Noetherian domain of characteristic $p$ and $q=p^e$.
-We use $\Fe E$ as in the introduction and call $E$ \term{$F$-finite} if $\Fe E$ is a finitely generated $E$-module for some $e\ge1$.
+This section reduces the weak $F$-regularity of $R$ to the existence, for every $\ell$ and $M$ and for arbitrarily large $q=p^e$, of $B$-linear maps $\Fe B\to B/t^MB$ that send $\Fe\delta^\ell$ to $1$ (Proposition~\ref{prop:criterion}).
+Sections~\ref{sec:interpolation} and~\ref{sec:frobenius} construct these maps.
+
+We first fix the definitions.
+Let $E$ be a Noetherian domain of characteristic $p$, and write $q=p^e$ throughout.
+For an ideal $\ia\subset E$, the \term{Frobenius power} is $\ia^{[q]}=(f^q:f\in\ia)$.
+Following Hochster and Huneke \cite{HH90}, an element $w\in E$ belongs to the \term{tight closure} $\ia^*$ of $\ia$ if some $0\ne d\in E$ satisfies $dw^q\in\ia^{[q]}$ for all sufficiently large $q$.
+The ring $E$ is \term{weakly $F$-regular} if $\ia^*=\ia$ for every ideal $\ia$, and \term{$F$-regular} if all its localizations are weakly $F$-regular.
+
+Write $\Fe E$ for the additive group of $E$ with $E$-action $r\cdot\Fe h=\Fe(r^qh)$, and call $E$ \term{$F$-finite} if $\Fe E$ is a finitely generated $E$-module for some $e\ge1$.
+The ring $E$ is \term{strongly $F$-regular} if for every $0\ne d\in E$ there exists $e\ge1$ such that the $E$-linear map $E\to\Fe E$, $1\mapsto\Fe d$, is pure, that is, remains injective after tensoring with every $E$-module \cite[\S1]{AHP}.
+If $E$ is $F$-finite, the cokernel of this map is finitely presented, so purity is equivalent to the existence of an $E$-linear map $\Fe E\to E$ sending $\Fe d$ to $1$.
+Strong $F$-regularity passes to localizations and implies weak $F$-regularity.
+
 We will use the following facts without further mention.
 \begin{enumerate}
 \item An $E$-linear map $\psi\colon\Fe E\to E'$ satisfies $\psi\bigl(\Fe(f^qh)\bigr)=f\,\psi(\Fe h)$ for $f,h\in E$.
@@ -238,29 +282,35 @@ Hence $\psi\bigl(\Fe(\ia^{[q]})\bigr)\subset\ia E'$.
 \end{enumerate}
 
 \begin{lemma}\label{lem:delta}
-Let $E$ be a localization of $B$, let $\ia\subset E$ be an ideal, and let $w\in\ia^*$.
+Let $E$ be a localization of $B$.
+\begin{enumerate}
+\item For every $0\ne d_0\in E$ there exist $e'\ge1$, $\ell\ge1$, and an $E$-linear map $\psi\colon F^{e'}_*E\to E$ with $\psi(F^{e'}_*d_0)=\delta^\ell$.
+\item Let $\ia\subset E$ be an ideal and let $w\in\ia^*$.
 There exist $\ell\ge1$ and $q_0$ such that $\delta^\ell w^q\in\ia^{[q]}$ for every $q\ge q_0$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Choose $0\ne c_0\in E$ and $q_0$ with $c_0w^q\in\ia^{[q]}$ for $q\ge q_0$.
-By Corollary~\ref{cor:properties}(2), $B[1/\delta]$ is a localization of the polynomial ring $P=\Fp[t,a,b,c]$, so $E[1/\delta]=W^{-1}P$ for some $W$.
-Write $c_0=f/s$ with $0\ne f\in P$ and $s\in W$.
+(1) By Corollary~\ref{cor:properties}(2), $B[1/\delta]$ is a localization of the polynomial ring $P=\Fp[t,a,b,c]$, so $E[1/\delta]=W^{-1}P$ for some multiplicative set $W\subset P$.
+Write $d_0=f/s$ with $0\ne f\in P$ and $s\in W$.
 Choose $q'=p^{e'}$ larger than every exponent of each variable in $f$.
 Since $\Fp$ is perfect, $F^{e'}_*P$ is free over $P$ with basis $F^{e'}_*\nu$ for monomials $\nu$ in which each exponent is less than $q'$.
 Choose a monomial $\nu_0$ occurring in $f$ with coefficient $\kappa_0\ne0$.
 Let $\pi\colon F^{e'}_*P\to P$ extract the coefficient of $F^{e'}_*\nu_0$ and divide it by $\kappa_0$.
 Then $\pi(F^{e'}_*f)=1$.
 Localize $\pi$ and set $\psi_0(F^{e'}_*h)=\pi(F^{e'}_*(sh))$.
-The resulting linear map $\psi_0\colon F^{e'}_*E[1/\delta]\to E[1/\delta]$ satisfies $\psi_0(F^{e'}_*c_0)=1$.
+The resulting linear map $\psi_0\colon F^{e'}_*E[1/\delta]\to E[1/\delta]$ satisfies $\psi_0(F^{e'}_*d_0)=1$.
 
 Since $E$ is $F$-finite, $F^{e'}_*E$ is finitely presented, and
 \[
  \Hom_{E[1/\delta]}\bigl(F^{e'}_*E[1/\delta],E[1/\delta]\bigr)=\Hom_E(F^{e'}_*E,E)[1/\delta].
 \]
 Thus for some $\ell\ge1$ and $\psi\in\Hom_E(F^{e'}_*E,E)$ we have $\psi=\delta^\ell\psi_0$ after localization.
-For $q\ge q_0$ apply $\psi$ to $c_0w^{q'q}\in\ia^{[q'q]}$.
-The left side gives $\psi\bigl(F^{e'}_*(c_0(w^q)^{q'})\bigr)=w^q\delta^\ell$, and the right side maps into $\ia^{[q]}$.
+Then $\psi(F^{e'}_*d_0)=\delta^\ell$ in $E[1/\delta]$, hence in the domain $E$.
+
+(2) Choose $0\ne d_0\in E$ and $q_0$ with $d_0w^q\in\ia^{[q]}$ for $q\ge q_0$, and take $e'$, $\ell$, and $\psi$ as in (1), with $q'=p^{e'}$.
+For $q\ge q_0$ apply $\psi$ to $d_0w^{q'q}\in\ia^{[q'q]}$.
+The left side gives $\psi\bigl(F^{e'}_*(d_0(w^q)^{q'})\bigr)=w^q\delta^\ell$, and the right side maps into $\ia^{[q]}$.
 \end{proof}
 
 \begin{proposition}\label{prop:criterion}
@@ -270,7 +320,7 @@ Then $R$ is weakly $F$-regular.
 
 \begin{proof}
 Let $\ia\subset R$ be an ideal and $w\in\ia^*$.
-Choose $\ell$ and $q_0$ as in Lemma~\ref{lem:delta}.
+Choose $\ell$ and $q_0$ as in Lemma~\ref{lem:delta}(2).
 Fix any $M\ge1$ and choose $q\ge q_0$ and $\Phi$ as in the hypothesis.
 Localizing $\Phi$ at $\mm$ gives an $R$-linear map $\Phi_\mm\colon\Fe R\to R/t^MR$ with $\Phi_\mm(\Fe\delta^\ell)=1$.
 Applying $\Phi_\mm$ to $\delta^\ell w^q\in\ia^{[q]}$ gives $w\in\ia+t^MR$.
@@ -279,6 +329,6 @@ Since $M$ is arbitrary and $t$ belongs to the maximal ideal of $R$, Krull's inte
 
 \begin{remark}
 Proposition~\ref{prop:criterion} allows $q$ to depend on $M$.
-Since $\delta\in\pp$, Proposition~\ref{prop:p-compatible} rules out an $R$-valued map sending $\Fe\delta^\ell$ to $1$ over $R$.
+By Proposition~\ref{prop:p-compatible}, no $R$-linear map $\Fe R\to R$ sends $\Fe\delta^\ell$ to $1$, because $\delta\in\pp$.
 In Section~\ref{sec:frobenius} we choose $q$ sufficiently large in terms of $M$ to ensure $Mq\le\Gamma_H$.
 \end{remark}
