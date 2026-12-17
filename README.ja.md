@@ -4,7 +4,7 @@
 
 **Claude Fable 5.2、ChatGPT-6 Pro、GPT-6.2 Astra、GPT-6.3 Astra、Tomoya Kobayashi** · 2026年12月14日 · 2026年12月17日改訂
 
-[英語版 PDF · v3](english/f-regularity-en.pdf) · [英語版 TeX](english/main.tex) · [日本語版 TeX · v3](japanese/v3/main.tex) · [日本語版 PDF · v2](japanese/f-regularity.pdf) · [Lean での主定理](formalization/FRegularity/FRegPaperMain.lean#L235)
+[英語版 PDF · v3](english/f-regularity-en.pdf) · [英語版 TeX](english/main.tex) · [日本語版 PDF · v3](japanese/v3/f-regularity-ja.pdf) · [日本語版 TeX · v3](japanese/v3/main.tex) · [Lean での主定理](formalization/FRegularity/FRegPaperMain.lean#L235)
 
 **弱 F 正則性は局所化で保たれるか。弱 F 正則なら強 F 正則か。**
 
@@ -16,7 +16,7 @@ Williams の定理によると、F 有限な環で反例があり得る[最小�
 
 **AI の利用について**　ChatGPT-6 Pro は[この対話](https://chatgpt.com/share/6b209aa3-e17c-83ec-9667-2e6fddfc0612)の中で定理 A の反例を発見しました。GPT-6.2 Astra と GPT-6.3 Astra が Lean 4 での証明の形式化と論文の執筆・改訂を担当しました。英語版の第3版では、Claude Fable 5.2 が構成を組み直しました。[第11節](english/ai-use.tex) に各著者の役割を、[付録 A](english/appendices.tex) に Lean で検証した範囲を記しています。専門家による査読はまだ受けていません。どの結果についても優先権は主張しません。先行する研究に同じ結果があれば、その功績は先行研究に帰属します。
 
-> 日本語版 TeX は12月17日改訂の英語第3版の和訳です。節番号と定理番号は英語第3版と一致します。12月15日の日本語第2版は [PDF](japanese/f-regularity.pdf) と [TeX](japanese/f-regularity.tex) で読めます。
+> 日本語第3版は12月17日改訂の英語第3版の和訳です。節番号と定理番号は英語第3版と一致します。12月15日の日本語第2版は [PDF](japanese/f-regularity.pdf) と [TeX](japanese/f-regularity.tex) で読めます。
 
 ## 一つの元を逆にすると何が変わるか
 
