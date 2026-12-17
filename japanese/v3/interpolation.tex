@@ -1,0 +1,418 @@
+\section{補間多項式}\label{sec:interpolation}
+
+命題~\ref{prop:criterion} が要求する写像は、$S$ 上の Frobenius トレースを多項式 $G$ でひねったものになる（第~\ref{sec:frobenius}~節）。
+そこでは、$G$ が $t$ を法として $\Delta^{q-1-4\ell}$ に合同であり、各 $\sigma$ に対して $J_\sigma^{q-1-3\ell}+t^{Mq}S$ に属することで十分である。
+冪 $\Delta^{q-1-4\ell}$ は $J_\sigma^{q-1-4\ell}$ には属するが $J_\sigma^{q-4\ell}$ には属さないため、指数が $\ell$ だけ不足する。
+本節では、$t$ を法として $\Delta^{3L}$ に合同であり、かつ $t$ の冪 $t^{\Gamma_H}$ を法として $J_\sigma^{3L+1}$ に属する多項式 $P_H$ を構成する。
+第~\ref{sec:frobenius}~節において、このような因子 $\ell$ 個と $\Delta$ の冪との積によってその不足分を補う。
+
+\subsection{補間問題}
+
+$j\ge0$ に対して第 $j$ 三角数を $T_j=j(j+1)/2$ と書く。目標は次の命題である。
+
+\begin{proposition}\label{prop:PH}
+$H\ge1$ を整数とし、$N=T_{H-1}$、$L=T_H$、$\Gamma_H=3\binom H3$ とおく。
+次を満たす $9L$ 次斉次多項式 $P_H\in S$ が存在する。
+\begin{equation}\label{eq:PH}
+ P_H\equiv\Delta^{3L}\pmod{tS},\qquad P_H\in J_\sigma^{3L+1}+t^{\Gamma_H}S\quad(\sigma=x,y,z).
+\end{equation}
+\end{proposition}
+
+$\Delta^{3L}$ は各 $J_\sigma^{3L}$ に属するが、$x^{3L}$ の係数 $(yz)^{3L}$ は $D_x$ で割り切れないため（補題~\ref{lem:monic}）、$J_x^{3L+1}$ には属さない。
+$\Delta^{3L}$ に $t$ の倍元を加えることで、この不足を $t^{\Gamma_H}$ を法として補正する。
+得られる多項式が $P_H$ である。
+$L$ は $H$ に関して $2$ 次的に、$\Gamma_H$ は $3$ 次的に増大するため、第~\ref{sec:frobenius}~節での $H$ の選び方により、固定された $\ell$ と $M$ および十分大きいすべての $q$ に対して $\Gamma_H\ge Mq$ が成り立つ。
+
+$i+j+l=0$ を満たす整数 $i,j,l$ に対する単項式
+\[
+ x^{3L+3i}y^{3L+3j}z^{3L+3l}=\Delta^{3L}\cdot x^{3i}y^{3j}z^{3l}
+\]
+の $A$-線形結合として $P_H$ を求める。
+補題~\ref{lem:monic} により、$J_x^{3L+1}$ に属することは、$x$ の固定された各指数 $3L+3i$ に対して、すなわち格子の各行に対して、指定された $D_x$ の冪で割り切れることに帰着される。
+
+明示的には、$P_H$ は
+\[
+ P_H=\sum_{\lambda=(i,j,l)\in\Lambda\cup\{O\}}t^{w_\lambda}b_\lambda\,x^{3L+3i}y^{3L+3j}z^{3L+3l}
+\]
+の形をとる。ここで $O$ は原点で $w_O=0$ かつ $b_O=1$ であり、$\Lambda$ は格子点の有限集合、$w_\lambda\ge1$ は重みと呼ばれる整数、係数 $b_\lambda\in A$ はこれから定めるものである。
+$O$ の項は $\Delta^{3L}$ であり、他の項は $t$ で割り切れる。
+第~\ref{subsec:weights}~節では、重みを制御する行添字の関数を導入する。
+第~\ref{subsec:points}~節では、$0\le n\le N$ に対して $3$ 方向のそれぞれの第 $n$ 行から $3n+1$ 個の点を選び、それらの重みを割り当てる。
+第~\ref{subsec:system}~節では、これらの各行において $P_H$ の項の和が $D_\sigma^{3n+1}$ の倍元になることを表す線形方程式系によって $b_\lambda$ を決定する。
+第~\ref{subsec:proofPH}~節では命題~\ref{prop:PH} を証明する。すなわち、$n\le N$ の行は線形方程式系により $J_\sigma^{3L+1}$ に属し、$n>N$ の行ではすべての項が $t^{\Gamma_H}$ で割り切れる。
+
+\subsection{重み}\label{subsec:weights}
+
+$n\ge0$ に対して、$T_{\kappa-1}\le n<T_\kappa$ を満たす正の整数を $\kappa=\kappa(n)$ とし、$r=r(n)=n-T_{\kappa-1}$ とおく。このとき $0\le r<\kappa$ である。
+次のように定義する。
+\[
+ g(n)=3\binom\kappa3+\Bigl\lfloor\frac{3r(\kappa-1)}2\Bigr\rfloor,\qquad
+ \mu(n)=g(n)+2n,\qquad
+ \varphi(n)=g(n)+3n.
+\]
+第 $n$ 行で選ばれる点の重みは $\mu(n)-s$ となる。ここで $s$ はその行に沿った点の位置である。
+関数 $g$ は精度を測るものであり、$n>N$ である第 $n$ 行上の $P_H$ のすべての項は $t^{g(n)}$ で割り切れ、さらに $g(N)=\Gamma_H$ が成り立つ。
+関数 $\varphi$ は不等式 \eqref{eq:gamma-phi} を通じてのみ現れる。この不等式は、選ばれた点の重みと、その点を通る他の $2$ 方向の行上の重みとを比較するものである（補題~\ref{lem:rows}）。
+$0\le n\le10$ に対して次の値が得られる。
+\[
+\renewcommand{\arraystretch}{1.1}
+\begin{array}{c|ccccccccccc}
+ n&0&1&2&3&4&5&6&7&8&9&10\\ \hline
+ \kappa(n)&1&2&2&3&3&3&4&4&4&4&5\\
+ g(n)&0&0&1&3&6&9&12&16&21&25&30\\
+ \mu(n)&0&2&5&9&14&19&24&30&37&43&50\\
+ \varphi(n)&0&3&7&12&18&24&30&37&45&52&60
+\end{array}
+\]
+
+\begin{lemma}\label{lem:weights}
+関数 $g$ および $\varphi$ は次の性質をもつ。
+\begin{enumerate}
+\item 関数 $g$ は非減少であり、$g(T_{H-1})=\Gamma_H$ である。
+\item $n\ge0$ および $\kappa=\kappa(n)$ に対して次が成り立つ。
+\begin{equation}\label{eq:gamma-phi}
+ g(n+\kappa)\le\varphi(n)<g(n+\kappa+1).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) 固定された $\kappa$ に対して、関数 $g$ は $r$ に関して非減少である。
+$g$ の定義式に $r=\kappa$ を代入すると $3\binom\kappa3+3\binom\kappa2=3\binom{\kappa+1}3$ が得られ、これは次の区間における初期値 $g(T_\kappa)$ に一致する。
+したがって $g$ は至るところ非減少である。
+$T_{H-1}$ においては $\kappa(T_{H-1})=H$ かつ $r=0$ なので、$g(T_{H-1})=3\binom H3$ である。
+
+(2) $n=T_{\kappa-1}+r$ と書く。
+$r+1\le\kappa$ であるから、$n+\kappa=T_\kappa+r$ と $n+\kappa+1=T_\kappa+r+1$ はともに $\kappa(\cdot)=\kappa+1$ となる区間に属する。
+$3\binom{\kappa+1}3-3\binom\kappa3=3T_{\kappa-1}$ を用いて、(2) の $3$ つの式から $3\binom{\kappa+1}3$ を引くと、それぞれ次が得られる。
+\[
+ \Bigl\lfloor\frac{3r\kappa}2\Bigr\rfloor,\qquad
+ \Bigl\lfloor\frac{3r(\kappa-1)}2\Bigr\rfloor+3r=\Bigl\lfloor\frac{3r(\kappa+1)}2\Bigr\rfloor,\qquad
+ \Bigl\lfloor\frac{3(r+1)\kappa}2\Bigr\rfloor.
+\]
+最初の不等式は直ちに従う。
+床関数をとる前の段階で、最後の式は中央の式を $3(\kappa-r)/2\ge3/2>1$ だけ上回るので、厳密な不等式が示される。
+\end{proof}
+
+\subsection{格子の行と選ばれた点}\label{subsec:points}
+
+$\Pi=\{(i,j,l)\in\mathbb Z^3:i+j+l=0\}$ とする。$n\ge0$ に対して、
+\[
+ \{i=-n\},\qquad \{j=-n\},\qquad \{l=-n\}
+\]
+で与えられる $\Pi$ の部分集合を、それぞれ $x$ 方向、$y$ 方向、$z$ 方向の \term{第 $n$ 行} と呼ぶ。
+点の行に沿った \term{座標} とは、$x$ 方向では $j$、$y$ 方向では $l$、$z$ 方向では $i$ のことである。
+写像 $\tau(i,j,l)=(l,i,j)$ は $x$ 方向の第 $n$ 行を座標を保って $y$ 方向の第 $n$ 行に写し、同様に $y$ から $z$ へ、$z$ から $x$ へ写す。
+これは変数の巡回置換に対応する。
+
+\begin{definition}\label{def:points}
+$\Lambda_\sigma(n)$ を、$\sigma$ 方向の第 $n$ 行上の点のうち、その座標 $s$ が
+\[
+ -n-\kappa(n)\le s\le2n-\kappa(n)
+\]
+を満たすもの全体とする。
+$\lambda\in\Lambda_\sigma(n)$ の \term{重み} を $w_\lambda=\mu(n)-s$ と定義する。
+集合 $\Lambda_\sigma(n)$ は $3n+1$ 個の点をもつ。
+$H\ge1$ を固定し、
+\[
+ \Lambda=\bigcup_{\sigma\in\{x,y,z\}}\ \bigcup_{0\le n\le N}\Lambda_\sigma(n)
+\]
+とおく。
+原点を $O$ と書き、$w_O=0$ とおく。
+\end{definition}
+
+例えば、$\Lambda_x(0)=\{(0,-1,1)\}$ は重み $1$ の $1$ 点のみからなる。
+$\Lambda_x(1)$ の $4$ 点 $(-1,s,1-s)$（$s=-3,\dots,0$）の重みは、それぞれ $5,4,3,2$ である（図~\ref{fig:lattice}）。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.42]
+\foreach \i in {-6,...,6}{
+ \foreach \j in {-6,...,6}{
+  \pgfmathtruncatemacro{\l}{-\i-\j}
+  \ifnum\l<7 \ifnum\l>-7
+   \fill[black!22] ({0.866*(\l-\j)},{1.5*\i}) circle (1.5pt);
+  \fi\fi
+ }}
+\fill[black] (0,0) circle (3.2pt);
+\node[font=\scriptsize,anchor=south] at (0,0.15) {$0$};
+\foreach \i/\j/\l/\w in {0/-1/1/1, -1/-3/4/5, -1/-2/3/4, -1/-1/2/3, -1/0/1/2, -2/-4/6/9, -2/-3/5/8, -2/-2/4/7, -2/-1/3/6, -2/0/2/5, -2/1/1/4, -2/2/0/3}{
+ \fill[blue!70!black] ({0.866*(\l-\j)},{1.5*\i}) circle (3.2pt);
+ \node[font=\scriptsize,blue!70!black,anchor=north] at ({0.866*(\l-\j)},{1.5*\i-0.12}) {$\w$};}
+\foreach \i/\j/\l/\w in {1/0/-1/1, 4/-1/-3/5, 3/-1/-2/4, 2/-1/-1/3, 1/-1/0/2, 6/-2/-4/9, 5/-2/-3/8, 4/-2/-2/7, 3/-2/-1/6, 2/-2/0/5, 1/-2/1/4, 0/-2/2/3}{
+ \fill[red!75!black] ({0.866*(\l-\j)},{1.5*\i}) circle (3.2pt);
+ \node[font=\scriptsize,red!75!black,anchor=west] at ({0.866*(\l-\j)+0.12},{1.5*\i}) {$\w$};}
+\foreach \i/\j/\l/\w in {-1/1/0/1, -3/4/-1/5, -2/3/-1/4, -1/2/-1/3, 0/1/-1/2, -4/6/-2/9, -3/5/-2/8, -2/4/-2/7, -1/3/-2/6, 0/2/-2/5, 1/1/-2/4, 2/0/-2/3}{
+ \fill[green!45!black] ({0.866*(\l-\j)},{1.5*\i}) circle (3.2pt);
+ \node[font=\scriptsize,green!45!black,anchor=east] at ({0.866*(\l-\j)-0.12},{1.5*\i}) {$\w$};}
+\end{tikzpicture}
+\caption{$n=0,1,2$ に対する集合 $\Lambda_\sigma(n)$。点 $(i,j,l)$ を $\bigl(\tfrac{\sqrt3}2(l-j),\tfrac32i\bigr)$ にプロットしている。青、赤、緑はそれぞれ $x$、$y$、$z$ 方向に選ばれた点を表す。原点は黒である。数字は重みである。$x$ 方向の第 $n$ 行は原点から $n$ 段下の水平線である。}\label{fig:lattice}
+\end{figure}
+
+\begin{lemma}\label{lem:rows}
+$0\le n\le N$ とし、$\lambda\in\Lambda_x(n)$ の座標を $s$ とする。
+\begin{enumerate}
+\item $w_\lambda\ge g(n)+\kappa(n)\ge1$ であり、$\lambda$ の $3$ つの成分はすべて $-L$ 以上である。
+\item $m\ge0$ に対して、点 $\lambda$ が $y$ 方向の第 $m$ 行上にあるのは $s=-m$ のとき、かつそのときに限る。
+このとき $m\le n+\kappa(n)$ であり、その行における座標は $n+m$ であって、
+\[
+ w_\lambda+(n+m)-\mu(m)=\varphi(n)-g(m)\ge0
+\]
+が成り立つ。さらに、等号が成り立ち得るのは $m>n$ の場合に限る。
+\item $m\ge0$ に対して、点 $\lambda$ が $z$ 方向の第 $m$ 行上にあるのは $s=n+m$ のとき、かつそのときに限る。
+このとき、その行における座標は $-n$ であり、
+\[
+ w_\lambda+(-n)-\mu(m)=g(n)-\varphi(m)>0
+\]
+が成り立つ。
+\end{enumerate}
+$\tau$ を適用することで、$\Lambda_y(n)$ および $\Lambda_z(n)$ に対する対応する主張が得られる。
+特に、$\lambda\in\Lambda_\sigma(n)$ が異なる方向 $\sigma'$ の第 $m$ 行上にあり、そこでの座標が $s'$ であるならば、次が成り立つ。
+\begin{equation}\label{eq:row-comparison}
+ w_\lambda+s'-\mu(m)\ge0,\qquad\text{ただし等号が成り立つのは }m>n\text{ のときに限る}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$\lambda=(-n,s,n-s)$ である。
+
+(1) $s\le2n-\kappa(n)$ であるから、$w_\lambda=\mu(n)-s\ge g(n)+\kappa(n)$ を得る。
+また $n\le N$ より $\kappa(n)\le\kappa(N)=H$ となるので、$-n\ge-N>-L$、$s\ge-N-H=-L$、および $n-s\ge\kappa(n)-n\ge1-N>-L$ が成り立つ。
+
+(2) 最初の主張は $j=s$ から従う。
+$-m=s\ge-n-\kappa(n)$ であるから、$m\le n+\kappa(n)$ である。
+$y$ 方向の座標は $l=n-s=n+m$ である。
+計算すると $w_\lambda+n+m-\mu(m)=\mu(n)+n+2m-g(m)-2m=\varphi(n)-g(m)$ となる。
+補題~\ref{lem:weights} により、$g(m)\le g(n+\kappa(n))\le\varphi(n)$ である。
+$m\le n$ と仮定する。
+$n=0$ ならば、$\Lambda_x(0)$ における唯一の座標は $-1$ なので $m=1$ となり矛盾する。
+したがって $n\ge1$ であり、$\varphi(n)-g(m)\ge\varphi(n)-g(n)=3n>0$ となる。
+
+(3) 最初の主張は $l=n-s$ から従い、$z$ 方向の座標は $i=-n$ である。
+$n+m=s\le2n-\kappa(n)$ であるから、$m\le n-\kappa(n)$ を得る。
+$\kappa=\kappa(n)$、$r<\kappa$ として $n=T_{\kappa-1}+r$ と書く。
+このとき $m\le T_{\kappa-1}+r-\kappa<T_{\kappa-1}$ なので、$\kappa(m)\le\kappa-1$ かつ $m+\kappa(m)+1\le n$ である。
+補題~\ref{lem:weights} により、$\varphi(m)<g(m+\kappa(m)+1)\le g(n)$ である。
+最後に、$w_\lambda-n-\mu(m)=\mu(n)-2n-m-\mu(m)=g(n)-g(m)-3m=g(n)-\varphi(m)$ を得る。
+\end{proof}
+
+\begin{corollary}\label{cor:disjoint}
+$\sigma\in\{x,y,z\}$ および $0\le n\le N$ に対する集合 $\Lambda_\sigma(n)$ は互いに素であり、原点を含まない。
+\end{corollary}
+
+\begin{proof}
+同じ方向の異なる行は互いに素である。
+$\sigma\ne\sigma'$ として $\lambda\in\Lambda_\sigma(n)\cap\Lambda_{\sigma'}(m)$ と仮定し、この $2$ 方向における $\lambda$ の座標を $s,s'$ と書く。
+$\Lambda_{\sigma'}(m)$ における重みは $\mu(m)-s'$ であるから、\eqref{eq:row-comparison} より $\mu(n)-s\ge\mu(m)-s'$ を得る。
+役割を入れ替えることで逆向きの不等式も得られる。
+等号が成り立つとすると、\eqref{eq:row-comparison} により $m>n$ と $n>m$ の両方が導かれ、矛盾する。
+原点はすべての方向で第 $0$ 行上の座標 $0$ をもつのに対し、$\Lambda_\sigma(0)$ の点は座標 $-1$ をもつ。
+\end{proof}
+
+\subsection{線形方程式系}\label{subsec:system}
+
+$0\le n\le N$ に対し、$\sigma$ 方向の第 $n$ 行上にある $\lambda\in\Lambda\cup\{O\}$ のその行における座標を $s_\lambda$ と書き、
+\[
+ \epsilon_{\sigma,n}(\lambda)=w_\lambda+s_\lambda-\mu(n)
+\]
+とおく。
+この指数は $\lambda\in\Lambda_\sigma(n)$ のとき、および（$n=0$ のときの）$\lambda=O$ に対して $0$ である。
+残りのすべての点に対しては \eqref{eq:row-comparison} により非負である。
+また、補題~\ref{lem:rows}(1) により $L+s_\lambda\ge0$ である。
+$\lambda\in\Lambda$ に対する未知数 $b_\lambda\in A$ と $b_O=1$ について、方程式系
+\begin{equation}\label{eq:system}
+ \sum_{\lambda}\binom{L+s_\lambda}h\,t^{\epsilon_{\sigma,n}(\lambda)}\,b_\lambda=0
+ \qquad(\sigma\in\{x,y,z\},\ 0\le n\le N,\ 0\le h\le3n)
+\end{equation}
+を考える。
+和は $\sigma$ 方向の第 $n$ 行上にある $\lambda\in\Lambda\cup\{O\}$ すべてにわたる。
+原点は $n=0$ に対する $3$ つの方程式のみに値 $1$ として寄与する。
+後述の補題~\ref{lem:divisibility} により、固定された組 $(\sigma,n)$ に対する方程式は、$\sigma$ 方向の第 $n$ 行上の $P_H$ の項の和が $D_\sigma^{3n+1}$ の倍元になることを意味する。
+
+\begin{proposition}\label{prop:system}
+方程式系~\eqref{eq:system} は $A$ 上に一意な解 $(b_\lambda)_{\lambda\in\Lambda}$ をもつ。
+\end{proposition}
+
+\begin{proof}
+各組 $(\sigma,n)$ に対して、$\lambda\in\Lambda_\sigma(n)$ に対応する未知数 $b_\lambda$ は $3n+1$ 個あり、$0\le h\le3n$ で添字づけられた同数の方程式がある。
+系~\ref{cor:disjoint} により異なる組に対する未知数は相異なるため、係数行列は正方行列である。
+未知数と方程式を $n$ の昇順に並べる。
+$\lambda\in\Lambda_{\sigma'}(m)$ に対する未知数 $b_\lambda$ が $(\sigma,n)$ の方程式に現れ得るのは、$\lambda$ が $\sigma$ 方向の第 $n$ 行上にある場合に限る。
+$\sigma'=\sigma$ ならば $m=n$ である。
+そうでない場合、\eqref{eq:row-comparison} より係数が $t$ で割り切れるか、または $n>m$ である。
+したがって $t$ を法として、この行列は $n$ に関してブロック下三角行列であり、各対角ブロックは方向についての直和となる。
+
+$k_0=L-n-\kappa(n)\ge0$ とおく。
+$(\sigma,n)$ に対する対角ブロックの成分は $0\le h,k\le3n$ に対する $\binom{k_0+k}h$ である。
+Vandermonde の恒等式 $\binom{k_0+k}h=\sum_\rho\binom{k_0}{h-\rho}\binom k\rho$ により、この行列は成分 $\binom{k_0}{h-\rho}$ の下三角行列と成分 $\binom k\rho$ の上三角行列の積である。
+どちらも対角成分が $1$ であるから、行列式は $1$ である。
+したがって全体の行列式は $t$ を法として $1$ に合同であり、$A$ の単元である。
+\end{proof}
+
+\begin{example}\label{ex:rows}
+$H\ge2$ とする。
+$n\le1$ の部分を $t$ を法として解く。
+$x$ 方向の第 $0$ 行上では、連立系の係数に現れる $t$ の冪が $t^0$ となるのは、原点と重み $1$ の $\lambda_0=(0,-1,1)$ のみである。
+他のすべての係数は $t$ で割り切れる。
+$h=0$ に対する方程式は $1+b_{\lambda_0}\equiv0$ に帰着されるので、$b_{\lambda_0}\equiv-1$ である。
+$b_{\lambda_0}$ を $-1$ で置き換えると $2$ 項
+\[
+ x^{3L}\bigl(y^{3L}z^{3L}-t\,y^{3L-3}z^{3L+3}\bigr)=x^{3L}y^{3L-3}z^{3L}D_x
+\]
+が得られ、これらは合わせて $D_x$ で割り切れる。
+
+点 $\lambda_0$ は $y$ 方向の第 $1$ 行上で座標 $1$ をもち、$\epsilon_{y,1}(\lambda_0)=1+1-\mu(1)=0$ である。
+この行上で係数に現れる $t$ の冪が $t^0$ となるのは、$\lambda_0$ と $\Lambda_y(1)=\{(1-s,-1,s):-3\le s\le0\}$ の点のみであり、後者の重みは $s=0,-1,-2,-3$ の順に $2,3,4,5$ である。
+$t$ を法とする $4$ つの方程式を満たす剰余は、次の $D_y^4$ の倍元から読み取れる。
+\[
+\begin{aligned} &-t\,x^{3L}y^{3L-3}z^{3L-9}D_y^4\\ &\quad=-t\,x^{3L}y^{3L-3}z^{3L-9}\bigl(z^{12}-4tz^9x^3+6t^2z^6x^6-4t^3z^3x^9+t^4x^{12}\bigr).\end{aligned}
+\]
+この倍元において、$P_H$ の点 $\lambda_0$ に対応する単項式 $x^{3L}y^{3L-3}z^{3L+3}$ の係数は $-t$ である。$b_{\lambda_0}\equiv-1\pmod t$ なので、これは $t^2$ を法として $P_H$ における同じ単項式の係数 $t^{w_{\lambda_0}}b_{\lambda_0}=t\,b_{\lambda_0}$ と一致する。
+他の係数は $4t^2,-6t^3,4t^4,-t^5$ である。
+このブロックの行列式は $1$ なので解は一意であり、$s=0,-1,-2,-3$ に対してそれぞれ $b\equiv4,-6,4,-1\pmod t$ を得る。
+図~\ref{fig:lattice} では、$j=-1$ 上で係数に現れる $t$ の冪が $t^0$ となるのは、青い点 $\lambda_0$ と $4$ つの赤い点である。
+\end{example}
+
+\subsection{命題~\ref{prop:PH} の証明}\label{subsec:proofPH}
+
+\needspace{9\baselineskip}
+\begin{lemma}\label{lem:divisibility}
+$n\ge0$ とし、$L+s\ge0$ かつ $L+n-s\ge0$ を満たす有限個の整数 $s$ に対して $\gamma_s\in A$ が与えられているとする。
+すべての $0\le h\le3n$ に対して
+\[
+ \sum_s\binom{L+s}h\,t^{L+s-h}\,\gamma_s=0
+\]
+が成り立つと仮定する。ただし $h>L+s$ となる項は $0$ とみなす。このとき、$A[y,z]$ において $D_x^{3n+1}$ は $Q=\sum_s\gamma_s\,y^{3(L+s)}z^{3(L+n-s)}$ を割り切る。
+\end{lemma}
+
+\begin{proof}
+$1$ 変数 $\xi$ の多項式として $f(\xi)=\sum_s\gamma_s\xi^{L+s}\in A[\xi]$ とおく。
+$\xi=t+\nu$ を代入すると、$\nu^h$ の係数は仮定の和に等しい。
+よってある $f_1\in A[\xi]$ に対して $f(\xi)=(\xi-t)^{3n+1}f_1(\xi)$ となる。
+第 $2$ の変数 $\zeta$ を用いて $f$ を $2L+n$ 次斉次化し、$\xi=y^3$、$\zeta=z^3$ を代入すると $Q$ が得られるから、$Q$ は $(y^3-tz^3)^{3n+1}=D_x^{3n+1}$ で割り切れる。
+\end{proof}
+
+\begin{proof}[命題~\ref{prop:PH} の証明]
+命題~\ref{prop:system} の解 $(b_\lambda)$ を用いて、
+\[
+ P_H=\sum_{\lambda=(i,j,l)\in\Lambda\cup\{O\}}t^{w_\lambda}b_\lambda\,x^{3L+3i}y^{3L+3j}z^{3L+3l}
+\]
+とおく。
+補題~\ref{lem:rows}(1) によりすべての指数は非負であり、$P_H$ は $9L$ 次斉次多項式である。
+$\Lambda$ 上では $w_\lambda\ge1$ なので、$P_H\equiv\Delta^{3L}\pmod t$ が成り立つ。
+
+$P_H\in J_x^{3L+1}+t^{\Gamma_H}S$ を示すため、$Q_i\in A[y,z]$ として $P_H=\sum_ix^{3L+3i}Q_i$ と書く。
+$i\ge1$ の項は $x^{3L+3}$ で割り切れるため $J_x^{3L+1}$ に属する。
+
+$0\le n\le N$ で $i=-n$ とする。
+このとき $Q_{-n}$ は $x$ 方向の第 $n$ 行にわたる和である。
+$s=s_\lambda$ に対して $\gamma_s=t^{w_\lambda}b_\lambda$ とおくと、$Q_{-n}=\sum_s\gamma_sy^{3(L+s)}z^{3(L+n-s)}$ となる。
+$t^{w_\lambda+L+s_\lambda-h}=t^{L+\mu(n)-h}\,t^{\epsilon_{x,n}(\lambda)}$ であり、$L+\mu(n)-h\ge L+g(n)-n>0$ が成り立つ。
+したがって補題~\ref{lem:divisibility} の和は \eqref{eq:system} の左辺の $t^{L+\mu(n)-h}$ 倍となり、$0$ に等しい。
+その結果 $D_x^{3n+1}$ は $Q_{-n}$ を割り切り、$x^{3L-3n}Q_{-n}\in(x^{3L-3n}D_x^{3n+1})\subset J_x^{3L+1}$ となる。
+
+次に $N<n\le L$ で $i=-n$ とする。
+$x$ 方向の第 $n$ 行上で寄与する点 $\lambda$ は、原点でも $x$ 方向に選ばれた点でもない。
+それはある $m\le N$ に対して $\Lambda_y(m)$ または $\Lambda_z(m)$ に属する。
+方向を巡回置換し $n$ と $m$ の役割を入れ替えて $\lambda$ に補題~\ref{lem:rows} を適用すると、$x$ 方向の第 $n$ 行上での $\lambda$ の座標 $s'$ は $\lambda\in\Lambda_z(m)$ ならば $n+m$、$\lambda\in\Lambda_y(m)$ ならば $-m$ であり、いずれも $2n$ 以下である。
+同じ形の \eqref{eq:row-comparison} と補題~\ref{lem:weights} により、
+\[
+ w_\lambda\ge\mu(n)-s'\ge\mu(n)-2n=g(n)\ge g(N)=\Gamma_H
+\]
+を得る。
+したがって $Q_{-n}\in t^{\Gamma_H}A[y,z]$ である。$-L$ 未満の成分は存在しないので、$n>L$ の行は寄与しない。
+
+これにより $P_H\in J_x^{3L+1}+t^{\Gamma_H}S$ が示された。
+集合 $\Lambda$、重み、および \eqref{eq:system} は $\tau$ と変数の巡回置換のもとで不変である。
+したがって、$\sigma=y$ および $\sigma=z$ に対する \eqref{eq:system} の方程式と、巡回置換した補題~\ref{lem:rows} および補題~\ref{lem:divisibility} を用いた同じ議論が $y$ 方向および $z$ 方向の行にも適用され、$J_y$ と $J_z$ に関する主張が得られる。
+\end{proof}
+
+\section{\texorpdfstring{$t$}{t} の冪を法とする Frobenius 写像と弱 \texorpdfstring{$F$}{F} 正則性}\label{sec:frobenius}
+
+$S$ の Frobenius トレースを $P_H$ の冪と $\Delta$ の冪の積でひねることで、命題~\ref{prop:criterion} が要求する写像 $\Fe B\to B/t^MB$ を得て、$R$ が弱 $F$ 正則であることを導く（定理~\ref{thm:weak}）。
+
+$q=p^e$ とする。
+$\Fp$ は完全体であるから、$\Fe\Fp[t,x,y,z]$ はすべての指数が $q$ 未満の単項式 $\nu$ にわたる $\Fe\nu$ を基底とする自由加群である。
+$\Fp[t]\setminus(t)$ で局所化すると、自由 $S$-加群 $\Fe S$ に対しても同じ基底が得られる。
+$\Tr\colon\Fe S\to S$ を $\Fe\bigl((txyz)^{q-1}\bigr)$ の係数を取り出す $S$-線形写像とする。
+$D$ 次斉次元 $h\in S$ に対して、トレース $\Tr(\Fe h)$ は $(D-3(q-1))/q$ 次斉次であり、この数が非負整数でないならば $0$ である。
+実際、展開 $h=\sum_\nu s_\nu^q\nu$ の一意性により、各 $s_\nu^q\nu$ は $D$ 次斉次である。
+
+\begin{lemma}\label{lem:frobenius-power}
+$J$ が $2$ 元で生成される $S$ のイデアルであり、$n\ge0$ ならば、$J^{qn+q-1}\subset(J^n)^{[q]}$ である。
+\end{lemma}
+
+\begin{proof}
+$J=(f,g)$ と書く。
+イデアル $J^{qn+q-1}$ は $\alpha+\beta=qn+q-1$ を満たす $f^\alpha g^\beta$ で生成される。
+$0\le\alpha'',\beta''<q$ として $\alpha=q\alpha'+\alpha''$、$\beta=q\beta'+\beta''$ と書く。
+$\alpha''+\beta''\le2q-2$ なので $q(\alpha'+\beta')\ge qn-q+1$ を得て、したがって $\alpha'+\beta'\ge n$ である。
+よって $f^\alpha g^\beta\in(f^{\alpha'}g^{\beta'})^qS\subset(J^n)^{[q]}$ である。
+\end{proof}
+
+\begin{proposition}\label{prop:map}
+$\ell,H\ge1$ とし、$L=T_H$ とする。
+$q=p^e$ が $\ell(3L+4)\le q-1$ を満たし、$M\ge1$ が $Mq\le\Gamma_H$ を満たすとする。
+各 $0\le j<q$ に対して、次を満たす $B$-線形写像 $\Phi$ が存在する。
+\[
+ \Phi\colon\Fe B\longrightarrow B/t^MB,\qquad \Phi\bigl(\Fe(t^j\delta^\ell)\bigr)=1.
+\]
+\end{proposition}
+
+$j=0$ の場合から定理~\ref{thm:weak} が得られる。
+$j>0$ の場合は命題~\ref{prop:denominator} の証明でのみ用いる。
+
+\begin{proof}
+命題~\ref{prop:PH} の $P_H$ を用いて、
+\[
+ G=P_H^\ell\,\Delta^{q-1-\ell(3L+4)}
+\]
+とおく。
+このとき $G$ は $9L\ell+3(q-1-3L\ell-4\ell)=3(q-1)-12\ell$ 次斉次であり、$G\equiv\Delta^{q-1-4\ell}\pmod t$ を満たす。
+$\Delta\in J_\sigma$、$P_H^\ell\in J_\sigma^{\ell(3L+1)}+t^{\Gamma_H}S$、および $\Gamma_H\ge Mq$ であるから、
+\begin{equation}\label{eq:G}
+ G\in J_\sigma^{\ell(3L+1)+q-1-\ell(3L+4)}+t^{Mq}S=J_\sigma^{q-1-3\ell}+t^{Mq}S\qquad(\sigma=x,y,z)
+\end{equation}
+を得る。
+
+$3\ell<q$ であるから、$q$ を法として $3\ell$ に合同な非負の $B$ 次数はちょうど $n\ge0$ に対する $D=qn+3\ell$ である。
+$\Phi_0\colon\Fe B\to S/t^MS$ を、$h\in B_{qn+3\ell}$ に対して
+\begin{equation}\label{eq:Phi}
+ \Phi_0(\Fe h)=\Tr\bigl(\Fe(t^{q-1-j}Gh)\bigr)\bmod t^M
+\end{equation}
+で定義し、他のすべての次数の斉次元上では $0$ と定める。
+
+\emph{線形性。} $r\in B_m$ および $h\in B_D$ に対して、$r\cdot\Fe h=\Fe(r^qh)$ であり、$r^qh\in B_{qm+D}$ である。
+合同式 $D\equiv3\ell$ と $qm+D\equiv3\ell\pmod q$ は同値である。
+$\Tr$ の $S$-線形性により、$\Phi_0(\Fe(r^qh))=r\,\Phi_0(\Fe h)$ である。
+したがって $\Phi_0$ は $B$-線形である。
+
+\emph{像。} $h\in B_{qn+3\ell}$ とする。
+$t^{q-1-j}Gh$ の次数は $4qn+3(q-1)$ であるから、像 $\Phi_0(\Fe h)$ は $4n$ 次斉次である。
+$h\in J_\sigma^{qn+3\ell}$ と \eqref{eq:G} より $t^{q-1-j}Gh\in J_\sigma^{qn+q-1}+t^{Mq}S$ を得る。
+補題~\ref{lem:frobenius-power} により後者のイデアルは $(J_\sigma^n)^{[q]}+t^{Mq}S$ に含まれ、これは $\Tr$ によって $J_\sigma^n+t^MS$ に写される。
+したがって補題~\ref{lem:split}(1) により、像 $\Phi_0(\Fe h)$ は $B_n+t^MS_{4n}$ の元によって代表される。
+補題~\ref{lem:split}(2) より $(B+t^MS)/t^MS\cong B/t^MB$ であるから、$\Phi_0$ は $B/t^MB$ に値をとる。
+
+\emph{正規化。} $h=t^j\delta^\ell\in B_{3\ell}$ に対して $t^{q-1-j}Gh=t^{q-1}G\Delta^{4\ell}$ である。
+$G\Delta^{4\ell}\equiv\Delta^{q-1}\pmod t$ であるから、この積は $t^q$ を法として $(txyz)^{q-1}$ に合同である。
+$\Fe(t^qs)=t\cdot\Fe s$ なので、$A/t^MA$ の元 $\Phi_0(\Fe h)$ は $t$ を法として $1$ に合同であり、したがって単元 $\epsilon$ である。
+$\Phi=\epsilon^{-1}\Phi_0$ とおく。
+\end{proof}
+
+\begin{theorem}\label{thm:weak}
+環 $R$ は弱 $F$ 正則である。
+\end{theorem}
+
+\begin{proof}
+$\ell,M\ge1$ を固定する。
+十分大きい $q=p^e$ に対して、$\ell(3T_H+4)\le q-1$ を満たす最大の $H$ をとる。
+最大性より $(H+1)(H+2)>2(q-1-4\ell)/(3\ell)$ が得られ、一方 $T_H\le q/(3\ell)$ より $H<\sqrt{2q/(3\ell)}$ が得られる。
+よって $H=\sqrt{2q/(3\ell)}+O_\ell(1)$ であり、
+\[
+ \Gamma_H=\frac{H(H-1)(H-2)}2=\sqrt{\frac2{27}}\,\ell^{-3/2}q^{3/2}+O_\ell(q)
+\]
+となる。
+特に $\Gamma_H/q\to\infty$ であるから、十分大きいすべての $q$ に対して $Mq\le\Gamma_H$ が成り立つ。
+これにより、$j=0$ とした命題~\ref{prop:map} から命題~\ref{prop:criterion} の仮定が得られる。
+\end{proof}

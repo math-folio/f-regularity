@@ -1,0 +1,176 @@
+\section{有限型環への二つの応用}\label{sec:affine}
+
+本節では定理~\ref{thm:affine-intro} を証明する。部分~\ref{item:affine-locus} が定理~\ref{thm:locus} であり、部分~\ref{item:affine-plus} が定理~\ref{thm:plus} である。
+環 $R$ は $\Fp$ 上本質的有限型であるのに対し、本節の環 $C$ と $C[1/t]$ は体上有限型である。
+Hochster は、局所的に excellent な環について、局所環が弱 $F$ 正則となる素イデアルの集合が開であるかを問い、この問題が代数閉体上のアフィン代数に限っても未解決であると述べている \cite[Epilogue, Question 6]{Ho94}。
+Brenner は、有限体上有限型のすべての環において tight closure と plus closure が一致するかを問うている\cite[Problem 8.3]{Br}。
+いずれの定理も第~\ref{subsec:C}~節の代数 $C$ に関するものであり、$C$ は $A$ の代わりに完全体 $k$ 上の多項式環 $k[t]$ を用いて $B$ と同様に定義される。
+補題~\ref{lem:affine} は、$C$ が $k$ 上有限型であること、およびすべての $q$ に対して $\delta X^{2q}\in I_C^{[q]}C[1/t]$ が成り立つことを示す。
+定理~\ref{thm:generic} は、$\Fp[t]$ のすべての非零元が可逆である $K$ 上の代数 $\BK$ において包含関係 $\delta X^{2q}\in I^{[q]}\BK$ を与える。
+$C[1/t]$ では $t$ のみを反転する。
+補題~\ref{lem:affine} は両定理の証明に用いられる。
+さらに、定理~\ref{thm:locus} の証明では第~\ref{sec:ring}--\ref{sec:frobenius}~節で $\Fp$ を $k$ に置き換えた結果を用い、定理~\ref{thm:plus} の証明では定理~\ref{thm:weak} を用いる。
+
+\subsection{\texorpdfstring{$k[t]$}{k[t]} 上の代数 \texorpdfstring{$C$}{C}}\label{subsec:C}
+
+$k$ を標数 $p$ の完全体とする。
+$k[t,x,y,z]$ において、第~\ref{sec:ring}~節の式によって $J_\sigma$ を、\eqref{eq:generators} によって $a,b,c,X,Y,Z$ を定義し、次のように定める。
+\[
+ C=\bigoplus_{n\ge0}(J_x^n\cap J_y^n\cap J_z^n)_{4n},\qquad
+ C'=C[1/t],\qquad P_C=C_+,\qquad \mathfrak m_C=P_C+tC.
+\]
+共通部分における次数は、引き続き $x,y,z$ に関してとる。
+$u=X-Y$、$v=Y-Z$ とおき、$I_C=(a,b,c,u,v)C$、$\delta=abc$ と書く。
+$C/P_C=k[t]$ であるから、閉集合 $V(P_C)$ はアフィン直線であり、$\mathfrak m_C$ はその上の点 $t=0$ である。
+各次数において、\eqref{eq:split} における三つの商への写像の核をとる操作は、係数環の局所化と交換する。
+したがって、係数環 $k[t]$ を $(t)$ で局所化すると、定義~\ref{def:ring} において $\Fp$ を $k$ に置き換えて定義される環 $B(k)$ が得られる。
+特に $C_{\mathfrak m_C}=B(k)_{(t,B(k)_+)}$ であり、$k=\Fp$ のとき $C_{\mathfrak m_C}=R$ である。
+
+\begin{lemma}\label{lem:affine}
+環 $C$ および $C'$ は有限生成 $k$-代数であり、整域である。すべての $q=p^e$ に対して次が成り立つ。
+\[
+ \delta X^{2q}\in I_C^{[q]}C'.
+\]
+\end{lemma}
+
+\begin{proof}
+$A'=k[t,t^{-1}]$ とおく。まず、$q=1$ の場合も含めて次を証明する。
+\begin{equation}\label{eq:affine-components}
+ C'_d=a^q C'_{d-q}+b^q C'_{d-q}+c^q C'_{d-q}
+            +u^q C'_{d-q}+v^q C'_{d-q}\qquad (d\ge 2q+1).
+\end{equation}
+各成分は有限 $A'$-加群である。
+各極大イデアルの剰余体 $F$ 上でこの等式を確認するため、まず各成分をとる操作が $F$ への移行と可換であることを確かめる。
+
+$S'=A'[x,y,z]$ とおく。$j\ge1$ および $m\ge0$ に対して、次の写像を考える。
+\[
+ S'_{j+3m}\longrightarrow \bigoplus_\sigma(S'/J_\sigma^m)_{j+3m}.
+\]
+補題~\ref{lem:monic} により、終域は有限自由である。
+$F$ における $t$ の像 $\alpha$ は零でないので、補題~\ref{lem:restriction} の証明が $F$ 上でそのまま適用できる。
+実際、$y^3-\alpha z^3$ は $yz$ と互いに素であり、$j\ge1$ に対して各辺上の両端点での値を独立に指定できる。
+これには $1+\alpha^3=0$ の場合も含まれる。
+したがって、この写像はすべての剰余体上で全射である。
+その有限な余核に Nakayama の補題を適用すれば $A'$ 上での全射性が得られ、終域が自由なのでこの写像は分裂する。
+ゆえに、その核は $F$ への基底変換によって $F$ 上で定義される $V_F(j,m)$ になる。
+特に、$n\ge1$ に対して $C'_n\otimes_{A'}F=V_F(n,n)$ である。
+
+次に、剰余体上において第~\ref{sec:generic}~節の補題~\ref{lem:edge}、\ref{lem:descent}、および~\ref{lem:last} を次数 $2q+1$ から次数 $d$ へ拡張する。
+この設定における補題~\ref{lem:edge} の写像
+\[
+ W_F(d-q,m-q)^2\longrightarrow W_F(d,m),\qquad
+ (h_1,h_2)\longmapsto \bar u^q h_1+\bar v^q h_2,
+\]
+の核は、$h\in W_F(d-2q,m-2q)$ に対する組 $(\bar v^q h,-\bar u^q h)$ から成る。
+実際、$\alpha\ne0$ なので各辺上の二つの一次形式は一次独立であり、各頂点において少なくとも一方は零でない。
+$d-2q\ge1$ であるから、像の次元は $6(d-q)-3(d-2q)=3d$ となり、全射性が証明される。
+補題~\ref{lem:descent} と同様に、$m=d,d-1,\ldots,d-q+1$ に対して辺から順々に持ち上げる。
+第 $i+1$ 段階の係数は $\Delta^i V_F(d-q,d-q-i)\subseteq V_F(d-q,d-q)$ に属し、最後には $\Delta^q V_F(d,d-q)$ が残る。
+
+$m=d-q$、$n_0=d+3m$ とおく。
+$n_0>3(q-1)$ であるから、$V_F(d,m)$ の各元は $x^qh_x+y^qh_y+z^qh_z$ の形に書ける。
+$n_0-2q\ge3m+1$ なので、補題~\ref{lem:last} における $z^q$ 倍による同型が、次数 $n_0-2q$ および $n_0-q$ の両方で $J_x^m$ を法として適用できる。
+$J_y^m$ および $J_z^m$ を法としては、それぞれ $x^q$ 倍および $y^q$ 倍を用いる。
+こうして三つの商において交代行列が得られ、第 2 段落の $F$ 上での全射を $j=d-2q$ として用いることで、それらの上三角成分を同時に持ち上げることができる。
+この交代行列で補正することにより、各 $h_\sigma$ を $V_F(d-q,m)$ の元としてとることができる。
+$\Delta^q$ を掛けることで、残りは $a^q,b^q,c^q$ の項に変わる。
+これにより、剰余体上で \eqref{eq:affine-components} が証明された。
+乗法写像の有限な余核に再び Nakayama の補題を適用すれば、$A'$ 上での等式が得られる。
+
+$d=2q+1$ ととれば $aX^{2q}\in I_C^{[q]}C'$ が得られる。
+これに $bc$ を掛ければ求める包含関係が得られる。
+$q=1$ ととれば、次数 1 および 2 の成分が $A'$ 上で $C'$ を生成することがわかる。
+命題~\ref{prop:structure} の証明は、$k[t]_{(t)}$ 上の $B(k)$ の六つの生成元を与える。
+$A'$-加群 $C'_1$ および $C'_2$ の有限個の生成元の分子と、これら六つの生成元の分子とによって生成される $C$ の $k[t]$-部分代数を $\widetilde C$ とおく。
+すべての $f\in C$ に対して、$gf,t^if\in\widetilde C$ を満たす $g\in k[t]\setminus(t)$ および $i\ge0$ が存在する。
+$g$ と $t^i$ は互いに素であるから、$f\in\widetilde C$ である。
+ゆえに $C=\widetilde C$ は有限型である。
+両環は $k(t)$ 上の多項式環に埋め込まれるので整域である。
+\end{proof}
+
+\subsection{弱 \texorpdfstring{$F$}{F} 正則点をただ一つもつ直線}\label{subsec:locus}
+
+$\operatorname{Spec}C$ の\term{弱 $F$ 正則軌跡}とは、$C_{\mathfrak q}$ が弱 $F$ 正則となる $C$ の素イデアル $\mathfrak q$ 全体の集合である。
+
+\begin{theorem}\label{thm:locus}
+$C$ の素イデアル $\mathfrak q\supseteq P_C$ に対して、環 $C_{\mathfrak q}$ が弱 $F$ 正則であることと $\mathfrak q=\mathfrak m_C$ であることは同値である。
+したがって、$\operatorname{Spec}C$ の弱 $F$ 正則軌跡は開集合でなく、弱 $F$ 正則な閉点全体も $\operatorname{Spec}C$ の閉点空間の開部分集合をなさない。
+\end{theorem}
+
+\begin{proof}
+$C_{\mathfrak m_C}=B(k)_{(t,B(k)_+)}$ である。
+第~\ref{sec:ring}--\ref{sec:frobenius}~節において $\Fp$ を $k$ に置き換え、以下の修正を施すことで、定理~\ref{thm:weak} の証明がこの環に適用できる。
+補題~\ref{lem:split} および命題~\ref{prop:structure} の証明では、$t$ を法とする議論は単項式に関するものであり、$\Fp$ 上一次独立な単項式は $k$ 上でも一次独立である。
+命題~\ref{prop:system} の証明における三角行列は変わらない。
+命題~\ref{prop:PH} の斉次多項式 $P_H$ は $\Fp[t]_{(t)}$ に係数をもち、そのまま用いられる。
+第~\ref{sec:frobenius}~節では、$k$ が完全体であることから、すべての指数が $q$ 未満の単項式 $\nu$ に対する元 $\Fe\nu$ が $k[t,x,y,z]$ 上の $\Fe k[t,x,y,z]$ の基底をなす。
+補題~\ref{lem:delta}(1) の証明においても、$P$ の代わりに $k[t,a,b,c]$ に対して同様のことが成り立ち、単項式 $\nu_0$ の非零係数 $\kappa_0\in k$ に対して、写像 $\pi$ は取り出された係数を $q'$ 乗根 $\kappa_0^{1/q'}$ で割る。
+この変更により、補題~\ref{lem:delta}(2) は $k$ 上でも成り立つ。すなわち、tight closure 関係式における任意の非零乗数は $\delta$ の冪に置き換えることができる。
+各 $\ell,M$ に対する命題~\ref{prop:map} の写像、および補題~\ref{lem:delta}(2) と Krull の交差定理を用いる命題~\ref{prop:criterion} の証明により、$C_{\mathfrak m_C}$ のすべてのイデアル $\ia$ に対して $\ia^*=\ia$ が得られる。
+
+他方、次が成り立つ。
+\[
+ (I_C:X^2)\subseteq P_C .
+\]
+実際、$gX^2\in I_C$ を満たす $g\in C$ をとり、$gX^2$ を $B(k)/I_CB(k)=k[t]_{(t)}[X]/(X^3)$ へ写す。
+$g$ の正の次数の部分は $(X)$ の中へ写されるため、$g$ の次数 0 の成分 $g_0\in k[t]$ は $g_0X^2=0$ を満たし、ゆえに $g_0=0$ となる。
+したがって、$P_C$ を含むすべての素イデアル $\mathfrak q$ において $X^2\notin I_CC_{\mathfrak q}$ である。
+さらに $\mathfrak q\ne\mathfrak m_C$ であれば $t\notin\mathfrak q$ なので、補題~\ref{lem:affine} により $X^2\in(I_CC_{\mathfrak q})^*$ が得られる。
+
+集合 $\{\mathfrak m_C\}$ は直線 $V(P_C)$ の中で開集合ではない。
+$k[t]$ は無限個のモニック既約多項式をもち、直線の任意の非空開部分集合は有限個を除くすべての閉点を含むため、閉点に関しても同様のことが成り立つ。
+\end{proof}
+
+環 $C$ は体上有限型であるから、そのすべての局所環は excellent である\cite[Tags 07QU and 07QW]{Stacks}。
+したがって $C$ は局所的に excellent であり、これは \cite[Epilogue]{Ho94} の諸問題における共通の仮定である。
+ゆえに $k$ が代数閉体のとき、定理~\ref{thm:locus} は標数 $p$ の代数閉体上のアフィン代数によって\cite[Epilogue, Question 6]{Ho94} に否定的な解答を与える。
+この定理は $V(P_C)$ の各点における $C$ の局所環に関するものであり、これは $t$ の値を固定して得られるファイバーの局所環とは区別しなければならない。
+$V(P_C)$ の閉点 $\mathfrak q\ne\mathfrak m_C$ において $C_{\mathfrak q}$ は弱 $F$ 正則ではないため、環 $C$ は弱 $F$ 正則ではない。というのも、Noether $\Fp$-代数が弱 $F$ 正則であることと、すべての極大イデアルにおけるその局所化が弱 $F$ 正則であることは同値だからである\cite[Proposition 4.19]{Ep}。
+Jacobson 環である Noether $\Fp$-代数に対しては、弱 $F$ 正則性とsemi $F$ 正則性は同値である\cite[Proposition 4.20]{Ep}。
+したがって、$R$ のように弱 $F$ 正則であってsemi $F$ 正則でない環は、体上有限型ではない。
+
+\subsection{有限体上有限型の環における plus closure}\label{subsec:plus}
+
+整域 $E$ のイデアル $\ia$ に対して、\term{plus closure} $\ia^+$ とは、ある加群有限な整域拡大 $E\subseteq E'$ において $w\in\ia E'$ となる $w\in E$ 全体の集合である。
+これは $\ia E^+\cap E$ に等しい。ここで $E^+$ は $E$ の絶対整閉包、すなわち商体の代数閉包における $E$ の整閉包である。
+実際、属することを示す各表示は有限個の整元しか用いない。
+逆に、加群有限な整域拡大の商体は代数閉包に埋め込まれる。
+
+\begin{theorem}\label{thm:plus}
+$k=\Fp$ とする。$\Fp$ 上有限型の整域 $C'=C[1/t]$ において次が成り立つ。
+\[
+ X^2\in(I_CC')^*\setminus(I_CC')^+ .
+\]
+さらに、$\Fp$ 上有限型の環 $C$ に対して $I_C^*C'\subsetneq(I_CC')^*$ である。
+\end{theorem}
+
+\begin{proof}
+$(I_CC')^*$ に属することは補題~\ref{lem:affine} から従う。
+標数 $p$ の Noether 整域 $E$ のすべてのイデアル $\ia$ に対して $\ia^+\subseteq\ia^*$ が成り立つ。
+実際、加群有限な整域拡大 $E\subseteq E'$ に対して $w\in\ia E'$ とし、$E'$ の商体から $E$ の商体への線形形式であって $1$ を $1$ に写すものを一つ選び、有限個の加群生成元の像の分母を払う。
+こうして得られる $E$-線形写像 $\lambda\colon E'\to E$ は $\lambda(1)\ne0$ を満たす。
+これを $w^q\in\ia^{[q]}E'$ に適用すれば $\lambda(1)w^q\in\ia^{[q]}$ が得られる。
+
+もし $X^2\in(I_CC')^+$ であれば、$X^2$ のある表示に現れる $C'$ 上整な有限個の係数は、共通の $t^i$ を掛けることで $C$ 上整にできる。
+実際、次数 $n$ の各モニック方程式に対して、各 $j$ ごとに次数 $n-j$ の係数の分母を $t^{ij}$ が払うように $i$ を十分大きく選べばよい。
+したがって $t^iX^2$ は $C$ のある加群有限な整域拡大における $I_C$ の拡大イデアルに属し、$t^iX^2\in I_C^+$ が得られる。
+しかし、すべての $i\ge0$ に対して次が成り立つ。
+\[
+ t^iX^2\notin I_C^* .
+\]
+そうでなければ、第~\ref{sec:reduction}~節の事実~(3) および定理~\ref{thm:weak} により、$\mathfrak m_C$ で局所化すると $t^iX^2\in (IR)^*=IR$ が得られ、$R/IR=A[X]/(X^3)$ に矛盾する。
+ゆえに $X^2$ は $I_CC'$ の plus closure に属さない。
+すべての $i\ge0$ に対して $t^iX^2\notin I_C^*$ であることから、$X^2\notin I_C^*C'$ も従う。
+\end{proof}
+
+Brenner の問題~8.1、8.2、および~8.3 は、$F$ 正則環と弱 $F$ 正則環が一致するか、tight closure が 1 元での局所化と可換か、そして有限体上有限型の環において tight closure が plus closure と一致するかを問うている\cite{Br}。
+$k=\Fp$ とする。
+局所環 $C_{\mathfrak m_C}=R$ は弱 $F$ 正則であって $F$ 正則ではなく（定理~\ref{thm:main}）、環 $C$ とその元 $t$ は $I_C^*C[1/t]\subsetneq(I_CC[1/t])^*$ を満たし、さらに $\Fp$ 上有限型の環 $C[1/t]$ において元 $X^2$ は $I_CC[1/t]$ の tight closure には属するが plus closure には属さない（定理~\ref{thm:plus}）。
+したがって、これら三つの環はそれぞれ問題~8.1、8.2、および~8.3 に否定的な解答を与える。
+$C$ および $C[1/t]$ に関する主張は補題~\ref{lem:affine} に基づいている。
+定理~\ref{thm:generic} は $\delta X^{2q}\in I^{[q]}\BK$ を与え、そこでは分母が $q$ に依存しうる $\Fp[t]$ の元であるのに対し、$C[1/t]$ ではすべての分母が $t$ の冪である。
+
+Hochster は、tight closure が局所化と交換するか、また標数 $p$ の局所的に excellent な整域について、イデアルの tight closure が絶対整閉包からの縮約に等しいかを問うている \cite[Epilogue, Questions 1 and 8]{Ho94}。
+Brenner と Monsky は、標数 2 の 3 次元正規超曲面整域によって、これら双方に対する反例を与えた。
+彼らは、1 元での局所化と tight closure の可換性、および有限体上有限型の代数に対する等式 $\ia^*=\ia^+$ がなお成り立ちうることを述べている\cite[p.\,572]{BM}。
+定理~\ref{thm:plus} により、これらはいずれも成り立たない。すなわち、tight closure は $C$ の元 $t$ を反転する操作と可換ではなく、$\Fp$ 上有限型の代数 $C'$ において $(I_CC')^*\ne(I_CC')^+$ である。

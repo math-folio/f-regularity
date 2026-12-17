@@ -1,0 +1,339 @@
+\section{生成ファイバーにおける包含関係}\label{sec:generic}
+
+$t$ を可逆にした後では、すべての $q$ に対して、正の次数をもつ $\BK$ の任意の元を $X^{2q}$ に掛けると $I^{[q]}\BK$ に入ることを証明する（定理~\ref{thm:generic}）。
+したがって、$\BK$ の任意の局所化において $X^2$ は $I$ の tight closure に属し、$R$ は強 $F$ 正則ではない（系~\ref{cor:not-strong}）。
+証明では、各 $J_\sigma$ の冪に属する斉次多項式を座標三角形 $xyz=0$ の三辺に制限し、辺上での分解を持ち上げる。
+
+$\SK=K[x,y,z]$ において議論し、$J_\sigma\SK$ を $J_\sigma$ と記す。補題~\ref{lem:monic} は $\SK$ 上で成り立つ。
+
+\subsection{三角形の辺上の斉次多項式}
+
+$d,m\ge0$ に対して次のように定める。
+\[
+ V(d,m)=J_x^m\cap J_y^m\cap J_z^m\cap(\SK)_{d+3m}.
+\]
+補題~\ref{lem:split} を $K$ へ基底変換することにより、$n\ge0$ に対して $(\BK)_n=V(n,n)$ を得る。
+定義から、$m\ge1$ ならば $\Delta V(d,m-1)\subset V(d,m)$ が直ちに従う。また、$V(d,m)V(d',m')\subset V(d+d',m+m')$ および $\sigma^qV(d,m)\subset V(d+q,m)$ が成り立つ。
+
+$d\ge0$ および $s\in\mathbb Z$ に対して、$W(d,s)$ を、次数 $d$ の二変数斉次多項式の三つ組
+\[
+ (f_x(y,z),\ f_y(z,x),\ f_z(x,y))
+\]
+であって次を満たすもの全体とする。
+\begin{equation}\label{eq:gluing}
+\begin{gathered}f_y(1,0)=(-t)^sf_x(0,1),\qquad f_z(1,0)=(-t)^sf_y(0,1),\\ f_x(1,0)=(-t)^sf_z(0,1).\end{gathered}
+\end{equation}
+ここで $f_x(0,1)$ は $(y,z)=(0,1)$ での値を、$f_y(1,0)$ は $(z,x)=(1,0)$ での値を表す。
+$f_\sigma$ を三角形の辺 $\sigma=0$ 上の斉次多項式とみなす。
+等式~\eqref{eq:gluing} は、隣接する辺上の値をそれらの共通の頂点において比較するものである。
+$d\ge1$ のとき、\eqref{eq:gluing} の三つの条件に現れる係数は、どの二つの条件の間でも重複しない。したがって、$\dim_KW(d,s)=3(d+1)-3=3d$ である。
+成分ごとの積により $W(d,s)\times W(d',s')\to W(d+d',s+s')$ が定まる。
+
+$F\in V(d,m)$ に対して、補題~\ref{lem:monic} より $D_x^m$ は $F(0,y,z)$ を割り切る。そこで次のように定める。
+\[
+ \rho_m(F)=\Bigl(\frac{F(0,y,z)}{D_x^m},\ \frac{F(x,0,z)}{D_y^m},\ \frac{F(x,y,0)}{D_z^m}\Bigr).
+\]
+$D_x(0,1)=-t$ かつ $D_y(1,0)=1$ であるから、$F$ の $(0,0,1)$ における値を二通りに計算すると $f_y(1,0)=F(0,0,1)=(-t)^mf_x(0,1)$ を得る。
+したがって $\rho_m\colon V(d,m)\to W(d,m)$ は線形であり、$\rho_{m+m'}(FF')=\rho_m(F)\rho_{m'}(F')$ を満たす。
+
+\needspace{8\baselineskip}
+\begin{lemma}\label{lem:restriction}
+$d\ge1$ および $m\ge0$ とする。
+\begin{enumerate}
+\item $\dim_KV(d,m)=\binom{d+2}2+3md$ である。
+\item 写像 $\rho_m$ は全射である。その核は、$m\ge1$ のとき $\Delta V(d,m-1)$、$m=0$ のとき $\Delta(\SK)_{d-3}$ である。
+\item 写像 $(\SK)_{d+3m}\to\bigoplus_\sigma(\SK/J_\sigma^m)_{d+3m}$ は全射である。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+まず核を計算する。
+$F\in\ker\rho_m$ とすると、$x,y,z$ はすべて $F$ を割り切るので、$F=\Delta F'$ と書ける。
+$m\ge1$ に対して $F'=\sum_\alpha x^\alpha F'_\alpha$ と書く。
+$\alpha\ge1$ に対して、$F$ における $x^\alpha$ の係数は $yzF'_{\alpha-1}$ である。
+$K[y,z]$ において多項式 $D_x$ は $y$ および $z$ と互いに素である。
+したがって $1\le\alpha<m$ に対して、$yzF'_{\alpha-1}$ が $D_x^{m-\alpha}$ で割り切れることから $D_x^{(m-1)-(\alpha-1)}\mid F'_{\alpha-1}$ が従う。
+補題~\ref{lem:monic} より $F'\in J_x^{m-1}$ であり、巡回置換により $F'\in V(d,m-1)$ を得る。
+逆の包含関係も直ちに成り立ち、$m=0$ の場合も同様である。
+
+(3) の写像の核は $V(d,m)$ である。
+補題~\ref{lem:monic} の基底の元の個数を数えると、終域の次元は $9m(m+1)/2$ である（$d\ge0$ であるから $z$ の指数は非負である）。
+したがって次が成り立つ。
+\[
+ \dim V(d,m)\ge\binom{d+3m+2}2-\frac{9m(m+1)}2=\binom{d+2}2+3md.
+\]
+一方、核の計算と $\dim W(d,m)=3d$ より、$m\ge1$ に対して $\dim V(d,m)\le\dim V(d,m-1)+3d$ を得る。
+$V(d,0)=(\SK)_d$ から出発して帰納法を用いると、$\dim V(d,m)\le\binom{d+2}2+3md$ を得る。
+ゆえに等号が成り立ち、(1) の次元公式と (3) の全射性が示される。
+$\rho_m$ の像の次元は、$m\ge1$ のとき $\dim V(d,m)-\dim V(d,m-1)=3d$ であり、$m=0$ のとき $\binom{d+2}2-\binom{d-1}2=3d$ である。
+いずれの場合も $\dim W(d,m)$ に等しいため、$\rho_m$ の全射性が示される。
+\end{proof}
+
+\subsection{\texorpdfstring{$u^q$ と $v^q$}{u と v の冪}を用いた分解}
+
+$W(1,1)$ において $\bar u=\rho_1(u)$ および $\bar v=\rho_1(v)$ を計算する。
+$x=0$ 上では $X=0$、$Y=-tyD_x$、$Z=zD_x$ である。
+巡回置換により残りの辺上の値が得られる。
+これにより次を得る。
+\[
+ \begin{array}{c|ccc}
+ &x=0&y=0&z=0\\ \hline
+ \bar u&ty&x&-tx-y\\
+ \bar v&-ty-z&tz&y
+ \end{array}
+\]
+各辺上において、$\bar u$ と $\bar v$ の成分は線形独立な一次形式である。
+
+\begin{lemma}\label{lem:edge}
+すべての $m\in\mathbb Z$ に対して、写像
+\[
+ W(q+1,m-q)^2\longrightarrow W(2q+1,m),\qquad(\xi_1,\xi_2)\longmapsto\bar u^q\xi_1+\bar v^q\xi_2
+\]
+は全射である。
+\end{lemma}
+
+\begin{proof}
+$\bar u^q,\bar v^q\in W(q,q)$ であるから、この写像は well-defined である。
+その核を求めるため、$\bar u^q\xi_1+\bar v^q\xi_2=0$ と仮定する。
+各辺上で $\bar u$ と $\bar v$ の制限は互いに素であるから、$\xi_1=\bar v^qk$ かつ $\xi_2=-\bar u^qk$ を満たす一次形式の三つ組 $k=(k_x,k_y,k_z)$ が存在する。
+$(0,0,1)$ における $\xi_1$ の整合条件は $\bar v_y(1,0)^qk_y(1,0)=(-t)^{m-q}\bar v_x(0,1)^qk_x(0,1)$ となる。
+$\bar v_x(0,1)\ne0$ のときは、$\bar v_y(1,0)=(-t)\bar v_x(0,1)$ を用いると $k_y(1,0)=(-t)^{m-2q}k_x(0,1)$ を得る。
+$\bar v_x(0,1)=0$ のときは $\bar u_x(0,1)\ne0$ であり、$\xi_2$ に対する条件から同じ等式を得る。
+他の頂点における議論も同様であり、よって $k\in W(1,m-2q)$ である。
+逆に、このような各 $k$ は核の元を与える。
+$t$ は $K$ の単元であるから、$m-2q$ が負の値であってもよい。
+したがって核は三次元であり、像の次元は $6(q+1)-3=3(2q+1)=\dim W(2q+1,m)$ である。
+\end{proof}
+
+\begin{lemma}\label{lem:descent}
+$m\ge q$ かつ $m\ge1$ のとき、次が成り立つ。
+\[
+ V(2q+1,m)=u^qV(q+1,m-q)+v^qV(q+1,m-q)+\Delta V(2q+1,m-1).
+\]
+\end{lemma}
+
+\begin{proof}
+$u,v\in V(1,1)$ であるから、右辺は左辺に含まれる。
+$F\in V(2q+1,m)$ を与えると、補題~\ref{lem:edge} より $\xi_i\in W(q+1,m-q)$ を用いて $\rho_m(F)=\bar u^q\xi_1+\bar v^q\xi_2$ と表せる。
+補題~\ref{lem:restriction}(2) より、$F_i\in V(q+1,m-q)$ を選んで $\xi_i=\rho_{m-q}(F_i)$ と持ち上げることができる。
+乗法性より $F-u^qF_1-v^qF_2\in\ker\rho_m=\Delta V(2q+1,m-1)$ を得る。
+\end{proof}
+
+\subsection{\texorpdfstring{$x^q,y^q,z^q$}{x, y, z の冪}を用いた分解}
+
+\begin{lemma}\label{lem:last}
+$m=q+1$ のとき、次が成り立つ。
+\[
+ V(2q+1,m)=x^qV(q+1,m)+y^qV(q+1,m)+z^qV(q+1,m).
+\]
+\end{lemma}
+
+\begin{proof}
+右辺から左辺への包含は明らかである。
+$F\in V(2q+1,m)$ とする。
+$\deg F=5q+4>3(q-1)$ であるから、どの単項式もある変数について指数が $q$ 以上である。
+$h_\sigma\in(\SK)_{4q+4}$ を用いて $F=x^qh_x+y^qh_y+z^qh_z$ と書く。
+$\vec x=(x^q,y^q,z^q)^{\mathrm T}$、$\vec h=(h_x,h_y,h_z)^{\mathrm T}$ とおく。
+
+$\SK/J_x^m$ において考える。
+補題~\ref{lem:monic} の単項式は $\alpha+\beta\le3m-1$ を満たす。
+したがって $k\ge3m-1$ に対して、$k$ 次の基底は $\alpha<m$ かつ $\beta<3(m-\alpha)$ を満たすすべての組 $(\alpha,\beta)$ で添字づけられる。
+$z^q$ を掛ける写像はこの基底を $(k+q)$ 次の基底へ全単射に写し、同型 $(\SK/J_x^m)_k\to(\SK/J_x^m)_{k+q}$ を誘導する。
+$4q+4=(3m+1)+q$ であるから、この商において $\bar r,\bar s\in(\SK/J_x^m)_{3m+1}$ を用いて $h_x=z^q\bar r$ および $h_y=z^q\bar s$ と表せる。
+$F\in J_x^m$ であるから、$z^q(x^q\bar r+y^q\bar s+h_z)=0$ である。
+単射性より $h_z=-x^q\bar r-y^q\bar s$ を得る。
+したがって次が成り立つ。
+\[
+ \vec h=\Omega_x\vec x\quad\SK/J_x^m\text{ において},\qquad
+ \Omega_x=\begin{pmatrix}0&0&\bar r\\0&0&\bar s\\-\bar r&-\bar s&0\end{pmatrix}.
+\]
+巡回置換により、他の二つの商においても対角成分が零の交代行列 $\Omega_y,\Omega_z$ で $\vec h=\Omega_\sigma\vec x$ を満たすものが得られる。
+
+$d=1$ に対する補題~\ref{lem:restriction}(3) より、各 $k<k'$ に対して次数 $3m+1$ の斉次多項式 $\omega_{kk'}$ であって、三つの商における像がそれぞれ $\Omega_x,\Omega_y,\Omega_z$ の $(k,k')$ 成分となるものが存在する。
+これらを上三角成分とし対角成分を零とする交代行列 $\Omega$ を作る。
+すると $\Omega\equiv\Omega_\sigma\pmod{J_\sigma^m}$ である。
+$\vec h'=\vec h-\Omega\vec x$ とおく。
+$\vec x$ の成分を $x_k$ と書くと、標数 2 でも $\vec x^{\mathrm T}\Omega\vec x=\sum_{k<k'}\omega_{kk'}(x_kx_{k'}-x_{k'}x_k)=0$ が成り立つ。
+ゆえに $\vec x^{\mathrm T}\vec h'=F$ である。
+$\vec h'$ の各成分はすべての $J_\sigma^m$ に属し、したがって $V(q+1,m)$ に属する。
+\end{proof}
+
+\begin{theorem}\label{thm:generic}
+すべての $q=p^e$ に対して次が成り立つ。
+\[
+ (\BK)_{2q+1}\subset I^{[q]}\BK,\qquad(\BK)_+X^{2q}\subset I^{[q]}\BK.
+\]
+特に $\delta X^{2q}\in I^{[q]}\BK$ であり、$E=\BK$、$R[1/t]$、$R_\pp$ のそれぞれに対して $X^2\in(IE)^*$ である。
+\end{theorem}
+
+\begin{proof}
+$m=2q+1,2q,\dots,q+2$ に対して補題~\ref{lem:descent} を順に適用する。
+$m=2q+1-k$ の段階では、係数は $V(q+1,q+1-k)$ に属し、各項は因子 $\Delta^k$ をもつ。
+$\Delta^kV(q+1,q+1-k)\subset V(q+1,q+1)=(\BK)_{q+1}$ であるから、次を得る。
+\[
+ (\BK)_{2q+1}=V(2q+1,2q+1)\subset u^q(\BK)_{q+1}+v^q(\BK)_{q+1}+\Delta^qV(2q+1,q+1).
+\]
+補題~\ref{lem:last} および $\Delta^qx^q=a^q$ とその巡回置換による関係式より、$\Delta^qV(2q+1,q+1)\subset a^q(\BK)_{q+1}+b^q(\BK)_{q+1}+c^q(\BK)_{q+1}$ である。
+ゆえに $(\BK)_{2q+1}\subset I^{[q]}\BK$ である。
+$\BK$ は $K$ 上次数 1 の元で生成されるので、二つ目の包含関係は $r\in(\BK)_1$ に対する $rX^{2q}\in(\BK)_{2q+1}$ から従う。
+ここで $\delta\in(\BK)_3$ は零でなく、各 $E$ は $\BK$ の局所化であるから、最後の主張が示される。
+\end{proof}
+
+\begin{corollary}\label{cor:not-strong}
+すべての $e\ge1$ に対して、写像 $R\to\Fe R$、$1\mapsto\Fe\delta$ は純ではない。特に、$R$ は強 $F$ 正則ではない。
+\end{corollary}
+
+\begin{proof}
+$q=p^e$ とおく。
+定理~\ref{thm:generic} より $\delta X^{2q}\in I^{[q]}\BK$ であるから、ある $s\ge0$ に対して $t^s\delta X^{2q}\in I^{[q]}B$ となる。
+$qh\ge s$ を満たす $h$ を選び、$\zeta=t^hX^2$ とおく。
+すると $\zeta^q\delta=t^{qh}\delta X^{2q}\in I^{[q]}R$ である。
+写像 $R\to\Fe R$ に $R/IR$ をテンソルすると次を得る。
+\[
+ R/IR\longrightarrow\Fe R\otimes_RR/IR=\Fe(R/I^{[q]}R),\qquad\bar\zeta\longmapsto\Fe(\zeta^q\delta)=0.
+\]
+しかし $R/IR\cong A[X]/(X^3)$ は $1,X,X^2$ を基底とする $A$ 上の自由加群であるから、$\bar\zeta=t^hX^2\ne0$ である。
+したがって、この写像は $R/IR$ をテンソルした後に単射でないので、純ではない。
+\end{proof}
+
+\section{\texorpdfstring{$t$}{t} を可逆にした後の tight closure}\label{sec:closure}
+
+定理~\ref{thm:generic} より、$t$ を可逆にした後では $X^2$ は $I$ の tight closure に属する。
+本節では、この tight closure がそれ以上大きくならないことを示し（定理~\ref{thm:closure}）、これにより定理~\ref{thm:main} および定理~\ref{thm:one-element} の証明を完結する。
+続いて、各包含関係 $\delta X^{2q}\in I^{[q]}\BK$ において分母を払うのに必要な $t$ の冪を下から評価し（命題~\ref{prop:denominator}）、$\pp$ がすべての $R$-線形写像 $\Fe R\to R$ の下で安定であることを示し（命題~\ref{prop:p-compatible}）、$\operatorname{Spec}R$ の主開集合に関する帰結を記録する（系~\ref{cor:sheaf}）。
+
+\subsection{\texorpdfstring{$IE$}{IE} の tight closure と定理~\ref{thm:main} および定理~\ref{thm:one-element} の証明}
+
+\begin{theorem}\label{thm:closure}
+$E=\BK$、$R[1/t]$、$R_\pp$ のそれぞれに対して次が成り立つ。
+\[
+ (IE)^*=IE+X^2E\ne IE.
+\]
+\end{theorem}
+
+\begin{proof}
+系~\ref{cor:properties}(1) より $E/IE\cong K[X]/(X^3)$ であるから、$IE$ を含むイデアルは $IE$、$IE+X^2E$、$IE+XE$、$E$ に限られる。
+定理~\ref{thm:generic} より $X^2\in(IE)^*$ であり、一方 $X^2\notin IE$ である。
+残るは $X$ が $(IE)^*$ に属さないことを示すことである。
+写像 $\BK\to R[1/t]\to R_\pp$ はいずれも局所化であり、tight closure への帰属は局所化の下で保たれるため、$X\notin(IR_\pp)^*$ を示せば十分である。
+
+$X\in(IR_\pp)^*$ と仮定する。
+補題~\ref{lem:delta}(2) より、ある $\ell\ge1$ が存在して、十分大きいすべての $q$ に対して $\delta^\ell X^q\in I^{[q]}R_\pp$ が成り立つ。
+$R_\pp$ は $\BK$ の $(\BK)_+$ における局所化であるから、そのような各 $q$ に対してある $s\in\BK\setminus(\BK)_+$ が存在して $s\delta^\ell X^q\in I^{[q]}\BK$ を満たす。
+定数成分 $s_0\in K$ は零でなく、$I^{[q]}\BK$ は斉次である。
+次数 $3\ell+q$ の成分をとると $\delta^\ell X^q\in I^{[q]}\BK$ を得る。
+そのような $q$ を $q>12\ell$ となるように選ぶ。
+生成元の $q$ 乗の係数は $(\BK)_{3\ell}\subset(\SK)_{12\ell}$ からとることができる。
+$a^q,b^q,c^q$ の項をまとめて、次のように書く。
+\[
+ \Delta^{4\ell}X^q=u^qC_1+v^qC_2+\Delta^qF\qquad(C_1,C_2\in(\SK)_{12\ell},\ F\in\SK).
+\]
+
+辺 $x=0$ 上では $X$ と $\Delta$ はともに零であり、一方 $u=tyD_x$、$v=-(ty+z)D_x$ である。$D_x^q$ で割ると次を得る。
+\[
+ (ty)^qC_1(0,y,z)+(-ty-z)^qC_2(0,y,z)=0.
+\]
+$ty$ と $ty+z$ は互いに素であり、かつ $\deg C_i<q$ であるから、$C_1(0,y,z)=C_2(0,y,z)=0$ を得る。
+他の辺でも同じ議論を行うと、$\Delta$ が $C_1$ と $C_2$ の両方を割り切ることがわかる。
+$\Delta$ で割ると同じ形の等式が得られ、$\Delta$ の二つの指数はいずれも 1 だけ下がり、各 $C_i$ の次数は 3 だけ下がる。
+これを $4\ell$ 回繰り返すと次を得る。
+\[
+ X^q=\alpha u^q+\beta v^q+\Delta^{q-4\ell}F'\qquad(\alpha,\beta\in K).
+\]
+$x=0$ に制限すると $\alpha(ty)^q+\beta(-ty-z)^q=0$ を得るので、$\alpha=\beta=0$ である。
+したがって $\Delta$ は $X^q$ を割り切り、特に $y$ は $X^q$ を割り切る。
+しかし $X(x,0,z)=x(z^3-tx^3)\ne0$ であり、これは $y\mid X$ に矛盾する。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:main} および定理~\ref{thm:one-element} の証明]
+$R$ と $\pp$ を定義~\ref{def:ring} のとおりにとり、$\delta,I,X$ を系~\ref{cor:properties} のとおりにとる。
+$R$ および $\pp$ の環論的性質は系~\ref{cor:properties}(3) から従う。
+定理~\ref{thm:weak} より環 $R$ は弱 $F$ 正則であり、$\delta$ に対する純性の不成立は系~\ref{cor:not-strong} である。
+系~\ref{cor:properties}(1) より $R/IR\cong A[X]/(X^3)$ かつ $E=R[1/t]$ および $E=R_\pp$ に対して $E/IE\cong K[X]/(X^3)$ であり、一方、定理~\ref{thm:closure} より $(IE)^*=IE+X^2E\ne IE$ である。
+特に $R_\pp$ は弱 $F$ 正則ではないので、$R$ は $F$ 正則ではない。
+弱 $F$ 正則性より $(IR)^*R[1/t]=IR[1/t]$ であり、これは $(IR[1/t])^*=IR[1/t]+X^2R[1/t]$ と異なり、両者の商は $K$ 上 $X^2$ の剰余類で張られる。
+\end{proof}
+
+\subsection{必要な \texorpdfstring{$t$}{t} の冪の増大度}\label{sec:further}
+
+\begin{proposition}\label{prop:denominator}
+$q=p^e$ に対して、$t^s\delta X^{2q}\in I^{[q]}B$ を満たす最小の $s\ge0$ を $s_q$ とおく。そのような $s$ の存在は定理~\ref{thm:generic} から従う。
+このとき、$s_q$ は $t^s\delta X^{2q}\in I^{[q]}R$ を満たす最小の $s\ge0$ でもあり、さらに次が成り立つ。
+\[
+ \liminf_{q\to\infty}\frac{s_q}{q^{3/2}}\ge\sqrt{\frac2{27}}.
+\]
+\end{proposition}
+
+\begin{proof}
+最初の主張を示すため、$t^s\delta X^{2q}\in I^{[q]}R$ と仮定する。
+すると、ある $g\in B\setminus\mm$ に対して $g\,t^s\delta X^{2q}\in I^{[q]}B$ となる。
+元 $t^s\delta X^{2q}$ とイデアル $I^{[q]}B$ は斉次であるから、次数 $2q+3$ の成分をとると $g_0\,t^s\delta X^{2q}\in I^{[q]}B$ を得る。ここで $g_0\in B_0=A$ は $g$ の次数 0 の成分である。
+$g\notin\mm=tB+B_+$ であるから、元 $g_0$ は $A$ の単元であり、ゆえに $t^s\delta X^{2q}\in I^{[q]}B$ である。
+逆は明らかである。
+
+下界を示すため、$0\le j<q$ を満たすように $s_q=qh+j$ と書く。
+十分大きい $q$ に対して、$\ell=1$ とした定理~\ref{thm:weak} の証明と同様に $H$ を最大にとり、$M=\lfloor\Gamma_H/q\rfloor\ge1$ とおく。
+命題~\ref{prop:map} から $\Phi(\Fe(t^j\delta))=1$ を満たす $\Phi$ を選ぶ。
+これを $t^{s_q}\delta X^{2q}=(t^hX^2)^q\,t^j\delta$ に適用すると $t^hX^2\in I+t^MB$ を得る。
+$X^2$ は自由 $A$-加群 $B/I=A[X]/(X^3)$ の基底の元であるから、$h\ge M$ である。
+したがって $s_q\ge qM\ge\Gamma_H-q$ である。
+求める評価は $\Gamma_H=\sqrt{2/27}\,q^{3/2}+O(q)$ から従う。
+\end{proof}
+
+命題~\ref{prop:denominator} は弱 $F$ 正則性の帰結を定量化するものである。
+$R/IR$ は $1,X,X^2$ を基底とする $A$ 上の自由加群であり $(IR)^*=IR$ であるから、$h\ge0$ なる $t^hX^2$ はいずれも $(IR)^*$ に属さない。
+乗数 $\delta$ に対して、関係式 $\delta(t^hX^2)^q\in I^{[q]}R$ が成り立つのは $s_q\le hq$ のとき、かつそのときに限る。
+したがって、弱 $F$ 正則性だけから $s_q/q$ が非有界であることが従い、さらにこの命題は、十分大きいすべての $q$ に対して $s_q$ が $q^{3/2}$ の正の定数倍以上であることを示している。
+
+\subsection{素イデアル \texorpdfstring{$\pp$}{p} と Frobenius 写像}
+
+\begin{proposition}\label{prop:p-compatible}
+すべての $e\ge1$ とすべての $R$-線形写像 $\theta\colon\Fe R\to R$ に対して、$\theta(\Fe\pp)\subseteq\pp$ が成り立つ。
+\end{proposition}
+
+\begin{proof}
+$q=p^e$、$b_0\in\pp$ とする。
+定理~\ref{thm:generic} より $(\BK)_+X^{2q}\subset I^{[q]}\BK$ である。
+したがって $\pp R_\pp\cdot X^{2q}\subset I^{[q]}R_\pp$ であり、$b_0X^{2q}\in I^{[q]}R_\pp$ である。
+$\theta$ の $\pp$ における局所化を適用すると $\theta(\Fe b_0)X^2\in IR_\pp$ を得る。
+$X^2\notin IR_\pp$ であるから、元 $\theta(\Fe b_0)$ は $R_\pp$ の単元ではありえず、ゆえに $\theta(\Fe b_0)\in\pp R_\pp\cap R=\pp$ である。
+\end{proof}
+
+特に、第~\ref{sec:frobenius}~節の写像は、$\Fe\delta^\ell$ における値を単元に保ったまま $R$ に値をもつ写像に持ち上げることはできない。
+
+\subsection{主開集合、semi \texorpdfstring{$F$}{F} 正則性と準連接性}\label{subsec:epstein}
+
+Epstein は、標数 $p$ の Noether 環 $E$ について、すべての $f\in E$ に対して $E[1/f]$ が弱 $F$ 正則であるとき、$E$ を\term{semi $F$ 正則}と呼んでいる \cite[Theorem 4.15(d), Definition 4.16]{Ep}。
+次の含意関係が成り立つ。
+\[
+ \text{強 $F$ 正則}\ \Longrightarrow\ \text{$F$ 正則}\ \Longrightarrow\ \text{semi $F$ 正則}\ \Longrightarrow\ \text{弱 $F$ 正則}.
+\]
+最初の含意は、強 $F$ 正則性が局所化の下で保たれ、かつ弱 $F$ 正則性を導くことから成り立つ（第~\ref{sec:reduction}~節）。
+他の二つの含意は定義から従い、\cite[Proposition 4.18]{Ep} に述べられている。
+Epstein は、semi $F$ 正則性が弱 $F$ 正則性と同値であるかを問うている \cite[the question before Proposition 4.20]{Ep}。
+定義~\ref{def:ring} の環 $R$ については最も右の性質のみが成り立つ。すなわち、定理~\ref{thm:weak} より $R$ は弱 $F$ 正則であり、定理~\ref{thm:closure} より $R[1/t]$ は弱 $F$ 正則ではない。
+したがって $R$ は、局所環に対してさえ Epstein の問いに否定的な答えを与える。
+環 $R$ は、最初の二つの含意の逆については決定しない。
+
+Noether $\Fp$-代数 $E$ のイデアル $\ia$ に対して、Epstein は $\operatorname{Spec}E$ 上の連接イデアル層 $\widetilde{\ia}$ の tight closure $(\widetilde{\ia})^*$ を定義している。
+これはイデアルの層であり、各アフィン開部分集合上の切断全体が、その部分集合の座標環において $\widetilde{\ia}$ の切断のイデアルの tight closure をなす \cite[Theorem 2.5, Remark 4.13]{Ep}。
+$t$ で定義される $\operatorname{Spec}R$ の主開部分集合を $D(t)=\operatorname{Spec}R[1/t]$ と書く。
+
+\begin{corollary}\label{cor:sheaf}
+$\operatorname{Spec}R$ 上の連接イデアル層 $\widetilde{IR}$ の Epstein の意味での tight closure $\mathcal J=(\widetilde{IR})^*$ は準連接ではない。
+実際、$\mathcal J(\operatorname{Spec}R)=IR$ である一方、次が成り立つ。
+\[
+ \mathcal J(D(t)) \big/ \mathcal J(\operatorname{Spec}R)R[1/t]=K\cdot\overline{X^2}.
+\]
+\end{corollary}
+
+\begin{proof}
+$R$ は Noether $\Fp$-代数であるから、\cite[Theorem 2.5, Remark 4.13, Theorem 4.14]{Ep} が適用でき、アフィン開集合上の $\mathcal J$ の切断はその座標環における tight closure で与えられる。
+これにより、定理~\ref{thm:weak} より $\mathcal J(\operatorname{Spec}R)=(IR)^*=IR$ であり、定理~\ref{thm:closure} より $\mathcal J(D(t))=(IR[1/t])^*=IR[1/t]+X^2R[1/t]$ である。
+系~\ref{cor:properties}(1) より $R[1/t]/IR[1/t]\cong K[X]/(X^3)$ であるから、その商は $X^2$ の剰余類で張られる一次元 $K$-ベクトル空間である。
+もし $\mathcal J$ が準連接であれば、写像 $\mathcal J(\operatorname{Spec}R)\otimes_RR[1/t]\to\mathcal J(D(t))$ は同型になるはずである。
+\end{proof}
+
+局所スキーム $\operatorname{Spec}R$ の閉点の開近傍は $\operatorname{Spec}R$ 自身のみである。
+系~\ref{cor:properties}(1) より、環 $R/IR\cong A[X]/(X^3)$ は $1,X,X^2$ を基底とする $A$ 上の自由加群であるから、すべての $i\ge0$ に対して $t^iX^2\notin IR$ である。
+したがって、$D(t)$ 上の $\mathcal J$ の切断 $X^2$ は、$t$ の冪を掛けた後であっても、$\operatorname{Spec}R$ 上の $\mathcal J$ の切断には拡張できない。

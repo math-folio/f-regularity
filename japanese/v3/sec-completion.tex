@@ -1,0 +1,268 @@
+\section{完備化と二つの一様性問題}\label{sec:complete}
+
+本節では $R$ の完備化 $T$ に対する定理~\ref{thm:complete-intro} を証明する。すなわち、\ref{item:complete-lc} は定理~\ref{thm:lc} であり、\ref{item:complete-koszul} は定理~\ref{thm:koszul} と系~\ref{cor:kernel-rate} を合わせたものであり、\ref{item:complete-artin} は命題~\ref{prop:artin} である。
+Hochster は、完備局所環に関する二つの問題 \cite[Epilogue, Questions 3 and 5]{Ho94} に肯定的な解答が得られれば、同じ一覧の問題~2 および問題~4 も肯定的に解決されることを指摘した。
+すなわち、第~\ref{subsec:lc}~節で述べる問題~3 の特別な場合に肯定的な解答が得られれば、弱 $F$ 正則かつ局所的に excellent な環は $F$ 正則であることが導かれ、また $F$ 有限かつ弱 $F$ 正則な環に対する問題~5 に肯定的な解答が得られれば、弱 $F$ 正則な $F$ 有限環は強 $F$ 正則であることが導かれる。
+いずれの問題も $T$ に対しては否定的な解答をもつ。
+十分に大きいすべての $q$ に対して、$\mathfrak n^{\lambda_e}H^0_{\mathfrak n}(T/I^{[q]}T)=0$ を満たす最小の指数 $\lambda_e$ は $q^{3/2}$ の正の定数倍以上であり（定理~\ref{thm:lc}）、問題~5 の核が一定となる最小の段階 $r_e$ は $\sqrt q$ の正の定数倍以上である（系~\ref{cor:kernel-rate}）。
+
+補題~\ref{lem:complete} には、本節全体を通して用いる $T$ の性質をまとめる。
+その証明には系~\ref{cor:properties} ならびに定理~\ref{thm:weak} および~\ref{thm:generic} を用いる。
+系~\ref{cor:pt} ならびに第~\ref{subsec:lc}~節および第~\ref{subsec:artin}~節は補題~\ref{lem:complete} を用い、さらに第~\ref{subsec:lc}~節は命題~\ref{prop:denominator} も用いる。
+第~\ref{subsec:koszul}~節は補題~\ref{lem:complete}、命題~\ref{prop:structure}、命題~\ref{prop:artin} の元 $\zeta$ を用い、さらに系~\ref{cor:kernel-rate} については命題~\ref{prop:map} と定理~\ref{thm:weak} の証明における $\Gamma_H$ の評価を用いる。
+
+$T=\widehat R$ を $R$ の $\mm R$-進完備化とし、$\mathfrak n=\mm T$ とおく。
+$\pp$ および $I$ の $T$ への拡大をそれぞれ $\pp T$ および $IT$ と書き、Frobenius 冪 $(IT)^{[q]}$ を $I^{[q]}T$ と書く。
+
+\begin{lemma}\label{lem:complete}
+環 $T$ は 4 次元の完備な Cohen--Macaulay 正規局所整域であり、$F$ 有限かつ弱 $F$ 正則である。
+イデアル $\pp T$ は素イデアルであり、$IT$ は $\pp T$-準素イデアルであって、次が成り立つ。
+\[
+ T/\pp T=\Fp[[t]],\qquad T/IT\cong\Fp[[t]][X]/(X^3).
+\]
+さらに、$T$ において $\delta\ne0$ であり、すべての $i\ge0$ に対して $t^iX^2\notin IT$ が成り立ち、またすべての $q$ に対して $\delta X^{2q}\in I^{[q]}T[1/t]$ である。
+\end{lemma}
+
+\begin{proof}
+$R$ は標数 $p$ の excellent かつ弱 $F$ 正則な局所環であるから、その完備化 $T$ は弱 $F$ 正則であり \cite[Corollary 7.28]{HHbase}、また弱 $F$ 正則な環は正規である \cite[Theorem 6.3]{Ho22}。
+局所環であるから、これは整域である。
+完備化は次元と Cohen--Macaulay 性を保つ。
+$\Fp$ 上の 7 変数形式的冪級数環の商であることから、環 $T$ は $F$ 有限でもある。
+また、完備 Noether 局所環であるから excellent である \cite[Tag 07QW]{Stacks}。
+写像 $R\to T$ は忠実平坦であり、有限加群の完備化は $T$ とのテンソル積で与えられる \cite[Tags 00MA and 00MC]{Stacks}。
+したがって $T$ において $\delta\ne0$ であり、二つの商は $R/\pp$ および $R/IR$ の完備化である。
+後者では $X^3=0$ であるから、$(t,X)$-進位相と $t$-進位相は一致する。
+$T/IT$ において、$X$ に関する定数項が零である元は冪零である。
+定数項が非零である元は $t$ を可逆にした後に単元となるから、$\Fp[[t]]$ 上の自由性より非零因子である。
+したがって $IT$ は $\pp T$-準素イデアルである。
+基底 $1,X,X^2$ から $t^iX^2\notin IT$ が従う。
+最後の包含関係は、定理~\ref{thm:generic} の包含関係 $\delta X^{2q}\in I^{[q]}\BK$ を $T[1/t]$ へ写すことで従う。
+ここでは、tight closure が完備化と可換であることは仮定していない。
+\end{proof}
+
+$T$ の $F$-signature $s(T)$ および $T$ の $\mathfrak n$-準素イデアル $\ia$ の Hilbert--Kunz 重複度 $e_{\mathrm{HK}}(\ia)$ は、第~\ref{subsec:signature}~節と同様に、$R$ を $T$ に置き換えて定義される。
+Polstra と Tucker は、完備かつ $F$ 有限な正規局所整域 $E$ に関して二つの問題を提起している \cite[Questions 7.2 and 7.3]{PT}。
+問題~7.2 は、$e_{\mathrm{HK}}(\ia)-e_{\mathrm{HK}}(\mathfrak b)=s(E)$ を満たす、極大イデアルを根基とする $E$ の準素イデアル $\ia\subsetneq\mathfrak b$ が存在するかどうかを問うものである。
+問題~7.3 は、次の等式
+\begin{equation}\label{eq:pt-question}
+ \frac{\operatorname{frk}(\Fe E)}{[k_E^{1/q}:k_E]}=\frac{\ell_E(E/\ia^{[q]})-\ell_E(E/\mathfrak b^{[q]})}{\ell_E(\mathfrak b/\ia)}
+ \qquad\text{すべての }e\text{ に対して},
+\end{equation}
+を満たすそのような組が存在するかどうかを問うものである。ただし、$k_E$ は $E$ の剰余体であり、$\operatorname{frk}(\Fe E)$ は $\Fe E$ の自由直和因子の階数の最大値である。
+
+\begin{corollary}\label{cor:pt}
+$T$ の $F$-signature は $s(T)=0$ である。
+$T$ のすべての $\mathfrak n$-準素イデアル $\ia\subsetneq\mathfrak b$ は $e_{\mathrm{HK}}(\ia)>e_{\mathrm{HK}}(\mathfrak b)$ を満たす。
+\end{corollary}
+
+\begin{proof}
+補題~\ref{lem:complete} より $X^2\in(IT[1/t])^*\setminus IT[1/t]$ である。
+したがって $T$ は強 $F$ 正則ではない。
+$T$ は $F$ 有限な局所整域であるから、\cite[Theorem 5.1]{PT} より $s(T)=0$ が従う。
+完備性と弱 $F$ 正則性から、\cite[Corollary 5.6]{PT} により重複度の差が真に正であることが従う。
+\end{proof}
+
+補題~\ref{lem:complete} により、$T$ は完備かつ $F$ 有限な正規局所整域であり、その剰余体 $\Fp$ は完全体である。
+系~\ref{cor:pt} により、$s(T)=0$ であるから、$T$ の $\mathfrak n$-準素イデアルのいかなる組 $\ia\subsetneq\mathfrak b$ も問題~7.2 の等式を満たさない。
+また、そのような組はいずれも \eqref{eq:pt-question} を満たさない。実際、$E=T$ とすると左辺は $\operatorname{frk}(\Fe T)$ であり、両辺を $q^4$ で割って極限をとると、左辺は $s(T)=0$ を与えるのに対し、右辺は正の数 $(e_{\mathrm{HK}}(\ia)-e_{\mathrm{HK}}(\mathfrak b))/\ell_T(\mathfrak b/\ia)$ を与えるからである。
+したがって $T$ は \cite[Questions 7.2 and 7.3]{PT} に否定的な解答を与える。
+
+\subsection{局所コホモロジーにおける零化指数}\label{subsec:lc}
+
+極大イデアル $\mathfrak n_E$ をもつ Noether 局所環 $E$ のイデアル $\ia$ に対して、部分加群 $H^0_{\mathfrak n_E}(E/\ia)$ は $\mathfrak n_E$ のある冪によって零化される $E/\ia$ の元全体からなる。
+上昇鎖 $0:_{E/\ia}\mathfrak n_E^r$ は停留するので、$\mathfrak n_E$ のある冪が $H^0_{\mathfrak n_E}(E/\ia)$ を零化する。
+完備局所環 $E$ に対して、Hochster の問題~3 は、巡回加群 $E/\ia$ の場合に、すべての $q$ に対して $\mathfrak n_E^{\beta q}$ が $H^0_{\mathfrak n_E}(E/\ia^{[q]})$ を零化するような定数 $\beta$ が存在するかどうかを問うものである \cite[Epilogue, Question 3]{Ho94}。
+そこでは、$E$ が弱 $F$ 正則であり、$\ia$ が $\dim E/P=1$ を満たす素イデアル $P$ を根基とする準素イデアルである特別な場合が取り上げられている。
+
+\begin{theorem}\label{thm:lc}
+$q=p^e$ に対して次のように定める。
+\[
+ \lambda_e=\min\{r\ge0:\mathfrak n^r H^0_{\mathfrak n}(T/I^{[q]}T)=0\}.
+\]
+このとき、次が成り立つ。
+\[
+ \liminf_{e\to\infty}\frac{\lambda_e}{q^{3/2}}\ge\sqrt{\frac{2}{27}} .
+\]
+\end{theorem}
+
+\begin{proof}
+補題~\ref{lem:complete} により、$T/I^{[q]}T$ における $\delta X^{2q}$ の類 $\xi_e$ は $t$ のある冪によって零化される。
+$\sqrt{I^{[q]}T+tT}=\mathfrak n$ であるから、$\xi_e\in H^0_{\mathfrak n}(T/I^{[q]}T)$ である。
+$R\to T$ は忠実平坦であるから、$r\ge0$ に対して $t^r\xi_e=0$ が成り立つことと $t^r\delta X^{2q}\in I^{[q]}R$ であることは同値である。
+命題~\ref{prop:denominator} により、そのような最小の $r$ は $s_q$ である。
+$t^{\lambda_e}\xi_e=0$ であるから $\lambda_e\ge s_q$ であり、命題~\ref{prop:denominator} から所望の評価が得られる。
+\end{proof}
+
+補題~\ref{lem:complete} により、$T$ は完備な弱 $F$ 正則局所環であり、$IT$ は $\dim T/\pp T=1$ を満たす素イデアル $\pp T$ を根基とする準素イデアルである。
+したがって、$T$ と $IT$ は問題~3 の特別な場合の仮定をすべて満たす。
+定理~\ref{thm:lc} の証明により、各整数 $\beta\ge1$ に対して、十分に大きいすべての $q$ で $\mathfrak n^{\beta q}\xi_e\ne0$ が成り立つ。
+ゆえに $T$ は、すでにこの特別な場合において \cite[Epilogue, Question 3]{Ho94} に否定的な解答を与える。
+Trung と Truong \cite[Theorem A(1)]{TT} は、標数 2 の 4 次元次数付き正規超曲面と、商が 2 次元である高さ 2 の素イデアルであって、問題~3 におけるような定数 $\beta$ が存在しないものを報告している。
+定理~\ref{thm:lc} では標数は任意であり、商 $T/\pp T$ の次元は 1 である。
+
+\subsection{有限生成部分加群で検出されない tight closure}\label{subsec:artin}
+
+本小節では定理~\ref{thm:complete-intro}\ref{item:complete-artin} を証明する。
+$T$-加群 $U$ に対する加群 $\mathcal F^e(U)=T\otimes_{F^e,T}U$ および $U$ の部分加群の tight closure は、第~\ref{subsec:test-exponent}~節で定義されている。
+とくに、ある $0\ne d\in T$ が存在して、十分に大きいすべての $e$ に対して $\mathcal F^e(U)$ において $d(1\otimes\xi)=0$ を満たすならば、元 $\xi\in U$ は $U$ における零の tight closure $0_U^*$ に属する。
+$0_U^{*{\mathrm{fg}}}$ を、すべての有限生成部分加群 $U'\subseteq U$ にわたる $0_{U'}^*$ の和集合として定義する。
+いずれの帰属条件も加群準同型によって保たれる。
+Lyubeznik と Smith は、excellent 局所環上の Artin 加群 $U$ に対して、$U$ の部分加群の $U$ における tight closure は、その部分加群と $U'$ との共通部分の $U'$ における tight closure をすべての有限生成部分加群 $U'\subseteq U$ にわたってとった和集合に等しいと予想した \cite[Conjecture 8.1]{LS01}。
+零部分加群に対して、この予想は $0_U^*=0_U^{*{\mathrm{fg}}}$ であることを主張する。
+
+\begin{proposition}\label{prop:artin}
+$\overline T=T/IT$ および $U=\overline T[1/t]/\overline T$ とおく。このとき、$T$-加群 $U$ は Artin 加群であり、次が成り立つ。
+\[
+ 0_U^{*{\mathrm{fg}}}=0,\qquad 0\ne \zeta=\frac{X^2}{t}+\overline T\ \in 0_U^* .
+\]
+\end{proposition}
+
+\begin{proof}
+$\overline T$ は $\Fp[[t]]$ 上階数 3 の自由加群であるから、$\Fp[[t]]$ 加群 $U$ は $(\Fp((t))/\Fp[[t]])^3$ に同型である。
+$\Fp((t))/\Fp[[t]]$ のすべての真部分加群は $t^{-h}\Fp[[t]]/\Fp[[t]]$ の形をしており、有限長をもつ。
+実際、極の位数がいくらでも大きい元を含む部分加群は加群全体であり、極の位数が有界な非零部分加群は極の位数が最大の元によって生成される。
+したがって $U$ は $\Fp[[t]]$ 上の Artin 加群であり、ゆえに $T$ 上の Artin 加群である。
+$\overline T$ の基底から $\zeta\ne0$ であることがわかる。
+
+有限生成部分加群を一つとると、それはある $h$ に対して次の $U_h$ に含まれる。
+\[
+ U_h=t^{-h}\overline T/\overline T\cong T/(IT+t^hT).
+\]
+$T$ のイデアル $\ia$ に対して $\mathcal F^e(T/\ia)=T/\ia^{[q]}$ であるから、$0_{T/\ia}^*=\ia^*/\ia$ である。
+$T$ は弱 $F$ 正則であるから、巡回加群 $U_h$ に対して $0_{U_h}^*=0$ が成り立つ。
+これにより $0_U^{*{\mathrm{fg}}}=0$ が示される。
+一方で、テンソル積の右完全性と局所化により次が得られる。
+\[
+ \mathcal F^e(U)\cong
+ \operatorname{coker}\bigl(T/I^{[q]}T\longrightarrow (T/I^{[q]}T)[1/t]\bigr).
+\]
+上に示した矢印の単射性は必要としない。
+元 $1\otimes\zeta$ は $X^{2q}/t^q$ の類に対応し、補題~\ref{lem:complete} により $\delta$ はこの類を零化する。
+\end{proof}
+
+環 $T$ は完備であり、したがって excellent であって、$U$ は $0_U^{*{\mathrm{fg}}}\ne0_U^*$ を満たす $T$ 上の Artin 加群である。
+ゆえに命題~\ref{prop:artin} は \cite[Conjecture 8.1]{LS01} を反証しており、対象となる部分加群は $U$ の零部分加群である。
+元 $\zeta$ はすべての $h\ge1$ に対して $U_h$ に属し、そこでは $T/(IT+t^hT)$ における $t^{h-1}X^2$ の類に対応する。
+$\mathcal F^e(U)$ の元 $\delta(1\otimes\zeta)$ はすべての $e$ に対して零であるのに対し、固定された各 $h$ については $0_{U_h}^*=0$ であるから、$\mathcal F^e(U_h)$ の元 $\delta(1\otimes\zeta)$ は無限に多くの $e$ に対して非零である。
+
+\subsection{標準イデアルの Koszul コホモロジー}\label{subsec:koszul}
+
+$T$ の\term{標準イデアル}とは、$T$ の標準加群 $\omega_T$ に同型なイデアル $\omega\subset T$ のことである。
+標準イデアルが存在することを確認する。
+命題~\ref{prop:structure} により、$T$ は $\mathcal O=\Fp[[t,X,Y,Z]]$ 上の有限自由加群である。
+実際、$B/(t,X,Y,Z)$ において $a^2=b^2=c^2=0$ であるから、$\mm$ は $(t,X,Y,Z)$ の上にある唯一の極大イデアルであり、二つの完備化位相は一致する。
+正則局所環 $\mathcal O$ は正規化双対化複体 $\mathcal O[4]$ をもつ。
+有限局所写像に対する双対性により $\omega_T=\Hom_{\mathcal O}(T,\mathcal O)$ が得られる \cite[Tags 0AX1 and 0AWS]{Stacks}。
+商体上では、これは有限次拡大 $\operatorname{Frac}(T)/\operatorname{Frac}(\mathcal O)$ の線形双対となり、それは大きい方の体上で 1 次元である。
+$\mathcal O$ 上の自由性から、$\omega_T$ のこの双対への埋め込みが得られる。
+分母を払うことで、これは $T$ のイデアルとして実現される。
+
+$\omega$ を $T$ の標準イデアルとする。
+$T$ の任意のパラメータ系 $\mathbf y=(y_1,\ldots,y_4)$ に対して、$\pi_{\mathbf y}=y_1\cdots y_4$ および $Q_i=(y_1^i,\ldots,y_4^i)T$ と書く。
+次の写像を考える。
+\[
+ \theta_{e,r}\colon \omega^{[q]}/Q_q \omega^{[q]}
+ \ \xrightarrow{\ \cdot \pi_{\mathbf y}^{q(r-1)}\ }\ \omega^{[q]}/Q_{qr} \omega^{[q]}
+ \qquad (r\ge1).
+\]
+ここで $Q_i\omega^{[q]}$ は二つのイデアルの積であるから、始域と終域は $T$-加群 $\omega^{[q]}$ の商である。
+固定された各 $e$ に対して始域は有限長をもつので、増大する核の列は停留する。
+問題~5 は、完備な Cohen--Macaulay 局所整域、その標準加群に同型なイデアル、パラメータ系、およびこの種の乗法写像に対して立てられており、ここではそれらを上で定義した写像 $\theta_{e,r}$ として解釈する。
+その問題は、パラメータ系を一つ選び、さらに $e$ に依存しない整数 $r_0$ を選んで、すべての $r\ge r_0$ とすべての $e$ に対し $\ker\theta_{e,r}=\ker\theta_{e,r_0}$ が成り立つようにできるかを問うている。
+定理~\ref{thm:koszul} の証明では、$T$ の剰余体の単射包は加群 $\omega/Q_i\omega$ の帰納極限であり、その中での零の tight closure の元が、$e$ に依存する段階 $r$ に対する $\ker\theta_{e,r}$ の元を与える。
+
+\begin{theorem}\label{thm:koszul}
+$T$ のすべての標準イデアル $\omega$、すべてのパラメータ系 $\mathbf y$、およびすべての $r_0\ge1$ に対して、次を満たす $e\ge1$ と $r>r_0$ が存在する。
+\[
+ \ker\theta_{e,r_0}\subsetneq\ker\theta_{e,r}.
+\]
+\end{theorem}
+
+\begin{proof}
+$E_T$ を剰余体の単射包とする。
+$T$ は完備な Cohen--Macaulay 局所環であるから、その正規化双対化複体は $\omega[4]$ である。
+したがって、\cite[Tags 0AWS and 0A82]{Stacks} および \v{C}ech 複体の最高次数により
+\[
+ E_T\simeq H^4_{\mathfrak n}(\omega)
+   \simeq \varinjlim_{i\ge1} \omega/Q_i\omega
+ \qquad\text{（推移写像は }{\cdot \pi_{\mathbf y}}\text{ で与えられる）}
+\]
+を得る。
+$\omega$ は極大 Cohen--Macaulay 加群であるから、$\mathbf y$ は $\omega$ 上の正則列である。
+したがって $(Q_{i+1}\omega:_\omega \pi_{\mathbf y})=Q_i\omega$ であり、推移写像は単射である。
+このコロン等式を得るには、各 $y_j$ によるコロンを順次とればよい。
+他の三つのパラメータの冪を法として $y_j$ は非零因子であるから、各段階では $y_j$ の指数のみが 1 下がる。
+とくに、第 1 段階 $\omega/Q_1\omega$ は $E_T$ の非零部分加群である。
+単射包の本質性により、それは socle $0:_{E_T}\mathfrak n$ を含む。
+
+命題~\ref{prop:artin} の元 $\zeta$ は $\mathfrak n$ によって零化される。
+実際、$\overline T=T/IT$ の極大イデアルは $(t,X)$ であり、$t\zeta=X^2+\overline T=0$ かつ $X\zeta=0$ である。
+$E_T$ は単射加群であるから、$T\zeta$ から $E_T$ の socle の上への同型写像は写像 $U\to E_T$ に拡張される。
+第 1 段階における $\zeta$ の像を $g\in\omega$ で代表させる。
+このとき $g\notin Q_1\omega$ であり、すべての $e$ に対して $\mathcal F^e(E_T)$ において $\delta(1\otimes\bar g)=0$ である。ただし、$\bar g$ は $E_T$ における $g$ の像を表す。
+
+この消滅を $\theta_{e,r}$ に関する条件に言い換える。
+関手 $\mathcal F^e$ は帰納極限と可換であり、各段階において次の自然な全射が存在する。
+\[
+ \mathcal F^e(\omega/Q_i\omega)\longrightarrow \omega^{[q]}/Q_{iq}\omega^{[q]},
+ \qquad f\otimes\bar g'\longmapsto f\,(g')^q\qquad(f\in T,\ g'\in\omega).
+\]
+右辺の推移写像は $\pi_{\mathbf y}^q$ 倍写像であり、これらの全射は推移写像と可換である。
+したがって、$\delta g^q$ の類は右辺の帰納極限において消える。
+ゆえに、各 $e$ に対して $\theta_{e,r}(\overline{\delta g^q})=0$ となる段階 $r$ が存在する。
+ここでは $\mathcal F^e(\omega)\to \omega^{[q]}$ の単射性は用いていない。
+
+もし $r_0$ がすべての $e\ge1$ に共通する停留段階であるとすると、$e\ge1$ を満たすすべての $q=p^e$ に対して次が成り立つ。
+\[
+ \delta\bigl(\pi_{\mathbf y}^{r_0-1}g\bigr)^q
+    \in Q_{qr_0}\omega^{[q]}=(Q_{r_0}\omega)^{[q]}.
+\]
+右辺は固定されたイデアルの Frobenius 冪である。
+$\delta\ne0$ であり $T$ は弱 $F$ 正則であるから、$\pi_{\mathbf y}^{r_0-1}g\in Q_{r_0}\omega$ を得る。
+したがって第 1 段階の非零元が段階 $r_0$ で消えることになり、推移写像の単射性に反する。
+\end{proof}
+
+定理~\ref{thm:koszul} により、$T$ のいかなる標準イデアルおよびいかなるパラメータ系に対しても、すべての $r\ge r_0$ およびすべての $e$ に対して $\ker\theta_{e,r}=\ker\theta_{e,r_0}$ を満たす整数 $r_0$ は存在しない。
+補題~\ref{lem:complete} により、$T$ は完備な Cohen--Macaulay 局所整域であり、かつ $F$ 有限で弱 $F$ 正則である。
+したがって $T$ は \cite[Epilogue, Question 5]{Ho94} に否定的な解答を与える。
+
+次の系は、核が一定となる最小の段階を下から評価するものである。
+$Q_1$ は $\mathfrak n$-準素イデアルであるから、$t$ のある冪は $Q_1$ に属する。
+
+\needspace{6\baselineskip}
+\begin{corollary}\label{cor:kernel-rate}
+$\omega$ と $\mathbf y$ を固定し、すべての $r'\ge r$ に対して $\ker\theta_{e,r'}=\ker\theta_{e,r}$ となる最小の $r\ge1$ を $r_e$ とする。
+$t^m\in Q_1$ を満たすすべての整数 $m\ge1$ に対して、次が成り立つ。
+\[
+ \liminf_{e\to\infty}\frac{r_e}{\sqrt q}\ \ge\ \frac{1}{4m}\sqrt{\frac{2}{27}} .
+\]
+$y_1=t$ であるならば、右辺は $\sqrt{2/27}$ に置き換えることができる。
+\end{corollary}
+
+\begin{proof}
+十分に大きい $q$ に対して、$\ell=1$ とした定理~\ref{thm:weak} の証明と同様に $3T_H+4\le q-1$ を満たす最大の整数を $H$ とし、$M_e=\lfloor\Gamma_H/q\rfloor$ とおく。
+その証明における評価 $\Gamma_H=\sqrt{2/27}\,q^{3/2}+O(q)$ により、$M_e=\sqrt{2/27}\sqrt q+O(1)$ である。
+十分に大きいすべての $q$ に対して、$\ell=1$、$M=M_e$、$j=0$ として命題~\ref{prop:map} を適用し、$\mm$ で局所化して完備化することにより、次の $T$-線形写像を得る。
+\[
+ \Phi_e\colon\Fe T\longrightarrow T/t^{M_e}T,\qquad \Phi_e(\Fe\delta)=1.
+\]
+実際、$\Fe R$ は有限加群であり、$(\mm R)^i\Fe R=\Fe((\mm^{[q]}R)^i)$ が成り立つ。
+固定された各 $e$ に対してイデアル $\mm^{[q]}R$ は $\mm R$-準素イデアルであるから、この完備化は $\Fe T$ である。
+
+定理~\ref{thm:koszul} の証明の第 2 段落および第 3 段落により、すべての $e\ge1$ に対してある $r$ が存在して $\delta g^q$ の類が $\ker\theta_{e,r}$ に属するような元 $g\in\omega\setminus Q_1\omega$ が得られる。
+$r_e$ の定義より、この類は $\ker\theta_{e,r_e}$ に属する。
+$g_e=\pi_{\mathbf y}^{r_e-1}g$ とおく。
+このとき、各 $e$ に対して $\delta g_e^q\in Q_{qr_e}\omega^{[q]}=(Q_{r_e}\omega)^{[q]}$ である。
+$\Phi_e$ を適用して $g_e\in \omega$ を用いると、次が得られる。
+\[
+ g_e\in Q_{r_e}\omega+(\omega\cap t^{M_e}T).
+\]
+一方で、推移写像の単射性から $g_e\notin Q_{r_e}\omega$ である。
+上昇鎖 $(\omega:_T t^i)$ は、ある $i_0\ge0$ に対して $i\ge i_0$ で一定となる。
+$M_e\ge i_0$ に対して $\omega\cap t^{M_e}T=t^{M_e}(\omega:_T t^{i_0})\subseteq t^{M_e-i_0}\omega$ が成り立つ。
+したがって $t^{M_e-i_0}\notin Q_{r_e}$ である。
+
+$Q_1$ の四つの生成元を $4(r-1)+1$ 個掛けた積では、少なくとも一つが $r$ 回現れるので、$Q_1^{4(r-1)+1}\subseteq Q_r$ である。
+したがって $M_e-i_0<m(4(r_e-1)+1)$ となり、所望の評価が得られる。
+$y_1=t$ であるならば、$t^{r_e}\in Q_{r_e}$ から直接に $M_e-i_0<r_e$ が得られる。
+\end{proof}

@@ -1,0 +1,193 @@
+\appendix
+\section{Lean による検証}\label{app:lean}
+
+定理~\ref{thm:main} および~\ref{thm:one-element}、ならびに表~\ref{tab:lean} に挙げたその他の結果に対応する命題は、Lean~4.36.0 およびコミット \texttt{fc4f59e577fe} の mathlib において検証された。
+Lean のソースコードはリポジトリ
+\begin{center}
+\url{https://github.com/math-folio/f-regularity}
+\end{center}
+のディレクトリ \texttt{formalization/} にあり、同じリポジトリの報告書 \texttt{verification/2026-12-14-f-regularity-fresh-replay.md} が、検証済みのソーススナップショットをチェックサムによって特定し、検証された命題を記述している。
+本付録では、本稿に記載されたどの結果が表~\ref{tab:lean} に行をもち、何が確認され、何が確認されていないかを述べる。
+
+\paragraph{論文との対応。}
+表~\ref{tab:lean} は、本付録において Lean の宣言名を挙げる本稿記載の結果と、それらの宣言を一覧にしたものである。
+ある行の宣言が本稿に記載された結果の一部のみを述べている場合には、第 3 列の備考にその旨を記しており、一部の行については表の後の本文に詳細を述べている。
+備考のない行は、その行の宣言を合わせたものが本稿に記載された結果を述べていることを意味する。
+表に行をもたない本稿記載の結果は、表の後に列挙している。
+宣言名は名前空間 \texttt{FRegularity} からの相対名である。
+各宣言はそれぞれの行に記載された結果の対象、すなわち、$S$ の斉次式およびイデアル $J_\sigma$、代数 $B$ およびその $t$ を法とする還元、生成ファイバー $\BK$、定義~\ref{def:ring} の環 $R$ とその局所化 $R[1/t]$ および $R_\pp$、$R$ の完備化 $T$、ならびに補題~\ref{lem:affine} については第~\ref{sec:affine}~節の環 $C$ および $C[1/t]$ に関するものである。
+補題~\ref{lem:split}、命題~\ref{prop:structure}、ならびに命題~\ref{prop:system} および~\ref{prop:PH} の行では、ほとんどの宣言は $A$ の代わりにより一般の係数環上の同じ構成に対して述べられており、補題~\ref{lem:delta} の行の最初の宣言は整域であるような $B$ のすべての局所化に対して述べられている。これらは、表の後で述べるように、本稿の環に特殊化される。
+定理~\ref{thm:locus} および~\ref{thm:plus} の行にある 2 つの宣言は、それらの行の備考が示す通り、述べられた性質をもつ環の存在を主張するものである。
+宣言名において、\texttt{interpolationClosedRing} は $R$ を、\texttt{completedVertex} は $T$ を表す。また、\texttt{affineLeast} は命題~\ref{prop:denominator} の指数 $s_q$ であり、\texttt{hatIndex} は定理~\ref{thm:lc} の整数 $\lambda_e$ である。
+
+主宣言 \texttt{PaperMain.closed\_vertex\_main} は、各素数 $p$ に対し、全体を通して同一の $t$、$I$、$X$、$\pp$、および $\delta$ をもつ環 $R$ についての単一の命題である。
+その構成要素は以下の通りである。
+環 $R$ は標数 $p$ の Noether 局所整域であり、$\Fp$ 上本質的有限型、excellent、かつ $F$ 有限である。
+その次元は 4 であり、長さ 4 の正則列をもち、埋め込み次元は 7 である。
+それは弱 $F$ 正則であり、かつ強 $F$ 正則ではない。さらに $\delta\ne0$ であり、すべての $e$ に対し、$1$ を $\Fe\delta$ の類に送る写像 $R/IR\to\Fe R\otimes_RR/IR$ は単射ではなく、また $\Fe\delta$ を $1$ に送る $R$-線形写像 $\Fe R\to R$ は存在しない。
+イデアル $\pp$ は $t\notin\pp$ を満たす高さ 3 の素イデアルである。
+$X$ を $X$ の類に送る $A$-代数の同型 $A[X]/(X^3)\cong R/IR$ が存在し、かつ $(IR)^*=IR$ である。
+$E=R[1/t]$ および $E=R_\pp$ のそれぞれに対して、$X$ を $X$ の類に送る同型 $K[X]/(X^3)\cong E/IE$ が存在し、$(IE)^*=IE+X^2E$ が成り立ち、イデアル $(IE)^*$ は $IE$ および $(IR)^*E$ を真に含み、かつ $E$ は弱 $F$ 正則ではない。
+定理~\ref{thm:one-element} の最後の主張、すなわち商 $(IR[1/t])^*/(IR)^*R[1/t]$ が $X^2$ の類で張られる 1 次元 $K$-ベクトル空間であるという主張は、主宣言の構成要素ではなく、系~\ref{cor:sheaf} の行に挙げた宣言 \texttt{PaperEpstein.interpolation\_away\_defect\_line} である。
+
+{\small
+\newcommand{\lean}[1]{\nolinkurl{#1}}%
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.47\linewidth}>{\raggedright\arraybackslash}p{.22\linewidth}@{}}
+\caption{本稿に記載された結果と対応する Lean の宣言。}\label{tab:lean}\\
+\toprule
+結果 & 宣言 & 備考\\
+\midrule
+\endfirsthead
+\toprule
+結果 & 宣言 & 備考\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+定理~\ref{thm:main}、\ref{thm:one-element}；系~\ref{cor:properties}(3)；定理~\ref{thm:weak} &
+\lean{PaperMain.closed_vertex_main} &
+表の前に列挙した構成要素からなる 1 つの統合された命題\\
+系~\ref{cor:properties}(3) における $R$ の excellent 性 &
+\lean{interpolationClosedRing_excellent} &
+統合された命題の構成要素でもある。引用した一般定理を用いず、この環に対して証明されている\\
+補題~\ref{lem:split} &
+\lean{PaperIntegral.integral_split}, \lean{PaperIntegral.integral_rank}, \lean{interpolationGluing}, \lean{interpolationSaturation} &
+(2) は各 $B_n$ ではなく $B$ に対して述べられている\\
+命題~\ref{prop:structure} &
+\lean{PaperFreeBasis.interpolationPaperBasis}, \lean{PaperPresentation.sixVariablePresentation}, \lean{PaperLiteralStructure.large_algebraicIndependent} &
+(3)、(4)、および (1) の関係式。表の後の本文を参照\\
+注意~\ref{rem:geometry} &
+\lean{PaperNinePointGeometry.generic_piece_iff_nine_point_powers} &
+標数が 3 でない場合\\
+命題~\ref{rem:special-fibre} &
+\lean{PaperSpecialFiber.gradedQuotientEquiv}, \lean{PaperSpecialFiber.stronglyFRegular_specialGraded}, \lean{PaperSpecialFiber.closedSpecialFiber_jump} &
+表の後の本文を参照\\
+補題~\ref{lem:delta}、命題~\ref{prop:criterion} &
+\lean{PaperReduction.delta_power_witness_localization}, \lean{PaperReduction.weaklyFRegular_of_graded_approximations} &
+補題~\ref{lem:delta} については (2) のみ\\
+命題~\ref{prop:system}、\ref{prop:PH} &
+\lean{PaperInterpolation.unique_solution}, \lean{PaperInterpolation.homogeneous_polynomial} & \\
+命題~\ref{prop:map} &
+\lean{PaperPrecision.graded_approximation_of_feasible_cut} & \\
+定理~\ref{thm:generic} &
+\lean{PaperAudit.interpolation_generic_containments} &
+$\BK$ の正次イデアル全体に対する両方の包含関係および $\delta X^{2q}\in I^{[q]}\BK$。$X^2\in(IE)^*$ は定理~\ref{thm:closure} の行にある\\
+系~\ref{cor:not-strong} &
+\lean{interpolationClosedRing_failures} &
+純粋性の不成立。$R$ が強 $F$ 正則でないことは統合された命題にある\\
+定理~\ref{thm:closure} &
+\lean{PaperEdge.interpolation_generic_algebra_exact}, \lean{PaperEdge.interpolation_away_exact}, \lean{PaperEdge.interpolation_stalk_exact} &
+等式部分。$(IE)^*\ne IE$ は $R[1/t]$ および $R_\pp$ については統合された命題にあり、$\BK$ については名前を挙げたどの宣言にもない\\
+命題~\ref{prop:denominator} &
+\lean{PaperPrecision.affineLeast_vertex}, \lean{PaperPrecision.affineLeast_liminf} &
+両方の主張\\
+命題~\ref{prop:p-compatible} &
+\lean{PaperMain.closed_vertex_cartier} & \\
+第~\ref{subsec:epstein}~節、系~\ref{cor:sheaf} &
+\lean{PaperEpstein.interpolation_principal_open_not_weak}, \lean{PaperEpstein.interpolation_epstein_ideal_subsheaf_not_quasiCoherent}, \lean{PaperEpstein.interpolation_away_defect_line} &
+表の後の本文を参照\\
+補題~\ref{lem:exact-traces} &
+\lean{PaperTests.interpolationClosedRing_exact_traceSections}, \lean{PaperMain.closed_vertex_frobenius_splits} &
+写像 $\psi_j$。第 2 文は述べられていない。2 番目の宣言は Frobenius の分裂（$j=0$）である\\
+定理~\ref{thm:tests} &
+\lean{PaperTests.closedRing_big_test_exact}, \lean{PaperTests.closedRing_finitisticTestIdeal_eq_top}, \lean{PaperTests.parameterLocalization_big_test_exact}, \lean{PaperTests.parameterLocalization_finitistic_test_exact}, \lean{PaperTests.lineStalk_big_test_exact}, \lean{PaperTests.lineStalk_finitistic_test_exact} &
+等式部分。真の包含関係および $E=\tau_{\mathrm{fg}}(R)E$ はこれらの命題に含まれない\\
+命題~\ref{prop:anticanonical} &
+\lean{PaperAnti.closed_anti_puncture}, \lean{PaperAnti.closed_not_QGorenstein} &
+明示的なイデアルに対して。表の後の本文を参照\\
+系~\ref{cor:signature} &
+\lean{PaperTests.closedRing_frobeniusQuotient_exact}, \lean{PaperFree.closedVertex_signature_corollary} & \\
+系~\ref{cor:test-exponent} &
+\lean{PaperTests.fiberIdeal_testExponent_iff}, \lean{PaperTests.uniform_testExponent_iff} & \\
+系~\ref{cor:splinter} &
+\lean{PaperSplinter.closed_splinter}, \lean{PaperSplinter.three_dimensional_splinter} & \\
+補題~\ref{lem:complete} &
+\lean{completedVertex_counterexample}, \lean{completedVertex_complete}, \lean{PaperFree.completedVertex_normal}, \lean{PaperQuotientIso.completedVertex_cubic}, \lean{completedVertex_dimension}, \lean{PaperCM.completed_parameter_certificate}, \lean{completedVertex_regularObstruction} &
+Cohen--Macaulay 性は長さ 4 の正則列として述べられている\\
+系~\ref{cor:pt} &
+\lean{PaperFree.completedVertex_real_signature}, \lean{PaperFree.completedVertex_hk_limit}, \lean{PaperFree.completedVertex_hk_gap}, \lean{PaperFree.completedVertex_real_PT73}, \lean{PaperFree.completedVertex_no_PT_pair} &
+最後の 2 つの宣言は \cite[Questions 7.2 and 7.3]{PT} に関するものであり、一方は十分大きいすべての $e$ に対する狭義不等式を述べ、他方は二つの問いのいずれにも否定的に答える\\
+定理~\ref{thm:lc} &
+\lean{PaperPrecision.vertex_hatIndex_liminf} & \\
+命題~\ref{prop:artin} &
+\lean{PaperArtin.completedVertex_artinian_obstruction} & \\
+定理~\ref{thm:koszul}、系~\ref{cor:kernel-rate} &
+\lean{PaperDual.vertex_series_kernels}, \lean{PaperPrecision.vertex_kernel_liminf} &
+$\Hom_{\mathcal O}(T,\mathcal O)$ に同型なすべてのイデアルおよびすべてのパラメータ系に対して。表の後の本文を参照\\
+補題~\ref{lem:affine} &
+\lean{PaperAffine.affine_all_powers} & \\
+定理~\ref{thm:locus} &
+\lean{WeakLocus.affineQ6} &
+存在命題。表の後の本文を参照\\
+定理~\ref{thm:plus} &
+\lean{PaperAffine.brenner83} &
+存在命題。表の後の本文を参照\\
+\end{longtable}}
+
+本稿に記載された以下の結果は表~\ref{tab:lean} に行をもたない：補題~\ref{lem:monic}、系~\ref{cor:properties}(1) および~(2)、補題~\ref{lem:weights} および~\ref{lem:rows}、系~\ref{cor:disjoint}、ならびに補題~\ref{lem:divisibility}、\ref{lem:frobenius-power}、\ref{lem:restriction}、\ref{lem:edge}、\ref{lem:descent}、\ref{lem:last}、および~\ref{lem:regular-away}。
+形式化にはこれらと同じ主題の一部に関する命題が含まれている。すなわち、検証報告書では、係数による判定および正規単項式による判定、$B/I$ の局所性、$B$ のある局所化と生成元のうち 3 つおよびそれらの逆元によって生成される部分代数との同一視、行および重みの評価、三角形の辺上の次元、ならびに生成ファイバー上の降下が挙げられている。
+本付録は、これらの命題が本稿に記載された命題そのものであるとは主張しない。
+定理~\ref{thm:tests-intro}、\ref{thm:complete-intro}、および~\ref{thm:affine-intro} は第~\ref{sec:tests}--\ref{sec:affine}~節の結果を再掲したものであり、独立した宣言は持たない。
+定義、注意~\ref{rem:geometry} 以外の注意、例~\ref{ex:rows}、および本文中で述べられた主張は、いずれかの行で明示的に挙げられている場合を除き、表に行をもたない。
+
+命題~\ref{rem:special-fibre} の行にある 3 つの宣言は、$B/tB$ と、$\Fp$ 上で定義~\ref{def:ring} の公式において $t$ を $0$ で置き換えて定まる代数との同型、その代数の強 $F$ 正則性、および $R/tR$ は強 $F$ 正則である一方で $R$ はそうではないという命題である。
+この代数を命題の単項式不等式によって記述するものは、別の宣言 \texttt{PaperSpecialFiber.mem\_zero\_iff\_support} である。
+命題~\ref{prop:denominator} の行では、指数 \texttt{affineLeast} は $I^{[q]}B$ に対する最小指数として定義されている。最初の宣言は、それが $I^{[q]}R$ に対する最小指数でもあることを述べ、2 番目の宣言はその下極限を述べている。
+
+補題~\ref{lem:split} の行では、3 番目の宣言が主張~(1) であり、4 番目の宣言は $t^MS$ に属する $B$ の元全体がイデアル $t^MB$ をなすことを述べている。各 $B_n$ に対する主張~(2) は斉次成分をとることによって従う。
+命題~\ref{prop:structure} の行では、最初の 2 つの宣言は定義であり、すなわち 7 個の元で添字づけられた $A[X,Y,Z]$ 上の $B$ の基底、および $B$ と、6 変数多項式環を 4 つの関係式 \eqref{eq:quadratic} および~\eqref{eq:cubic} で割った商との同型である。表には載っていないがこれらの定義を構成する写像について述べられた補題が、基底ベクトルが $\mathcal E$ の元であること、変数の像が $a,b,c,X,Y,Z$ であること、および核を与えている。また、(1) における $B_1$ への帰属および (2) における加群 $B_n$ の基底は、この行の宣言では述べられていない。
+第~\ref{subsec:epstein}~節および系~\ref{cor:sheaf} の行では、最初の二つの宣言は定義であり、定義本体から推論される型がその主張である。一つ目は $R[1/t]$ が弱 $F$ 正則でないことを述べる。二つ目は、mathlib の構造体 \texttt{IdealSheafData} の意味での $\operatorname{Spec}R$ 上の準連接イデアル層であって、どのアフィン開部分集合上でも切断全体が、ここで形式化した $\widetilde{IR}$ の tight closure 部分層の切断全体と一致するものは存在しない、という主張である。semi $F$ 正則性そのものはこれらの宣言には現れない。
+その行の 3 番目の宣言は、層の切断ではなく $R[1/t]$ のイデアルに対する商を計算しており、等式 $\mathcal J(\operatorname{Spec}R)=IR$ は統合された命題の中で $(IR)^*=IR$ として現れる。
+
+命題~\ref{prop:anticanonical} の行では、$J=(a,b,c)R$ とおく。
+最初の宣言は、代数 $\bigoplus_{n\ge0}(a^n:J^n)$ を $\mm R$ 以外の指定された高さ 3 の素イデアルで局所化したものが Noether 環ではないことを述べ、2 番目の宣言は $n\ge1$ に対して $(J^n)^{**}$ が $R$ に同型ではないことを述べている。
+表にはない追加の宣言 \texttt{PaperAnti.closed\_canonical}、\texttt{PaperAnti.closed\_anti\_ideal}、\texttt{PaperAnti.closed\_inverse\_power}、および \texttt{PaperAnti.closed\_inverse\_ring\_mem} は、$R$ がその上で階数 7 の自由加群となるある 4 次元正則局所環 $A_0$ に対して $J$ が $\Hom_{A_0}(R,A_0)$ に同型であること、$(a):J$ が $J$ の双対に同型であること、および $\mathfrak h=(a):J$ とすべての $n$ に対して $(a^n:J^n)=(a^n:(a^n:\mathfrak h^n))$ が成り立つことを述べている。これら四つのうち最後の宣言は、この等式をこれらの成分をもつ次数付き代数に対して言い換えている。
+$\Hom_{A_0}(R,A_0)$ と $R$ の標準加群との標準的な同一視、および $\mathfrak h$ の $n$ 次記号冪を $(a^n:(a^n:\mathfrak h^n))$ とする標準的な記述を合わせると、これにより $J$ は標準イデアル、$\mathfrak h$ は反標準イデアル、そして上記の代数はその記号 Rees 代数となる。この標準イデアルの記述は本稿には記載されておらず、$R$ の正規性はこれらの宣言の一部ではなく、この行のいずれの宣言も、$R_{\mathfrak q}$ が $\mathbb Q$-Gorenstein でないことや $R$ が穿孔スペクトル上で $\mathbb Q$-Gorenstein でないことは述べていない。
+
+定理~\ref{thm:koszul} および系~\ref{cor:kernel-rate} の行では、第~\ref{subsec:koszul}~節と同様に $\mathcal O=\Fp[[t,X,Y,Z]]$ である。$\Hom_{\mathcal O}(T,\mathcal O)$ と $\omega_T$ との同一視は引用された双対性であって形式化されておらず、最初の宣言は系~\ref{cor:kernel-rate} および定理~\ref{thm:koszul} を述べているが、後者ではある $e$ の代わりに十分大きいすべての $e$ を用いて述べられている。
+2 番目の宣言は系~\ref{cor:kernel-rate} の条件付きの形である。すなわち、$\omega$ の代わりにすべての非零イデアル $\mathfrak c$ に関するものであり、ある単射加群が対応する商 $\mathfrak c/Q_i\mathfrak c$ の帰納極限として表示されることを仮定している。
+
+定理~\ref{thm:locus} の行の宣言は存在命題である。すなわち、標数 $p$ のすべての完全体 $k$ に対し、$k$ 上有限型のある整域が存在して、その弱 $F$ 正則軌跡は開ではなく、閉点の中においても開ではない。環 $C$ および $V(P_C)$ 上の軌跡の記述はこの命題の一部ではない。
+定理~\ref{thm:plus} の行の宣言は存在命題である。すなわち、$\Fp$ 上有限型のある整域、ある元 $t$、あるイデアル、およびある元が定理の性質を満たし、ここで plus closure は加群有限拡大によってとられている。環 $C$、イデアル $I_C$、および $X^2$ は名指しされていない。
+
+定理~\ref{thm:locus} および~\ref{thm:plus} の行を除き、表~\ref{tab:lean} の宣言は、明示的な環に関する命題、$A$ の代わりにより一般の係数環上の同じ構成に関する命題、または整域であるような $B$ の任意の局所化に関する命題のいずれかであり、一般の命題は明示的な環に特殊化される。
+より一般の係数環上で述べられているのは、補題~\ref{lem:split}、命題~\ref{prop:structure}、ならびに命題~\ref{prop:system} および~\ref{prop:PH} の行の宣言（ただし命題~\ref{prop:structure} の行の 3 番目の宣言を除く）と、上で挙げた宣言 \texttt{PaperSpecialFiber.mem\_zero\_iff\_support} である。
+補題~\ref{lem:affine} の行の宣言は、完全体であるか否かを問わず、標数 $p$ のすべての体 $k$ に対して述べられている。
+この係数環は $t$ を極大イデアルに含む局所環であり、命題~\ref{prop:structure} の行の最初の 2 つの宣言ではさらに Noether 整域かつ $t\ne0$ である。また、\texttt{interpolationSaturation} では $t$ が非零因子である任意の環であり、\texttt{PaperSpecialFiber.mem\_zero\_iff\_support} では任意の環である。
+$B$ の局所化に関する宣言は、補題~\ref{lem:delta} の行の最初の宣言である。
+形式化における論証は、書かれた証明とは異なる場合がある。
+たとえば、形式化では第~\ref{sec:generic}~節の三角形の辺上の斉次式に対して構成的な分解を与えており、表に挙げた命題~\ref{prop:anticanonical} の主張については引用された定理を援用する代わりに直接証明している。
+表は、第 3 列の備考およびその後の本文による記述を超えて、Lean 側の命題と本稿に記載された命題との関係によって行を分類することはしていない。
+
+表~\ref{tab:lean} における対応は、2026年12月14日付の本稿の版に記載された通りの命題に対して確立されたものであり、検証報告書はその版を対象としている。
+Lean のソースコードはそれ以来変更されていない。
+現在の版はその版と以下の点で異なっている。
+旧版では、命題~\ref{rem:special-fibre} は注意であった。また、命題~\ref{prop:anticanonical} の主張は本文中で述べられていた。
+命題~\ref{prop:denominator} の最初の主張および定理~\ref{thm:one-element} の最後の文は本文中で述べられていた。
+命題~\ref{prop:anticanonical} の主張は、反標準代数が Noether 環でないすべての素イデアル $\mathfrak q$ において $R_{\mathfrak q}$ が $\mathbb Q$-Gorenstein でないという主張によって拡張された。
+その他の命題は再編成、番号の振り直し、および表現の改訂が行われた。
+現在の版については、表~\ref{tab:lean} のすべての行をソースコードに現存する Lean の宣言の命題と照合し、その結果を表の備考および表の後の本文に記録している。この版のために証明を再実行することはしていない。
+
+\paragraph{範囲と手順。}
+検証されたソーススナップショットは 250 個のモジュールからなり、その内訳は本稿のために書かれた 169 個のモジュール、以前のテストモジュール 1 個、および本プロジェクトの以前のモジュール 80 個である。
+追加の監査モジュール \texttt{FRegPaperAuditFull} を加えると、ターゲットは 251 個となる。
+各ターゲットは、警告をエラーとして扱う設定で、開始時に空であった出力ディレクトリへコンパイルされており、これによりプロジェクトの以前にコンパイルされたファイルは一切使用されていない。これが検証報告書の名称にある「fresh replay」の意味である。
+Lean および mathlib 自体は再ビルドされなかった。
+各ターゲットに対して、Lean とともに配布されているチェッカーであり、コンパイル済みモジュールの宣言をそれがインポートするモジュールに照らして再検証するプログラム \texttt{leanchecker} が、個別のプロセスで実行された。
+251 個のプロセスはすべて正常終了した。
+リポジトリ内の台帳 \texttt{verification/2026-12-14-f-regularity-kernel-ledger.tsv} は各ターゲットにつき 1 行をもつ表であり、ソースコミット、チェッカーの終了ステータス、およびファイルのチェックサムを記録している。
+検証を再実行するには、固定された依存関係のもとでプロジェクトのビルド成果物を再ビルドし、検証報告書と同様に各ターゲットを個別にチェックする必要がある。
+
+\texttt{leanchecker} によるチェックは、宣言がどの公理を使用しているかを判定しない。
+公理の監査はこれとは別に行われ、モジュール \texttt{FRegPaperAuditFull} によって実施された。
+この監査は 250 個のモジュールのうち 246 個、すなわち本稿のために書かれた 169 個のモジュールと以前の 80 個のモジュールのうち 77 個のすべての宣言を対象とした。これらは 5,783 個の宣言であり、この数にはコンパイラによって生成された宣言も含まれる。
+モジュール全体としては監査されなかった 4 つのモジュールは、以前のテストモジュールと、文献からの 2 つの命題を仮定として宣言または使用している以前の 3 つのモジュール \texttt{LCWeak1ad3}、\texttt{WeakFLocusHochster1ad3}、および \texttt{FExcellent} である。
+これら 4 つのモジュールも他のモジュールとともにコンパイルされ、\texttt{leanchecker} によってチェックされた。
+監査はさらに、以前のモジュールの 4 つの宣言 \texttt{counterexample}、\texttt{singleElementCounterexample}、\texttt{affineStalkFailure}、および \texttt{WeakLocus.affineQ6} を名指しで対象に含めた。
+監査されたすべての宣言から依存関係をたどった結果、現れた公理は \texttt{propext}、\texttt{Classical.choice}、および \texttt{Quot.sound} のみであった。
+\texttt{sorryAx} および文献からの 2 つの仮定への依存はいずれも生じなかった。
+この公理に関する制限は、監査された宣言およびそれらの依存先に対してのみ主張される。
+表~\ref{tab:lean} に挙げたすべての宣言は監査対象集合に属している。すなわち、名指しで監査された 4 つの宣言の 1 つである \texttt{WeakLocus.affineQ6} を除き、各宣言は全体として監査された 246 個のモジュールのいずれかに含まれている。
+
+この形式検証は、例~\ref{ex:rows} およびその他の例示的な計算、文献から引用された一般定理、引用された問題および予想の解釈、ならびに優先権の問題を対象としない。

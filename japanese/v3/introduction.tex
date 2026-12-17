@@ -1,0 +1,355 @@
+\section{序論}
+
+$E$ を素標数 $p$ の Noether 整域とし、$q=p^e$ と書く。
+Hochster と Huneke \cite{HH90} が導入したイデアル $\ia\subset E$ の \term{tight closure} とは、ある $0\ne d\in E$ が存在して、十分大きいすべての $q$ に対し $dw^q\in\ia^{[q]}$ が成り立つような $w\in E$ 全体からなるイデアル $\ia^*$ である。
+ここで $\ia^{[q]}$ は $\ia$ の元の $q$ 乗で生成されるイデアルである。
+すべてのイデアル $\ia$ に対して $\ia^*=\ia$ が成り立つとき環 $E$ は \term{弱 $F$ 正則} であるといい、$E$ のすべての局所化が弱 $F$ 正則であるとき \term{$F$ 正則} であるという。
+Frobenius 自己準同型の $e$ 回合成を通じて $E$ を $E$-加群とみなしたものを $\Fe E$ と表し、この加群の元としての $d$ を $\Fe d$ と書く。
+任意の $0\ne d\in E$ に対し、ある $e\ge1$ が存在して、$E$-線形写像 $E\to\Fe E$、$1\mapsto\Fe d$ が純であるとき、環 $E$ は \term{強 $F$ 正則} であるという。ここで写像が純であるとは、任意の $E$-加群とテンソル積をとっても単射であることをいう \cite[\S1]{AHP}。
+$E$ が $F$ 有限であるとき、この写像が純であるための必要十分条件は、$\Fe d$ を $1$ に写す $E$-線形写像 $\Fe E\to E$ が存在することである。
+強 $F$ 正則性は局所化で保たれ、弱 $F$ 正則性を導くため、強 $F$ 正則環は $F$ 正則である。
+定義より、$F$ 正則環は弱 $F$ 正則である。
+Hochster は、弱 $F$ 正則性が局所化で保たれるか、および弱 $F$ 正則な $F$ 有限環は強 $F$ 正則であるかを問うた \cite[Epilogue, Questions 2 and 4]{Ho94}。
+
+本稿では、これら二つの問いの双方に否定的に答える。
+すべての素数 $p$ に対して、弱 $F$ 正則であるが強 $F$ 正則でも $F$ 正則でもない標数 $p$ の $4$ 次元 excellent かつ $F$ 有限な Cohen--Macaulay 局所整域 $R$ を構成する（定理~\ref{thm:main}）。
+弱 $F$ 正則性は単一の元 $t$ を可逆化すると失われる。すなわち、$R$ のすべてのイデアルは tight closure に関して閉じている一方、$R[1/t]$ のある明示的なイデアルについては、その tight closure をそのイデアルで割った商が $\Fp(t)$ 上の $1$ 次元ベクトル空間となる（定理~\ref{thm:one-element}）。
+環 $R$ は、$6$ 個の生成元と $4$ 個の関係式をもつ $\Fp[t]_{(t)}$ 上の代数の局所化である。
+この環 $R$、その完備化、およびこの環に関連する完全体上有限型の代数を用いて、テストイデアル、Frobenius 冪の一様評価、弱 $F$ 正則軌跡、および plus closure に関する諸問題にも答える（定理~\ref{thm:tests-intro}--\ref{thm:affine-intro}）。
+
+\subsection{弱 \texorpdfstring{$F$}{F} 正則性に関する諸問題と既知の場合}\label{subsec:questions}
+
+二つの問いと関連する問いが提起された文献を挙げ、答えが知られている場合を述べる。
+
+\emph{弱 $F$ 正則性から強 $F$ 正則性へ。}
+弱 $F$ 正則性が強 $F$ 正則性を導くかどうかは、$F$ 有限環に対して \cite[Epilogue, Question 4]{Ho94} で問われている。
+Schwede と Tucker は完全体上本質的有限型の整域に対してこの含意を予想し \cite[Conjecture 5.10]{ST}、Aberbach、Huneke、Polstra は次の問いに肯定的な答えが成り立つと予想している \cite[Conjecture 1.1]{AHP}。
+
+\begin{question}[{\cite[Conjecture 1.1]{AHP}}]\label{q:AHP}
+素標数のすべての excellent な弱 $F$ 正則環は強 $F$ 正則であるか。
+\end{question}
+
+$F$ 有限環に対しては、Williams の定理 \cite{Wi} により $3$ 次元以下で答えは肯定的である。\cite[Epilogue, Question 4]{Ho94} および \cite{AHP} の予想~1.1 以降の議論を参照せよ。
+反標準代数（すなわち標準類の逆元を代表するイデアル $\mathfrak h$ の記号 Rees 代数 $\bigoplus_n\mathfrak h^{(n)}$）がスペクトルのすべての非閉点で Noether であるような excellent 局所環に対しても、答えは肯定的である \cite[Theorem B]{AHP}。
+\cite[Remark 1.3]{AHP} の後で想起されているさらに三つの場合を挙げる。体上の標準次数付き環 \cite{LS}、Gorenstein 環 \cite{HH94}、および穿孔スペクトル上で $\mathbb Q$-Gorenstein である環 \cite{Mac} である。
+標数 $p>5$ の $4$ 次元 excellent な $F$ 正則局所環は強 $F$ 正則である \cite[Corollary M]{BMP}。
+
+\emph{局所化。}
+すべての弱 $F$ 正則環が $F$ 正則であるかという問いは \cite[Epilogue, Question 2]{Ho94} であり、\cite[Open question 6.7]{Ho22} および \cite[Problem 8.1]{Br} にも再び現れる。
+Brenner と Monsky は標数 $2$ において、tight closure が局所化と交換しないことを示した \cite{BM}。
+彼らは二つの制限された問いを区別している \cite[p.\,572]{BM}。すなわち、元の環のすべてのイデアルが tight closure に関して閉じている場合と、ただ一つの元のみを可逆化する場合である。
+後者は \cite[Problem 8.2]{Br} でもある。
+Epstein は、すべての $f\in E$ に対して $E[1/f]$ が弱 $F$ 正則であるような標数 $p$ の Noether 環 $E$ を \term{semi $F$ 正則} と呼び \cite[Theorem 4.15(d), Definition 4.16]{Ep}、弱 $F$ 正則性とsemi $F$ 正則性が同値であるかを問うている \cite[the question before Proposition 4.20]{Ep}。
+\cite[Proposition 4.18]{Ep} と本序論の第 1 段落により、これら四つの概念は次で関係づけられる。
+\begin{equation}\label{eq:implications}
+ \text{強 $F$ 正則}\ \Longrightarrow\ \text{$F$ 正則}\ \Longrightarrow\ \text{semi $F$ 正則}\ \Longrightarrow\ \text{弱 $F$ 正則}.
+\end{equation}
+
+\subsection{弱 \texorpdfstring{$F$}{F} 正則局所環と単一の元での局所化}\label{subsec:main}
+
+最初の二つの定理は、\eqref{eq:implications} の最右の性質をもち、他の三つの性質はいずれももたない局所環を与える。
+
+\begin{maintheorem}\label{thm:main}
+すべての素数 $p$ に対して、$\Fp$ 上本質的有限型（したがって $F$ 有限かつ excellent）で埋め込み次元が $7$ である $4$ 次元 Cohen--Macaulay 局所整域 $R$ であって、次の性質を満たすものが存在する。
+\begin{enumerate}
+\item\label{item:main-weak} 環 $R$ は弱 $F$ 正則である。
+\item\label{item:main-strong} 環 $R$ は強 $F$ 正則ではない。すなわち、ある $0\ne\delta\in R$ が存在し、すべての $e\ge1$ に対して写像 $R\to\Fe R$、$1\mapsto\Fe\delta$ は純でない。
+\item\label{item:main-loc} 環 $R$ は $F$ 正則ではない。すなわち、高さ $3$ の素イデアル $\pp\subset R$ が存在し、$R_\pp$ は弱 $F$ 正則でない。
+\end{enumerate}
+\end{maintheorem}
+
+定理~\ref{thm:main} は \cite[Epilogue, Question 4]{Ho94} および問題~\ref{q:AHP} に否定的に答えており、したがって \cite[Conjecture 5.10]{ST} および \cite[Conjecture 1.1]{AHP} を反証する。
+また、項目~\ref{item:main-loc} により、\cite[Epilogue, Question 2]{Ho94}、\cite[Open question 6.7]{Ho22}、および \cite[Problem 8.1]{Br} に対しても否定的な答えを与える。
+$3$ 次元以下の弱 $F$ 正則な $F$ 有限環は強 $F$ 正則であるため、$F$ 有限な例が存在し得る最小の次元は $4$ である。
+
+この環は明示的である。
+$A=\Fp[t]_{(t)}$、$K=\Fp(t)$ とし、$x,y,z$ に関する全次数で次数付けられた $S=A[x,y,z]$ に対して、次を定める。
+\begin{equation}\label{eq:ring-intro}
+\begin{gathered}
+ D_x=y^3-tz^3,\quad D_y=z^3-tx^3,\quad D_z=x^3-ty^3,\qquad J_\sigma=(\sigma,D_\sigma)S\quad(\sigma\in\{x,y,z\}),\\
+ B=\bigoplus_{n\ge0}B_n,\quad B_n=J_x^n\cap J_y^n\cap J_z^n\cap S_{4n},\qquad \mm=tB+B_+,\quad R=B_\mm,\quad \pp=B_+R,
+\end{gathered}
+\end{equation}
+ここで $B_+=\bigoplus_{n\ge1}B_n$ である。
+$\Delta=xyz$ として、次とおく。
+\begin{equation}\label{eq:gens-intro}
+\begin{gathered}
+ X=x(z^3-tx^3+t^2y^3),\qquad Y=y(x^3-ty^3+t^2z^3),\qquad Z=z(y^3-tz^3+t^2x^3),\\
+ a=x\Delta,\quad b=y\Delta,\quad c=z\Delta,\qquad \delta=abc=\Delta^4,\qquad I=(a,b,c,X-Y,Y-Z)B .
+\end{gathered}
+\end{equation}
+$6$ 個の $4$ 次斉次式 $a,b,c,X,Y,Z$ は $B_1$ に属し、$4$ 個の関係式のもとで $A$-代数 $B$ を生成する（命題~\ref{prop:structure}）。
+$p\ne3$ のとき、$B[1/t]$ の次数 $n$ の成分は、$K$ の代数閉包上の射影平面における $9$ 個の点（三角形 $\Delta=0$ の各辺上に $3$ 点ずつある）において位数 $n$ 以上で消える $K$ 上の次数 $4n$ の斉次式全体からなる（注意~\ref{rem:geometry}）。
+証明ではこの記述を用いない。
+$B$-代数 $E$ への $I$ の拡大イデアルを $IE$ と書く。
+定理~\ref{thm:main} はこの $R$、$\delta$、$\pp$ に対して成り立つ。
+
+\needspace{9\baselineskip}
+\begin{maintheorem}\label{thm:one-element}
+$p$ を素数とし、$A=\Fp[t]_{(t)}$ および $K=\Fp(t)$ とおき、$R$、$\pp$、$I$、$X$ を \eqref{eq:ring-intro} および \eqref{eq:gens-intro} のとおりとする。
+このとき $R/IR\cong A[X]/(X^3)$ であり、$\pp$ は $t\notin\pp$ を満たす高さ $3$ の素イデアルである。
+$E=R[1/t]$ および $E=R_\pp$ のいずれに対しても、
+\[
+ E/IE\cong K[X]/(X^3),\qquad (IE)^*=IE+X^2E\ne IE .
+\]
+さらに $(IR)^*=IR$ であり、したがって $(IR)^*R[1/t]=IR[1/t]\subsetneq(IR[1/t])^*$ であって、商 $(IR[1/t])^*/(IR)^*R[1/t]$ は $X^2$ の類で張られる $1$ 次元 $K$-ベクトル空間である。
+\end{maintheorem}
+
+組 $(R,t)$ は \cite[p.\,572]{BM} の二つの制限された問いの双方に同時に否定的に答える。すなわち、$R$ のすべてのイデアルは tight closure に関して閉じており、しかも可逆化されるのは $t$ のみである。
+$R[1/t]$ が弱 $F$ 正則でないため $R$ はsemi $F$ 正則でなく、これにより Epstein の問いに局所環の場合であっても否定的に答えられる。
+特に、tight closure は単一の元 $t$ における局所化と交換せず、これは \cite[Problem 8.2]{Br} の主題である。
+定理~\ref{thm:affine-intro} は、$\Fp$ 上有限型の代数に対しても同様の結果を与える。
+
+\emph{仕組み。}
+商 $R/IR$ は $1,X,X^2$ を基底とする $A$ 上の自由加群であるため（系~\ref{cor:properties}）、次が成り立つ。
+\begin{equation}\label{eq:gap}
+ t^sX^2\notin IR\qquad\text{すべての }s\ge0\text{ に対して}.
+\end{equation}
+他方、定理~\ref{thm:generic} と命題~\ref{prop:denominator} により、すべての $q=p^e$ に対して次を満たす最小の整数 $s_q\ge0$ が存在する。
+\begin{equation}\label{eq:witness-intro}
+ t^{s_q}\,\delta X^{2q}\in I^{[q]}R .
+\end{equation}
+$R[1/t]$ では因子 $t^{s_q}$ が単元なので、\eqref{eq:witness-intro} より、一つの乗数 $\delta$ を用いて $X^2\in(IR[1/t])^*$ が従う。
+同じ二つの関係式から、$\Fe\delta$ を $1$ に写す $R$-線形写像 $\varphi\colon\Fe R\to R$ は存在しないことがわかり、これにより定理~\ref{thm:main}\ref{item:main-strong} が従う。
+実際、$qh\ge s_q$ となるように $h$ を選べば $\delta(t^hX^2)^q\in I^{[q]}R$ となり、$\varphi$ を施すと $t^hX^2\in IR$ が得られて \eqref{eq:gap} に反する。
+この議論は弱 $F$ 正則性を用いない。
+対照的に、写像 $R\to\Fe R$、$1\mapsto\Fe1$ はすべての $e\ge1$ に対して分裂する（補題~\ref{lem:exact-traces}）。
+
+$R$ 自身においては、定理~\ref{thm:main}\ref{item:main-weak} により $(IR)^*=IR$ であるから、\eqref{eq:gap} によりどの $t^hX^2$ も $(IR)^*$ に属さない。
+乗数 $\delta$ に対して、関係式 $\delta(t^hX^2)^q\in I^{[q]}R$ が成り立つための必要十分条件は $s_q\le hq$ である。
+したがって、弱 $F$ 正則性から $s_q/q$ は非有界であり、特にすべての $q$ に対して一斉に分母を払うような単一の $t$ の冪は存在しないことが従う。
+命題~\ref{prop:denominator} は増大度 $\liminf_{q\to\infty}s_q/q^{3/2}\ge\sqrt{2/27}$ を与える。
+この増大度は定理~\ref{thm:main}\ref{item:main-weak} の証明に用いられる写像（第~\ref{subsec:idea}~節で述べる）から従い、その証明自身では用いられない。
+
+\subsection{テストイデアル、完備化、および有限型環}\label{subsec:consequences}
+
+\emph{テストイデアル。}
+$E$ を完全体上本質的有限型の整域とする。
+\term{finitistic test ideal} とは $\tau_{\mathrm{fg}}(E)=\bigcap_{\ia}(\ia:\ia^*)$ であり、ここで $\ia$ は $E$ のすべてのイデアルを動く。
+\term{big test ideal} $\tau_b(E)$ とは、すべての $e\ge1$ とすべての $E$-線形写像 $\varphi\colon\Fe E\to E$ に対して $\varphi(\Fe\mathfrak b)\subseteq\mathfrak b$ を満たす最小の非零イデアル $\mathfrak b$ である \cite[Definitions 3.12 and 5.12, Remark 5.13]{ST}。
+定義より、$\tau_{\mathrm{fg}}(E)=E$ が成り立つための必要十分条件は $E$ が弱 $F$ 正則であることである。
+等式 $\tau_b(E)=E$ が成り立つための必要十分条件は $E$ が強 $F$ 正則であることである \cite[Theorem 3.19]{ST}。
+Schwede と Tucker はこれら二つのイデアルが一致すると予想している \cite[Conjecture 5.14]{ST}。
+
+\begin{maintheorem}\label{thm:tests-intro}
+$R$ と $\pp$ を \eqref{eq:ring-intro} のとおりとする。このとき
+\[
+ \tau_b(R)=\pp\ \subsetneq\ R=\tau_{\mathrm{fg}}(R).
+\]
+また、$E=R[1/t]$ および $E=R_\pp$ のいずれに対しても $\tau_b(E)=\pp E=\tau_{\mathrm{fg}}(E)$ が成り立つ。
+\end{maintheorem}
+
+これは定理~\ref{thm:tests} である。
+Schwede と Tucker は完全体上本質的有限型の整域に対してこの予想を述べており、したがって弱 $F$ 正則環 $R$ は \cite[Conjecture 5.14]{ST} を反証する。
+$\tau_b\ne\tau_{\mathrm{fg}}$ を満たす Cohen--Macaulay でない環が \cite{AL} で報告されている（第~\ref{subsec:relation}~節）。
+$E=R[1/t]$ に対して $\tau_{\mathrm{fg}}(R)E=E\ne\tau_{\mathrm{fg}}(E)$ を得る。すなわち、$R$ の finitistic test ideal は $t$ の可逆化と交換しない。
+
+\emph{完備化。}
+Hochster は、完備局所環に関する二つの一様性命題が成り立てば、二つの問いに肯定的に答えられることを指摘した \cite[Epilogue, Questions 3 and 5]{Ho94}。
+すなわち、問題~3 の特別な場合に対する肯定的な答えは局所的に excellent な環に対して弱 $F$ 正則性が局所化で保たれることを導き、また $F$ 有限な弱 $F$ 正則環に対する問題~5 への肯定的な答えは弱 $F$ 正則な $F$ 有限環が強 $F$ 正則であることを導く。
+$T$ を極大イデアル $\mathfrak n$ をもつ完備局所環とする。
+$T$ のイデアル $\ia$ に対し、問題~3 は巡回加群 $T/\ia$ の場合において、すべての $q$ に対して $\mathfrak n^{\beta q}$ が $H^0_{\mathfrak n}(T/\ia^{[q]})$ を零化するような定数 $\beta$ の存在を問うている。
+特別な場合とは、$T$ が弱 $F$ 正則であり、$\ia$ が $P$-準素であって、素イデアル $P$ が $\dim T/P=1$ を満たす場合である。
+問題~5 については、$\omega\subset T$ を標準加群に同型なイデアルとし、$y_1,\dots,y_n$ をパラメータ系とし、$Q_i=(y_1^i,\dots,y_n^i)T$ とおく。
+$r\ge1$ に対して、
+\[
+ \theta_{e,r}\colon\omega^{[q]}/Q_q\omega^{[q]}\longrightarrow\omega^{[q]}/Q_{qr}\omega^{[q]}
+\]
+を $(y_1\cdots y_n)^{q(r-1)}$ 倍写像とする。
+部分加群 $\ker\theta_{e,r}$ は $r$ とともに増大し、問題~5 は、あるパラメータ系に対して $e$ に依存しないある段階 $r$ 以降これらがすべて等しくなるかを問うている。
+Lyubeznik と Smith は、excellent 局所環上の Artin 加群 $U$ に対して、部分加群の tight closure は $U$ の有限生成部分加群におけるその tight closure たちの和集合であると予想している \cite[Conjecture 8.1]{LS01}。
+零部分加群に対してこれは $0^*_U=0^{*\mathrm{fg}}_U$ となる。ここで $0^*_U$ は $U$ における零の tight closure であり、$0^{*\mathrm{fg}}_U$ は有限生成部分加群 $U'\subseteq U$ 全体にわたる $0^*_{U'}$ の和集合である（第~\ref{subsec:artin}~節）。
+
+\begin{maintheorem}\label{thm:complete-intro}
+$T$ を \eqref{eq:ring-intro} の環 $R$ の完備化とし、$\mathfrak n$ をその極大イデアルとする。
+\begin{enumerate}
+\item\label{item:complete-lc} $\lambda_e$ を $\mathfrak n^rH^0_{\mathfrak n}(T/I^{[q]}T)=0$ を満たす最小の $r\ge0$ とする。このとき $\liminf_{e\to\infty}\lambda_e/q^{3/2}\ge\sqrt{2/27}$ が成り立つ。
+\item\label{item:complete-koszul} $\omega\subset T$ を $T$ の標準加群に同型なイデアルとし、$y_1,\dots,y_4$ を $T$ のパラメータ系とし、$r_e$ をすべての $r'\ge r$ に対して $\ker\theta_{e,r'}=\ker\theta_{e,r}$ が成り立つ最小の $r\ge1$ とする。
+このとき、$t^m\in Q_1$ を満たすすべての整数 $m\ge1$ に対して $\liminf_{e\to\infty}r_e/\sqrt q\ge(4m)^{-1}\sqrt{2/27}$ が成り立つ。
+特に $r_e\to\infty$ である。
+\item\label{item:complete-artin} $T$-加群 $U=(T/IT)[1/t]\big/(T/IT)$ は Artin 加群であり、$0^{*\mathrm{fg}}_U=0\ne0^*_U$ である。
+\end{enumerate}
+\end{maintheorem}
+
+補題~\ref{lem:complete} により、$T$ は完備な弱 $F$ 正則局所整域であり、$IT$ は素イデアル $\pp T$ を根基とする準素イデアルで、$T/\pp T=\Fp[[t]]$ である。
+したがって、項目~\ref{item:complete-lc} は問題~3 の特別な場合においてさえ線形評価を排除する（定理~\ref{thm:lc}）。
+項目~\ref{item:complete-koszul} により、任意の標準イデアルおよび任意のパラメータ系に対しても、すべての $e$ にわたって有効な段階は存在せず、これにより $T$ に対して問題~5 に否定的に答えられる（定理~\ref{thm:koszul}、系~\ref{cor:kernel-rate}）。
+項目~\ref{item:complete-artin} は $U$ の零部分加群に対して \cite[Conjecture 8.1]{LS01} を反証する（命題~\ref{prop:artin}）。
+
+\emph{有限型環。}
+Hochster は、局所的に excellent な環について、局所環が弱 $F$ 正則になる素イデアル全体の集合が開であるかを問い、この問いが代数閉体上のアフィン代数に限っても、標数 $p$ と標数 $0$ のいずれでも未解決であると述べている \cite[Epilogue, Question 6]{Ho94}。
+整域 $E$ のイデアル $\ia$ の \term{plus closure} $\ia^+$ とは、ある加群有限な整域拡大 $E\subseteq E'$ に対して $w\in\ia E'$ を満たす $w\in E$ 全体からなる。
+Brenner と Monsky の例 \cite{BM} は $\ia^+\ne\ia^*$ を満たす。
+彼らは、有限体上有限型の代数の場合が未解決のまま残されていると述べている \cite[p.\,572]{BM}。
+Brenner は、有限体上有限型のすべての環において tight closure と plus closure が一致するかを問うている \cite[Problem 8.3]{Br}。
+環 $R$ は本質的有限型であるにすぎないので、$A$ を多項式環に置き換える。
+標数 $p$ の完全体 $k$ に対して、$k[t,x,y,z]$ において \eqref{eq:ring-intro} および \eqref{eq:gens-intro} の式で $J_\sigma$ と $6$ 個の斉次式を定義し、$x,y,z$ に関する次数をとって、次とおく。
+\begin{equation}\label{eq:C-intro}
+\begin{gathered}
+ C=\bigoplus_{n\ge0}(J_x^n\cap J_y^n\cap J_z^n)_{4n},\qquad P_C=C_+,\\
+ \mm_C=P_C+tC,\qquad I_C=(a,b,c,X-Y,Y-Z)C .
+\end{gathered}
+\end{equation}
+このとき $C$ は $C/P_C=k[t]$ を満たす $k$ 上有限型の整域であり、$k=\Fp$ のとき $C_{\mm_C}=R$ である（第~\ref{sec:affine}~節）。
+
+\begin{maintheorem}\label{thm:affine-intro}
+$k$ を標数 $p$ の完全体とし、$C$、$P_C$、$\mm_C$、$I_C$ を \eqref{eq:C-intro} のとおりとする。
+\begin{enumerate}
+\item\label{item:affine-locus} $C$ の素イデアル $\mathfrak q\supseteq P_C$ に対して、環 $C_{\mathfrak q}$ が弱 $F$ 正則であるための必要十分条件は $\mathfrak q=\mm_C$ である。
+したがって、$\operatorname{Spec}C$ の弱 $F$ 正則軌跡は開でなく、弱 $F$ 正則な閉点全体も閉点空間の開部分集合をなさない。
+\item\label{item:affine-plus} $k=\Fp$ のとき、$\Fp$ 上有限型の整域 $C[1/t]$ において $X^2\in(I_CC[1/t])^*\setminus(I_CC[1/t])^+$ であり、かつ $I_C^*C[1/t]\subsetneq(I_CC[1/t])^*$ である。
+\end{enumerate}
+\end{maintheorem}
+
+項目~\ref{item:affine-locus} は定理~\ref{thm:locus} であり、点 $\mm_C$ はアフィン直線 $V(P_C)$ 上で唯一の弱 $F$ 正則点である。
+$k$ を代数閉体とすれば、これはすべての標数 $p$ において \cite[Epilogue, Question 6]{Ho94} に否定的に答える。
+項目~\ref{item:affine-plus} は定理~\ref{thm:plus} であり、\cite[Problem 8.3]{Br} に否定的に答える。
+その証明には、すべての $q$ に対して $\delta X^{2q}\in I_C^{[q]}C[1/t]$ が成り立ち、しかもすべての分母が単一の元 $t$ の冪であることが必要となる（補題~\ref{lem:affine}）。
+Brenner の問題~8.1 および~8.2 は、弱 $F$ 正則環が $F$ 正則であるか、および tight closure が単一の元での局所化と交換するかを問うている \cite{Br}。
+$k=\Fp$ のとき、局所環 $C_{\mm_C}=R$、元 $t$ を備えた環 $C$、および環 $C[1/t]$ は、それぞれ問題~8.1、8.2、8.3 に否定的に答える。
+
+表~\ref{tab:applications} にさらなる帰結を一覧にする。表中の諸概念は、それぞれの結果が証明される箇所で定義される。
+
+\begin{table}[htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{.34\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}@{}}
+\toprule
+主張 & 関連する問い、結果、または定義 & 証明箇所\\
+\midrule
+$R$ はsemi $F$ 正則でない。$\operatorname{Spec}R$ 上の $IR$ のイデアル層の Epstein の意味での tight closure は準連接でない &
+Epstein の問い \cite[before Proposition 4.20]{Ep} &
+\S\ref{subsec:epstein}、系~\ref{cor:sheaf}\\
+$t$ は非零因子であり、$R/tR$ は強 $F$ 正則である一方、$R$ はそうでない &
+強 $F$ 正則性は変形しない。\cite{Si} と比較せよ &
+命題~\ref{rem:special-fibre}\\
+標準類の逆元を代表するすべてのイデアル $\mathfrak h$ に対して、代数 $\bigoplus_n\mathfrak h^{(n)}$ は穿孔スペクトルのある点で非 Noether 的であり、$R$ はその点で $\mathbb Q$-Gorenstein でない &
+$R$ は \cite[Theorem B]{AHP} の仮定を満たさない &
+命題~\ref{prop:anticanonical}\\
+$R$ および $T$ の $F$-signature は零である一方、極大イデアルに属する準素イデアルの任意の組 $\ia\subsetneq\mathfrak b$ に対して $e_{\mathrm{HK}}(\ia)>e_{\mathrm{HK}}(\mathfrak b)$ が成り立つ &
+\cite[Question 8.37]{ST} および \cite[Questions 7.2 and 7.3]{PT} で考察された Hilbert--Kunz 重複度の差の下限は達成されない &
+系~\ref{cor:signature}、\ref{cor:pt}\\
+$0\ne d\in R$ に対し、「$q\ge q_0$ で $dw^q\in I^{[q]}R$ ならば $w\in(IR)^*$ である」という性質をもつある $p$ の冪 $q_0$ が存在するための必要十分条件は $d\notin\pp$ である &
+テスト指数 \cite[Definition 2.2]{HHtest} &
+系~\ref{cor:test-exponent}\\
+$R$ または $3$ 次元環 $R_\pp$ のすべての加群有限な整域拡大は分裂する。$R_\pp$ は弱 $F$ 正則でない &
+そのような分裂が強 $F$ 正則性を導くという \cite[Remark 6.16]{BMP} における期待 &
+系~\ref{cor:splinter}\\
+\bottomrule
+\end{tabularx}
+\caption{\eqref{eq:ring-intro} の環 $R$ とその完備化 $T$ に関するさらなる帰結。}\label{tab:applications}
+\end{table}
+
+\subsection{既知の結果および最近の報告との関係}\label{subsec:relation}
+
+$R$ は弱 $F$ 正則であって強 $F$ 正則でないため、問題~\ref{q:AHP} の後に挙げた肯定的な結果のどれについても、仮定をすべて満たすことはない。
+それぞれについてどの仮定が破れているかを述べる。
+$R$ の次元は $3$ ではなく $4$ である。
+環 $R$ は正次元の局所環であるため体上の標準次数付き環ではない。$R$ は次数環 $B$ の $\mm$ における局所化であり、$B$ の $0$ 次成分は体ではなく離散付値環 $A$ である。
+弱 $F$ 正則性は高さ $3$ の素イデアル $\pp$ において成り立たないため（定理~\ref{thm:main}\ref{item:main-loc}）、$R$ は \cite[Corollary M]{BMP} が仮定する $F$ 正則性をもたない。
+環 $R$ は弱 $F$ 正則であって強 $F$ 正則でないため Gorenstein ではなく、また \cite[Theorem B]{AHP} の対偶により $R$ のすべての反標準代数は穿孔スペクトルのある点でNoether でない。
+したがって、$R$ は穿孔スペクトル上で $\mathbb Q$-Gorenstein でない（命題~\ref{prop:anticanonical}）。
+
+環 $R$ は \eqref{eq:implications} の最初の三つの性質をいずれも満たさないため、$F$ 正則環が強 $F$ 正則であるか、あるいはsemi $F$ 正則環が $F$ 正則であるかを決定しない。
+また、強 $F$ 正則性を仮定する \cite[Conjecture 1.4]{AHP} については扱わない。
+すべての結果は素標数におけるものである。
+
+二つの最近の報告が本稿の一部と近い関係にある。
+予備稿 \cite{AL} は、各素標数において、弱 $F$ 正則でない $3$ 次元完備正規 Cohen--Macaulay 局所 splinter \cite[Theorem B]{AL}、および $\tau_b\subsetneq\tau_{\mathrm{fg}}$ を満たす $4$ 次元完備正規局所整域 \cite[\S1.3, Theorem C]{AL} を報告している。
+同稿で述べられているように、後者の環は Cohen--Macaulay でなく、不完全剰余体をもつ。
+環 $R$ は剰余体 $\Fp$ をもつ Cohen--Macaulay 環であり、その finitistic test ideal は単位イデアルである、すなわち $R$ は弱 $F$ 正則である。
+テストイデアル間の真の包含関係 $\tau_b\subsetneq\tau_{\mathrm{fg}}$ 自体は、弱 $F$ 正則環を与えるわけではない。
+本稿では、弱 $F$ 正則でない $3$ 次元 splinter が弱 $F$ 正則局所環の局所化 $R_\pp$ として現れる。
+$B$ の定義は \cite{AL} における射影平面の $9$ 点ブローアップに着想を得たものであるが、同予備稿の結論は仮定しない（注意~\ref{rem:geometry}）。
+Trung と Truong \cite[Theorem A(1)]{TT} は、標数 $2$ の $4$ 次元次数付き正規超曲面と、商環が $2$ 次元となる高さ $2$ の素イデアルであって、問題~3 のような定数 $\beta$ が存在しないものを報告している。
+定理~\ref{thm:complete-intro}\ref{item:complete-lc} はすべての標数において、かつ商環が $1$ 次元となる問題~3 の特別な場合のすべての仮定のもとで成り立つ。
+
+\subsection{環と証明の着想}\label{subsec:idea}
+
+定理~\ref{thm:main} の証明は二つの部分からなる。すなわち、$t$ の冪を法として定義される写像が弱 $F$ 正則性を与え、$t$ を可逆化した後の計算が \eqref{eq:witness-intro} を与える。
+どちらも $B$ の構造を用いる（第~\ref{sec:ring}~節）。すなわち、$4$ 個の関係式は $3$ 個の $2$ 次関係式と $1$ 個の $3$ 次関係式であり、$B$ は多項式環 $A[X,Y,Z]$ 上 $1,a,b,c,ab,bc,ca$ を基底とする自由加群であり、$B[1/\delta]$ は Laurent 多項式環 $A[a^{\pm1},b^{\pm1},c^{\pm1}]$ である。
+
+\emph{弱 $F$ 正則性（第~\ref{sec:reduction}--\ref{sec:frobenius}~節）。}
+$B[1/\delta]$ は $\Fp$ 上の多項式環の局所化であるため、$R$ におけるすべての tight closure 関係式において $\delta$ の冪を乗数としてとることができる。すなわち、$w\in\ia^*$ ならば、ある $\ell\ge1$ が存在して十分大きいすべての $q$ に対して $\delta^\ell w^q\in\ia^{[q]}$ が成り立つ。
+すべての $\ell,M\ge1$ とすべての $q_0$ に対して、$q=p^e\ge q_0$ と $\Phi(\Fe\delta^\ell)=1$ を満たす $B$-線形写像 $\Phi\colon\Fe B\to B/t^MB$ が存在すると仮定しよう。
+$\Phi$ を施すことですべての $M$ に対して $w\in\ia+t^MR$ が得られ、したがって Krull の交叉定理により $w\in\ia$ が従う。
+指数 $q$ は $M$ に依存し、また値域は $B$ ではなく $B/t^MB$ である。というのも、すべての $R$-線形写像 $\Fe R\to R$ は $\Fe\pp$ を $\pp$ の中へ写し（第~\ref{sec:closure}~節）、かつ $\delta\in\pp$ だからである。
+
+写像 $\Phi$ は、Frobenius トレースを斉次式 $G\in S$ でひねることによって得られる。
+$S$-加群 $\Fe S$ は元 $\Fe\nu$ を基底とする自由加群であり、ここで $\nu$ はすべての指数が $q$ 未満である $t,x,y,z$ の単項式全体を動く。
+$\Tr\colon\Fe S\to S$ を $\Fe\bigl((txyz)^{q-1}\bigr)$ の係数を取り出す $S$-線形写像とする。
+次数が $q$ を法として $3\ell$ に合同な斉次元 $h\in B$ に対して
+\[
+ \Phi_0(\Fe h)=\Tr\bigl(\Fe(t^{q-1}Gh)\bigr)\bmod t^M,
+\]
+とおき、その他の次数では $\Phi_0$ は $0$ とする。
+$G$ に関する二つの条件で十分である。
+$t$ を法として $G\equiv\Delta^{q-1-4\ell}$ ならば、$t^q$ を法として $t^{q-1}G\delta^\ell\equiv(txyz)^{q-1}$ となるため、$\Phi_0(\Fe\delta^\ell)$ は単元となり $1$ に正規化できる。
+各 $\sigma$ に対して $G\in J_\sigma^{q-1-3\ell}+t^{Mq}S$ ならば、$\Phi_0$ は $B/t^MB$ に値をとる。
+冪 $\Delta^{q-1-4\ell}$ は最初の条件を満たすが、$J_\sigma^{q-1-4\ell}$ には属するものの $J_\sigma^{q-4\ell}$ には属さないため、二つ目の条件には指数が $\ell$ だけ足りない。
+第~\ref{sec:interpolation}~節では、各 $H\ge1$ に対して、$t$ を法として $P_H\equiv\Delta^{3L}$ であり、かつ各 $\sigma$ に対して $P_H\in J_\sigma^{3L+1}+t^{\Gamma_H}S$ を満たす斉次式 $P_H\in S$ を構成する。ここで $L=H(H+1)/2$、$\Gamma_H=3\binom H3$ である。
+したがって、因子 $\Delta^{3L}$ を $P_H$ で置き換えることにより、$t^{\Gamma_H}$ で割り切れる誤差のもとで指数が $1$ だけ上がる。
+$\ell(3L+4)\le q-1$ を満たす最大の $H$ をとり、$G=P_H^\ell\Delta^{q-1-\ell(3L+4)}$ とおく。
+このとき、$\ell$ を固定すると指数 $\Gamma_H$ は $q^{3/2}$ のオーダーで増大するため、十分大きいすべての $q$ に対して $\Gamma_H\ge Mq$ が成り立つ。
+同じ構成は、各 $0\le j<q$ に対して $\Fe(t^j\delta^\ell)$ を $1$ に写す写像 $\Fe B\to B/t^MB$ を与える（命題~\ref{prop:map}）。
+これらの写像を $\ell=1$ および $Mq\le\Gamma_H$ を満たす最大の $M$ に対して \eqref{eq:witness-intro} に適用し、$R/IR$ の $A$ 上の自由性を用いると $s_q\ge\Gamma_H-q$ が得られ、これが $s_q$ の下界となる。
+
+\emph{$t$ の可逆化（第~\ref{sec:generic}~節および第~\ref{sec:closure}~節）。}
+すべての $q$ に対して、$B[1/t]$ の次数 $2q+1$ のすべての斉次式が $I^{[q]}B[1/t]$ に属することを証明する。これにより \eqref{eq:witness-intro} が従う。
+$d,m\ge0$ に対して、$J_x^m\cap J_y^m\cap J_z^m$ に属する $K$ 上の次数 $d+3m$ の斉次式全体の空間を $V(d,m)$ とおく。すると $B[1/t]$ の次数 $n$ の成分は $V(n,n)$ である。
+$V(d,m)$ の斉次式を三角形 $\Delta=0$ の辺 $\sigma=0$ に制限すると、$D_\sigma^m$ で割り切れる。すべての辺への制限が零となる $V(d,m)$ の斉次式全体のなす空間は $\Delta V(d,m-1)$ に等しい。
+三つの各辺上で、$V(2q+1,m)$ の斉次式の制限は $(X-Y)^q$ と $(Y-Z)^q$ の制限の結合として書かれ、これら三つの分解を同時に持ち上げることで、
+\[
+ V(2q+1,m)=(X-Y)^qV(q+1,m-q)+(Y-Z)^qV(q+1,m-q)+\Delta V(2q+1,m-1)
+\]
+が $m\ge q$、$m\ge1$ に対して得られる。
+これを $m=2q+1,2q,\dots,q+2$ に対して適用すると $\Delta^qV(2q+1,q+1)$ が残り、別の議論によって $V(2q+1,q+1)$ が $x^qV(q+1,q+1)+y^qV(q+1,q+1)+z^qV(q+1,q+1)$ と書かれる。
+$\Delta^qx^q=a^q$ であるため、残りの部分は $a^q,b^q,c^q$ の結合となる。
+各辺への制限はまた $X\notin(IR_\pp)^*$ も示し、これが定理~\ref{thm:one-element} の等式を与える。
+
+\medskip\noindent\textbf{構成。}
+第~\ref{sec:ring}~節では $B$ の表示と $R$ の環論的性質を与える。
+第~\ref{sec:reduction}--\ref{sec:frobenius}~節では定理~\ref{thm:main}\ref{item:main-weak} を証明する。これらは順に、判定法、斉次式 $P_H$、および写像 $\Phi$ を扱う。
+第~\ref{sec:generic}~節では $t$ を可逆化した後の包含関係と定理~\ref{thm:main}\ref{item:main-strong} を証明する。
+第~\ref{sec:closure}~節では $(IE)^*$ を計算し、定理~\ref{thm:main} および~\ref{thm:one-element} の証明を完結させ、$s_q$ を評価し、すべての $R$-線形写像 $\Fe R\to R$ が $\pp$ を保つことを示し、semi $F$ 正則性を扱う。
+\ref{sec:tests}、\ref{sec:complete}、および第~\ref{sec:affine}~節は第~\ref{sec:ring}--\ref{sec:closure}~節の結果に基づき、それぞれ定理~\ref{thm:tests-intro}、\ref{thm:complete-intro}、および~\ref{thm:affine-intro} を証明する。
+第~\ref{sec:ai}~節では本研究における AI の使用について述べ、付録~\ref{app:lean} では Lean による検証について述べる。
+第~\ref{sec:reduction}--\ref{sec:frobenius}~節と第~\ref{sec:generic}~節は互いに独立であり、定理~\ref{thm:main}\ref{item:main-strong} には第~\ref{sec:ring}~節と第~\ref{sec:generic}~節のみが必要である。
+第~\ref{sec:tests}~節と第~\ref{sec:complete}~節は第~\ref{sec:ring}--\ref{sec:closure}~節の結果を用い、主に系~\ref{cor:properties}、補題~\ref{lem:delta}、命題~\ref{prop:map}、定理~\ref{thm:weak}、\ref{thm:generic}、\ref{thm:closure}、および命題~\ref{prop:denominator}、\ref{prop:p-compatible} を用いる。
+第~\ref{sec:affine}~節では、$\Fp$ の代わりに完全体上で、かつすべての次数において第~\ref{sec:ring}--\ref{sec:generic}~節の議論を繰り返す。
+
+\medskip\noindent\textbf{規約と記号。}
+本稿を通じて、$p$ は素数とし、$q=p^e$（$e\ge0$）とする。$e\ge1$ が必要な箇所ではその旨を明記する。
+文字 $\sigma$ は $x,y,z$ のいずれかを表し、巡回置換は $x\to y\to z\to x$ を意味する。
+環 $S$ および $\SK=K[x,y,z]$ は $x,y,z$ に関する全次数で次数付けられており、$B$ は $B_n$ を $n$ 次成分として次数付けられている。
+$B$ のイデアル $I$ と $B$-代数 $E$ に対して、拡大イデアルを $IE$ と書く。
+参考文献表で版が指定されている場合、定理番号はその版を参照する。
+表~\ref{tab:notation} に主な記号を一覧にする。
+
+\begin{table}[htbp]
+\centering
+\caption{記号}\label{tab:notation}
+\renewcommand{\arraystretch}{1.12}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+記号 & 意味 & 定義箇所\\
+\midrule
+$A$, $K$ & $\Fp[t]_{(t)}$, $\Fp(t)$ & \S\ref{sec:ring}\\
+$S$, $\SK$ & $A[x,y,z]$, $K[x,y,z]$ & \S\ref{sec:ring}\\
+$\Delta$, $D_\sigma$, $J_\sigma$ & $xyz$、$D_x=y^3-tz^3$ およびその巡回変種、$(\sigma,D_\sigma)$ & \S\ref{sec:ring}\\
+$B_n$, $B$, $\BK$ & $(J_x^n\cap J_y^n\cap J_z^n)_{4n}$, $\bigoplus_nB_n$, $B[1/t]$ & 定義~\ref{def:ring}\\
+$\mm$, $R$, $\pp$ & $tB+B_+$, $B_\mm$, $B_+R$ & 定義~\ref{def:ring}\\
+$a,b,c$ および $X,Y,Z$ & $x\Delta,y\Delta,z\Delta$ および $X=x(z^3-tx^3+t^2y^3)$ とその巡回変種 & \eqref{eq:generators}\\
+$\eta$; $\delta$, $u$, $v$, $I$ & $1+t^3$; $abc$, $X-Y$, $Y-Z$, $(a,b,c,u,v)B$ & \S\ref{sec:ring}; 系~\ref{cor:properties}\\
+$\Fe$, $\ia^{[q]}$, $\ia^*$ & Frobenius 押し出し、Frobenius 冪、tight closure & \S\ref{sec:reduction}\\
+$T_j$; $\kappa(n)$, $g(n)$, $\mu(n)$, $\varphi(n)$ & $j(j+1)/2$; 行添字の関数 & \S\ref{sec:interpolation}; \S\ref{subsec:weights}\\
+$H$, $N$, $L$, $\Gamma_H$ & $N=T_{H-1}$, $L=T_H$, $\Gamma_H=3\binom H3$ & 命題~\ref{prop:PH}\\
+$\Lambda_\sigma(n)$, $w_\lambda$; $b_\lambda$ & 選ばれた格子点、重み；係数 & \S\ref{subsec:points}; \S\ref{subsec:system}\\
+$\Tr$ & $\Fe S\to S$、基底元 $\Fe\bigl((txyz)^{q-1}\bigr)$ の係数 & \S\ref{sec:frobenius}\\
+$V(d,m)$, $W(d,s)$, $\rho_m$ & 生成ファイバー上の斉次式、辺上の斉次式の $3$ つ組、制限写像 & \S\ref{sec:generic}\\
+$s_q$ & $t^s\delta X^{2q}\in I^{[q]}B$（同値に $I^{[q]}R$）を満たす最小の $s$ & 命題~\ref{prop:denominator}\\
+$T$, $C$ & $R$ の完備化；完全体上有限型の代数 & \S\ref{sec:complete}、\S\ref{sec:affine}\\
+\bottomrule
+\end{tabularx}
+\end{table}

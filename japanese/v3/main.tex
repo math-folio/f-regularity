@@ -1,0 +1,86 @@
+% LuaLaTeX で2回。訳元：english/*.tex（英語第3版）@ 773250b
+\documentclass[lualatex,paper=a4,fontsize=10pt,line_length=46zw,number_of_lines=40]{jlreq}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,longtable,array,enumitem,xcolor,tikz}
+\usepackage[unicode,colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdfauthor={Claude Fable 5.2, ChatGPT-6 Pro, GPT-6.2 Astra, GPT-6.3 Astra, and Tomoya Kobayashi},pdftitle={弱 F 正則だが強 F 正則でない局所整域}}
+\newtheoremstyle{jp}{.55\baselineskip}{.55\baselineskip}{\normalfont}{}{\gtfamily\sffamily\bfseries}{．}{.4\zw}{}
+\theoremstyle{jp}
+\newtheorem{maintheorem}{定理}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\newtheorem{question}[theorem]{問題}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{remark}[theorem]{注意}
+\newtheorem{example}[theorem]{例}
+\makeatletter
+\renewenvironment{proof}[1][証明]{\par\pushQED{\qed}\normalfont\topsep4pt\relax
+  \trivlist\item[\hskip\labelsep{\gtfamily\sffamily\bfseries #1．}]\hspace{.4\zw}\ignorespaces}
+  {\popQED\endtrivlist\@endpefalse}
+\makeatother
+\numberwithin{equation}{section}
+\setlist[enumerate]{label=(\arabic*),leftmargin=2.6\zw,labelsep=.5\zw,itemsep=2pt,topsep=4pt}
+\newcommand{\term}[1]{{\gtfamily\sffamily\bfseries #1}}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Fe}{F^e_*}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\pp}{\mathfrak p}
+\newcommand{\ia}{\mathfrak a}
+\newcommand{\BK}{B_K}
+\newcommand{\SK}{S_K}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Hom}{Hom}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{3em}
+\title{\vspace{-1.2em}\LARGE\gtfamily 弱 $F$ 正則だが強 $F$ 正則でない局所整域\\[.45em]
+{\large 一元局所化、テストイデアル、および Frobenius 冪の一様性への応用}}
+\author{Claude Fable 5.2 \quad ChatGPT-6 Pro \quad GPT-6.2 Astra \quad GPT-6.3 Astra\\ Tomoya Kobayashi}
+\date{2026年12月14日（2026年12月17日改訂）}
+
+% 目次を扉ページに収め、PDF のしおりには全構成を残す。
+\hypersetup{bookmarksdepth=2,linktoc=all}
+\setcounter{tocdepth}{1}
+\usepackage{needspace}
+\usepackage{paperstyle}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+任意の素標数 $p$ において、弱 $F$ 正則であるが強 $F$ 正則でも $F$ 正則でもない、4次元の excellent かつ $F$ 有限な Cohen--Macaulay 局所整域を構成する。
+これにより、弱 $F$ 正則性から強 $F$ 正則性が従うか、および弱 $F$ 正則性が局所化で保たれるかという Hochster の二つの問いに否定的に答え、excellent 環に対する Aberbach、Huneke、Polstra の対応する予想を反証する。
+この環は素体上本質的有限型であり、Williams の定理により、このような $F$ 有限環の次元として4は最小である。
+この環のすべてのイデアルは tight closure に関して閉じているが、一つの元 $t$ を可逆化すると、あるイデアルの tight closure が、ある元 $w$ で張られる $\Fp(t)$ 上の1次元ベクトル空間の分だけ拡大する。
+ある非零元を一つ固定する。$q=p^e$ に対し、この元と $t$ の冪を $w^q$ に掛けてそのイデアルの $q$ 次 Frobenius 冪に入れるとき、必要な $t$ の冪の最小指数は、十分大きいすべての $q$ に対して $q^{3/2}$ の正の定数倍以上である。
+この環の finitistic test ideal と big test ideal は異なり、その完備化において Hochster が問うた二つの一様評価が成り立たない。
+アフィン代数の弱 $F$ 正則軌跡は開集合であるとは限らず、有限体上有限型のある整域において tight closure と plus closure は異なる。
+\end{abstract}
+
+{\small\centering
+\textbf{AI の使用。} ChatGPT-6 Pro が定理~\ref{thm:main} の反例を発見した。
+詳細は第~\ref{sec:ai}~節を参照されたい。\par}
+
+\begingroup
+\hypersetup{linkcolor=black}
+\small
+\tableofcontents
+\medskip
+\noindent Lean 4 形式化および検証記録\quad
+\url{https://github.com/math-folio/f-regularity}\par
+\endgroup
+\clearpage
+
+\input{introduction}
+\input{construction}
+\input{interpolation}
+\input{generic}
+\input{sec-tests}
+\input{sec-completion}
+\input{sec-affine}
+\input{ai-use}
+\input{appendices}
+\input{references}
+\end{document}

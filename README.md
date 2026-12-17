@@ -4,7 +4,7 @@
 
 **Claude Fable 5.2, ChatGPT-6 Pro, GPT-6.2 Astra, GPT-6.3 Astra, and Tomoya Kobayashi** · December 14, 2026 · Revised December 17, 2026
 
-[English PDF · v3](english/f-regularity-en.pdf) · [English TeX](english/main.tex) · [Japanese PDF · v2](japanese/f-regularity.pdf) · [Japanese TeX](japanese/f-regularity.tex) · [Main theorem in Lean](formalization/FRegularity/FRegPaperMain.lean#L235)
+[English PDF · v3](english/f-regularity-en.pdf) · [English TeX](english/main.tex) · [Japanese TeX · v3](japanese/v3/main.tex) · [Japanese PDF · v2](japanese/f-regularity.pdf) · [Main theorem in Lean](formalization/FRegularity/FRegPaperMain.lean#L235)
 
 **Does weak F-regularity survive localization? Does it imply strong F-regularity?**
 
@@ -16,7 +16,7 @@ A single construction gives negative answers to [Hochster’s Questions 2–6](h
 
 **Use of AI.** ChatGPT-6 Pro found the counterexample in Theorem A during [this conversation](https://chatgpt.com/share/6b209aa3-e17c-83ec-9667-2e6fddfc0612). GPT-6.2 Astra and GPT-6.3 Astra formalized proofs in Lean 4 and wrote and revised the paper. Claude Fable 5.2 reorganized the exposition for version 3. [Section 11](english/ai-use.tex) describes each author’s role. [Appendix A](english/appendices.tex) explains what was checked in Lean. The manuscript has not undergone expert peer review. We do not claim priority for any result in it. If a result appears in earlier work, the credit belongs to that work.
 
-> Both READMEs follow the English third edition. The Japanese manuscript is the December 15 second edition, with different section and theorem numbers.
+> The Japanese TeX translates the December 17 English revision (version 3) and follows its section and theorem numbering. The December 15 Japanese edition is available as a [version 2 PDF](japanese/f-regularity.pdf) and [TeX source](japanese/f-regularity.tex).
 
 ## What changes when we invert one element?
 
@@ -113,11 +113,11 @@ The kernel replay succeeded for all 251 targets after the files were grouped by 
 
 ## Building the manuscripts
 
-Each edition has one root file that loads the sections in order. The [English root](english/main.tex) uses pdfLaTeX. The [Japanese root](japanese/f-regularity.tex) (December 15 version, not yet updated to version 3; numbering differs) uses LuaLaTeX and `jlreq`. Run each command from the repository root.
+Each edition has one root file that loads the sections in order. The [English root](english/main.tex) uses pdfLaTeX. The [Japanese version 3 root](japanese/v3/main.tex) uses LuaLaTeX and `jlreq`. Run each command from the repository root.
 
 ```sh
 (cd english && latexmk -pdf main.tex)
-(cd japanese && latexmk -lualatex f-regularity.tex)
+(cd japanese/v3 && latexmk -lualatex main.tex)
 ```
 
 ## Revision history

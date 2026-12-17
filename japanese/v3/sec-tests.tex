@@ -1,0 +1,352 @@
+\section{テストイデアル、反標準代数、\texorpdfstring{$F$}{F}-signature、および splinter}\label{sec:tests}
+
+本節では、定理~\ref{thm:tests-intro} を定理~\ref{thm:tests} として証明し、さらに表~\ref{tab:applications} の主張のうち四つを証明する。
+定理~\ref{thm:tests} では $R$、$R[1/t]$、および $R_\pp$ の finitistic test ideal と big test ideal を計算する。
+命題~\ref{prop:anticanonical} では、$R$ のどの反標準代数も穿孔スペクトルのある点において Noether でないことを示す。
+系~\ref{cor:signature} では、$\Fe R$ の自由直和因子の最大階数と $R$ の $F$-signature を計算する。
+系~\ref{cor:test-exponent} ではテスト指数が存在する元 $d$ を決定し、系~\ref{cor:splinter} では $R$ と $R_\pp$ が splinter であることを示す。
+
+第~\ref{sec:ring}--\ref{sec:closure}~節からは、命題~\ref{prop:structure}、系~\ref{cor:properties}、補題~\ref{lem:delta}、補題~\ref{lem:frobenius-power}、命題~\ref{prop:map}、定理~\ref{thm:weak}、\ref{thm:generic}、および~\ref{thm:closure}、そして命題~\ref{prop:p-compatible} を用いる。
+第~\ref{subsec:regular-away}~節および第~\ref{subsec:splittings}~節で二つの補題を証明する。
+$\BK$ の正則軌跡に関する補題~\ref{lem:regular-away} は、定理~\ref{thm:tests} の証明のみに用いる。
+補題~\ref{lem:exact-traces} は $R$-線形写像 $\psi_j\colon\Fe R\to R$ を与える。
+これは定理~\ref{thm:tests} の証明ならびに第~\ref{subsec:signature}~節および第~\ref{subsec:test-exponent}~節で用いられ、そこでは写像 $\psi_j$ が $\Fe R$ の自由直和因子の最大階数と、テスト指数が存在する元 $d$ を与える。
+系~\ref{cor:splinter} の証明は写像 $\psi_j$ を用いない。
+それは補題~\ref{lem:delta}(1)、$t$ の冪を法として値をとり $M$ に依存する指数 $q$ に対して存在する命題~\ref{prop:map} の写像 $\Fe B\to B/t^MB$、および Krull の交差定理を用いる。
+第~\ref{subsec:anticanonical}~節では、定理~\ref{thm:main}、Aberbach、Huneke、Polstra の定理、および弱 $F$ 正則環の正規性を用いる。
+
+\subsection{二つのテストイデアル}\label{subsec:test-ideals}
+
+$E$ を完全体上本質的有限型の整域とする。
+Schwede と Tucker \cite[Definitions 3.12 and 5.12, Remark 5.13]{ST} に従い、$E$ の二つのイデアルを定義する。
+\term{finitistic test ideal} は
+\[
+ \tau_{\mathrm{fg}}(E)=\bigcap_{\ia}(\ia:\ia^*),
+\]
+であり、ここで $\ia$ は $E$ のすべてのイデアルを動く。
+\term{big test ideal} $\tau_b(E)$ は、次の条件を満たす $E$ の最小の非零イデアル $\mathfrak b$ である。
+\begin{equation}\label{eq:compatible}
+  \varphi(\Fe\mathfrak b)\subseteq\mathfrak b\qquad
+  \text{すべての $e\ge1$ とすべての }\varphi\in\Hom_E(\Fe E,E)\text{ に対して}.
+\end{equation}
+定義により、$\tau_{\mathrm{fg}}(E)=E$ であることは $E$ が弱 $F$ 正則であることと同値である。
+\cite[Theorem 3.19]{ST} により、等式 $\tau_b(E)=E$ は強 $F$ 正則性と同値である。
+$E=R$、$R[1/t]$、および $R_\pp$ については、定理~\ref{thm:tests} の証明が \eqref{eq:compatible} を満たす最小の非零イデアルの存在を直接に示す。
+
+第~\ref{sec:reduction}~節において、tight closure $\ia^*$ は十分大きいすべての $q$ に対する包含関係 $dw^q\in\ia^{[q]}$ によって定義された。
+\cite[Definition 5.7]{ST} では、すべての $e\ge0$ に対して包含関係 $dw^{p^e}\in\ia^{[p^e]}$ が要求される。
+これら二つの定義は同じイデアル $\ia^*$ を与える。
+実際、$0\ne d\in E$ かつすべての $e\ge e_0$ に対して $dw^{p^e}\in\ia^{[p^e]}$ であるとする。
+$\ia\ne0$ のとき、$0\ne f\in\ia$ をとれば、$e\le e_0$ に対して $f^{p^{e_0}}\in\ia^{[p^e]}$ であるから、非零元 $df^{p^{e_0}}$ はすべての $e\ge0$ に対して $df^{p^{e_0}}w^{p^e}\in\ia^{[p^e]}$ を満たす。
+$\ia=0$ ならば $dw^{p^{e_0}}=0$ であり、$E$ は整域なので $w=0$ である。
+
+\begin{theorem}\label{thm:tests}
+定義~\ref{def:ring} の環 $R$ に対して次が成り立つ。
+\[
+ \tau_b(R)=\pp\ \subsetneq\ R=\tau_{\mathrm{fg}}(R).
+\]
+さらに、$E=R[1/t]$ または $R_\pp$ に対して次が成り立つ。
+\[
+ \tau_b(E)=\pp E=\tau_{\mathrm{fg}}(E)\ \subsetneq\ E=\tau_{\mathrm{fg}}(R)E .
+\]
+\end{theorem}
+
+証明は補題~\ref{lem:regular-away} および補題~\ref{lem:exact-traces} の後、第~\ref{subsec:splittings}~節で与える。
+Schwede と Tucker は、完全体上本質的有限型のすべての整域 $E$ に対して $\tau_{\mathrm{fg}}(E)=\tau_b(E)$ が成り立つと予想した \cite[Conjecture 5.14]{ST}。
+環 $R$ はそのような整域であるから、真の包含関係 $\tau_b(R)\subsetneq\tau_{\mathrm{fg}}(R)$ はこの予想を反証する。
+この真の包含関係を示すには、命題~\ref{prop:p-compatible} から従う $\tau_b(R)\subseteq\pp$ と、$R$ の弱 $F$ 正則性（定理~\ref{thm:weak}）にほかならない $\tau_{\mathrm{fg}}(R)=R$ が分かれば十分である。
+包含関係 $\pp\subseteq\tau_b(R)$ と二つ目の式は、さらに $E=R[1/t]$ および $E=R_\pp$ に対して $\tau_b(E)=\tau_b(R)E$ および $\tau_{\mathrm{fg}}(E)\ne\tau_{\mathrm{fg}}(R)E$ が成り立つことを示す。
+
+\subsection{頂点を除いた生成ファイバー}\label{subsec:regular-away}
+
+$\operatorname{Spec}\BK$ の頂点とは、点 $(\BK)_+=(a,b,c,X,Y,Z)\BK$ である。
+
+\begin{lemma}\label{lem:regular-away}
+$(\BK)_+$ 以外のすべての素イデアルにおける $\BK$ の局所環は正則である。
+\end{lemma}
+
+\begin{proof}
+命題~\ref{prop:structure} における $B$ の表示を $K$ へ基底変換すると、$\BK$ は $K$ 上の 6 変数多項式環の剰余環として表される。
+まず、$a,b,c$ のうち少なくとも一つがその素イデアルに属さないとする。
+\eqref{eq:quadratic} および $\eta\ne0$ により、少なくとも二つが属さない。
+巡回置換を施した上で $ab$ を可逆化し、次とおく。
+\[
+ y'=b/a=y/x,\qquad z'=c/a=z/x,\qquad Y'=Y/a-t^2z'^2.
+\]
+\eqref{eq:generators} により次が成り立つ。
+\[
+ z'Y'=1-ty'^3,\qquad X/a=(z'^2-tY')/y',\qquad
+ Z/a=(y'^3-tz'^3+t^2)/y' .
+\]
+ゆえに $\BK[1/(ab)]=K[a^{\pm1},y'^{\pm1},z',Y']$ である。
+$t=(1-z'Y')/y'^3$ であるから、これは $\Fp[a^{\pm1},y'^{\pm1},z',Y']$ において $\Fp[t]$ の非零元を可逆化して得られる局所化である。
+元 $a,y',z',Y'$ は $\Fp$ 上代数的独立である。
+実際、これらは体 $K(a,b,c)$ を生成し、系~\ref{cor:properties}(2) の格子計算によりこの体の $\Fp$ 上の超越次数は 4 である。
+したがってこの開集合は正則である。
+この論証は任意の標数で成り立ち、非完全体 $K$ 上の分離性を用いない。
+
+次に、その素イデアルが $a,b,c$ を含むとする。
+頂点ではないから、巡回置換により $X$ を含まないとしてよい。
+$K$ 上の 6 変数多項式環におけるその逆像を $\mathfrak q$ とおく。
+$\mathfrak q$ における剰余体上で、関係式の 1 次部分を考える。
+\eqref{eq:quadratic} の最初の二つの式の微分は
+\[
+ Z\,da+tX\,dc,\qquad tY\,da+X\,db
+\]
+であり、これらは線形独立である。
+剰余体において $Y$ または $Z$ が非零ならば、\eqref{eq:cubic} の微分は $dZ$ または $dY$ の非零係数をもつ。
+双方が零ならば、その微分は $tX^2\,da$ である。
+いずれの場合も三つの微分は線形独立であるから、三つの式の類は $\mathfrak q/\mathfrak q^2$ の局所化において線形独立である。
+$\BK$ の商体は $K(a,b,c)$ であるから、この表示の核は高さ $6-3=3$ の素イデアルである。
+この正則局所環において、三つの式は正則パラメータ系に延長できる。
+したがって、それらによる商は正則局所整域である。
+それらが生成する素イデアルと表示の核は同じ高さをもつから、局所化の後で一致する。
+\end{proof}
+
+\subsection{Frobenius の分裂と定理~\ref{thm:tests} の証明}\label{subsec:splittings}
+
+\begin{lemma}\label{lem:exact-traces}
+各 $q=p^e$（$e\ge1$）に対し、次を満たす $R$-線形写像 $\psi_j\colon\Fe R\to R$（$0\le j<q$）が存在する。
+\[
+ \psi_j(\Fe t^i)=
+ \begin{cases}1&i=j,\\0&i\ne j\end{cases}
+ \qquad(0\le i<q).
+\]
+特に、\eqref{eq:compatible} を満たす $R$ の任意のイデアル $\mathfrak b$ は $\mathfrak b=\mathfrak bR[1/t]\cap R$ を満たす。
+\end{lemma}
+
+\begin{proof}
+$B$ 上で、$h\in B_{qn}$ に対して
+\[
+ \psi_j(\Fe h)=\Tr\bigl(\Fe(t^{q-1-j}\Delta^{q-1}h)\bigr),
+\]
+と定義し、他の次数では写像の値を零とおく。
+命題~\ref{prop:map} の証明の\emph{線形性}および\emph{像}の段階において、$G$ の代わりに $\Delta^{q-1}$、次数 $qn+3\ell$ の代わりに $qn$ を用いることにより、$B$-線形性と値が $S_{4n}$ に属することが従う。
+$\Delta^{q-1}h\in J_\sigma^{qn+q-1}$ であるから、補題~\ref{lem:frobenius-power} により値は各 $J_\sigma^n$ に属し、したがって $B_n$ に属する。
+ここでは $t$ の冪を法とする近似は不要である。
+$t^i$ における値はトレースの定義から従う。
+$\mm$ で局所化すれば求める写像が得られる。
+
+$\mathfrak b$ を \eqref{eq:compatible} を満たす $R$ のイデアルとし、$w\in R$ および $i\ge0$ が $t^iw\in\mathfrak b$ を満たすとする。
+$e\ge1$ を満たす $q=p^e>i$ をとる。
+すると $t^iw^q\in\mathfrak b$ であるから、$w=\psi_i(\Fe(t^iw^q))\in\mathfrak b$ となる。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:tests} の証明]
+$E$ を $R$、$R[1/t]$、$R_\pp$ のいずれかとし、$W\subset E$ を積閉集合とする。
+$E$ のイデアル $\mathfrak b$ が \eqref{eq:compatible} を満たせば、$W^{-1}E$ のイデアル $W^{-1}\mathfrak b$ も \eqref{eq:compatible} を満たす。
+実際、$\Fe E$ は有限表示なので $\Hom$ は局所化と可換であり、第~\ref{sec:reduction}~節の事実~(2) により $W^{-1}(\Fe\mathfrak b)$ は $\Fe(W^{-1}\mathfrak b)$ と同一視される。
+命題~\ref{prop:p-compatible} により $R$ のイデアル $\pp$ は \eqref{eq:compatible} を満たすので、$E=R[1/t]$ および $E=R_\pp$ に対して $E$ のイデアル $\pp E$ も \eqref{eq:compatible} を満たす。
+
+いま $E=R[1/t]$ または $E=R_\pp$ とし、$\mathfrak b$ を \eqref{eq:compatible} を満たす $E$ の非零イデアルとする。
+イデアル $\pp E$ は極大であり、他のすべての素イデアルにおける $E$ の局所環は補題~\ref{lem:regular-away} により正則である。
+これらの局所環は完全体 $\Fp$ 上本質的有限型の正則整域であり、したがって強 $F$ 正則である \cite[Theorems 3.19 and 3.21]{ST}。
+それらの各々において、$\mathfrak b$ の拡大の与えられた非零元を $1$ に送る \eqref{eq:compatible} の形の写像が存在するから、この拡大は単位イデアルである。
+ゆえに $\pp E\subseteq\sqrt{\mathfrak b}$ である。
+補題~\ref{lem:exact-traces} の $\psi_0$ を局所化すると、$w^q\in\mathfrak b$ ならば $w=\psi_0(\Fe w^q)\in\mathfrak b$ であることが分かる。
+したがって $\mathfrak b$ は根基イデアルであり、$\pp E\subseteq\mathfrak b$ である。
+$\pp E$ は \eqref{eq:compatible} を満たすから、この性質をもつ最小の非零イデアルであり、すなわち $\tau_b(E)=\pp E$ である。
+
+次に、$\mathfrak b$ を \eqref{eq:compatible} を満たす $R$ の非零イデアルとする。
+イデアル $\mathfrak bR[1/t]$ は \eqref{eq:compatible} を満たすから、前段落により $\pp R[1/t]\subseteq\mathfrak bR[1/t]$ である。
+補題~\ref{lem:exact-traces} により $\mathfrak b=\mathfrak bR[1/t]\cap R$ が得られ、したがって $\pp\subseteq\mathfrak b$ である。
+$\pp$ は \eqref{eq:compatible} を満たすから、これにより $\tau_b(R)=\pp$ が示される。
+$R$ は弱 $F$ 正則（定理~\ref{thm:weak}）なので、等式 $\tau_{\mathrm{fg}}(R)=R$ が成り立つ。
+
+最後に $E=R[1/t]$ または $E=R_\pp$ とし、$\ia$ を $E$ のイデアル、$w\in\ia^*$ とする。
+$e\ge e_0$ に対して $dw^q\in\ia^{[q]}$ となるように $0\ne d\in E$ と $e_0\ge1$ を選ぶ。
+イデアル
+\[
+ \mathfrak b_d=\sum_{e\ge e_0}\ \sum_{\varphi\in\Hom_E(\Fe E,E)}
+                \varphi(\Fe(dE))
+\]
+は非零である。
+実際、商体上には $\Fe d$ で非零となる線形汎関数が存在し、$\Fe E$ の有限表示性によって分母を払うことができる。
+$e'\ge1$ および $\varphi'\in\Hom_E(F^{e'}_*E,E)$ に対し、合成 $\varphi'\circ F^{e'}_*\varphi$ は $E$-線形写像 $F^{e+e'}_*E\to E$ であるから、$\mathfrak b_d$ は \eqref{eq:compatible} を満たす。
+したがって $\pp E\subseteq\mathfrak b_d\subseteq(\ia:w)$ であり、二つ目の包含関係は $f\in E$ に対する $w\,\varphi(\Fe(df))=\varphi(\Fe(dfw^q))\in\ia$ から従う。
+ゆえに $\pp E\subseteq\tau_{\mathrm{fg}}(E)$ である。
+逆に、$\ia=IE$、$w=X^2$ ととる。
+定理~\ref{thm:closure} と $E/IE=K[X]/(X^3)$ により、$X^2\in(IE)^*$ かつ $(IE:X^2)=\pp E$ が成り立つ。
+これにより $\tau_{\mathrm{fg}}(E)=\pp E$ が証明される。
+\end{proof}
+
+\begin{remark}\label{rem:prior}
+予備稿 \cite[\S1.3, Theorem C]{AL} は、各素数 $p$ に対し、$\tau_b\subsetneq\tau_{\mathrm{fg}}$ を満たし、Cohen--Macaulay でなく非完全剰余体をもつ 4 次元完備 excellent $F$ 有限正規局所整域を報告している。
+環 $R$ は剰余体 $\Fp$ をもつ Cohen--Macaulay 環であり、$\tau_{\mathrm{fg}}(R)=R$ である。
+真の包含関係 $\tau_b\subsetneq\tau_{\mathrm{fg}}$ は、それだけでは弱 $F$ 正則環を与えない。
+\end{remark}
+
+\subsection{反標準代数}\label{subsec:anticanonical}
+
+$E$ を標準加群をもつ正規局所整域とする。
+$E$ の\term{反標準イデアル}とは、標準類の逆元を代表するイデアル $\mathfrak h$ のことである。
+その $n$ 次の記号冪を $\mathfrak h^{(n)}$ と書き、$\bigoplus_{n\ge0}\mathfrak h^{(n)}$ を\term{反標準代数}と呼ぶ。
+極大イデアル以外の $E$ のすべての素イデアル $\mathfrak q$ に対して環 $\bigoplus_{n\ge0}\mathfrak h^{(n)}E_{\mathfrak q}$ が Noether であるとき、この代数は\term{穿孔スペクトル上で Noether} であるという。
+ある $n\ge1$ に対して $\mathfrak h^{(n)}$ が単項イデアルであるとき環 $E$ は \term{$\mathbb Q$-Gorenstein} であるといい、極大イデアル以外のすべての素イデアル $\mathfrak q$ に対して $E_{\mathfrak q}$ が $\mathbb Q$-Gorenstein であるとき\term{穿孔スペクトル上で $\mathbb Q$-Gorenstein} であるという。
+反標準代数が穿孔スペクトル上で Noether である excellent 弱 $F$ 正則局所環に対し、Aberbach、Huneke、Polstra は強 $F$ 正則性を証明した \cite[Theorem B]{AHP}。
+したがって環 $R$ はこの仮定を満たさないはずである。
+
+\begin{proposition}\label{prop:anticanonical}
+環 $R$ は正規であり、標準加群をもつ。
+$\mathfrak h$ を $R$ の反標準イデアルとする。
+このとき、環 $\bigoplus_{n\ge0}\mathfrak h^{(n)}R_{\mathfrak q}$ が Noether でないような $R$ の素イデアル $\mathfrak q\ne\mm R$ が存在する。
+そのようなすべての素イデアル $\mathfrak q$ に対し、環 $R_{\mathfrak q}$ は $\mathbb Q$-Gorenstein でない。
+特に、$R$ は穿孔スペクトル上で $\mathbb Q$-Gorenstein でなく、$R$ 自身も $\mathbb Q$-Gorenstein でない。
+\end{proposition}
+
+\begin{proof}
+弱 $F$ 正則環は正規である \cite[Theorem 6.3]{Ho22}。
+正則局所環の剰余環であるから $R$ は標準加群をもち、したがって反標準イデアル $\mathfrak h$ が存在する。
+$R$ は excellent かつ弱 $F$ 正則であるが強 $F$ 正則ではない（定理~\ref{thm:main}）ので、\cite[Theorem B]{AHP} の対偶により、$\bigoplus_{n\ge0}\mathfrak h^{(n)}R_{\mathfrak q}$ が Noether でない素イデアル $\mathfrak q\ne\mm R$ が存在する。
+
+$\mathfrak q$ をそのような素イデアルとする。
+標準加群および $\mathfrak h$ の記号冪は局所化と交換するから、$\mathfrak hR_{\mathfrak q}$ は $R_{\mathfrak q}$ の反標準イデアルであり、その $n$ 次の記号冪は $\mathfrak h^{(n)}R_{\mathfrak q}$ である。
+ある $n\ge1$ と $f\in R_{\mathfrak q}$ に対して $\mathfrak h^{(n)}R_{\mathfrak q}=fR_{\mathfrak q}$ であると仮定する。
+$i\ge0$ および $0\le j<n$ とする。
+正規整域 $R_{\mathfrak q}$ のイデアル $\mathfrak h^{(in+j)}R_{\mathfrak q}$ と $f^i\mathfrak h^{(j)}R_{\mathfrak q}$ は因子イデアルであり、高さ 1 のすべての素イデアルにおける局所化が一致するから、両者は等しい。
+ゆえに $R_{\mathfrak q}$-代数 $\bigoplus_{m\ge0}\mathfrak h^{(m)}R_{\mathfrak q}$ は次数 $n$ 以下の成分によって生成され、それらは有限生成加群であるから Noether となり、矛盾が生じる。
+したがって $R_{\mathfrak q}$ は $\mathbb Q$-Gorenstein でない。
+ある $n\ge1$ に対して $\mathfrak h^{(n)}$ が単項イデアルであれば、$\mathfrak h^{(n)}R_{\mathfrak q}$ も単項イデアルになる。したがって $R$ は $\mathbb Q$-Gorenstein でない。
+\end{proof}
+
+Aberbach、Huneke、Polstra は、excellent 強 $F$ 正則環における純高さ 1 のイデアルの記号 Rees 代数は Noether であると予想した \cite[Conjecture 1.4]{AHP}。
+$R$ は強 $F$ 正則ではないため、命題~\ref{prop:anticanonical} はこの予想に答えるものではない。
+
+\subsection{自由直和因子と Hilbert--Kunz 重複度}\label{subsec:signature}
+
+$\Fe R$ の直和因子として現れる自由 $R$-加群の最大階数を $\operatorname{frk}(\Fe R)$ とする。
+剰余体は $\Fp$ であり $\dim R=4$ であるから、$F$-signature は $s(R)=\lim_e\operatorname{frk}(\Fe R)/q^4$ である \cite[Theorem 3.2]{PT}。
+$\mm R$-準素イデアル $\ia$ に対し、その Hilbert--Kunz 重複度を $e_{\mathrm{HK}}(\ia)=\lim_e\ell_R(R/\ia^{[q]})/q^4$ と書く \cite[Theorem 8.27]{ST}。
+完全体上本質的有限型の局所整域とその極大イデアルに対する相異なる準素イデアル $\ia\subseteq\mathfrak b$ に対し、Schwede と Tucker は $F$-signature が
+\[
+ \frac{e_{\mathrm{HK}}(\ia)-e_{\mathrm{HK}}(\mathfrak b)}{\ell(\mathfrak b/\ia)},
+\]
+以下であることを記録し、等号が成り立つようなそのようなイデアルが常に存在するかを問うている \cite[Question 8.37]{ST}。
+
+\begin{corollary}\label{cor:signature}
+すべての $e\ge1$ に対して $\operatorname{frk}(\Fe R)=q$ が成り立つ。
+$R$ のすべての $\mm R$-準素イデアル $\ia\subsetneq\mathfrak b$ に対して $e_{\mathrm{HK}}(\ia)>e_{\mathrm{HK}}(\mathfrak b)$ であり、
+\[
+ \inf_{\ia\subsetneq\mathfrak b}\frac{e_{\mathrm{HK}}(\ia)-e_{\mathrm{HK}}(\mathfrak b)}{\ell_R(\mathfrak b/\ia)}=s(R)=0,
+\]
+が成り立つ。ここで下限は $\mm R$-準素イデアルのすべての組 $\ia\subsetneq\mathfrak b$ にわたってとる。
+\end{corollary}
+
+\begin{proof}
+補題~\ref{lem:exact-traces} の $q$ 個の写像を成分とする写像は、各 $\Fe t^i$ を対応する標準基底ベクトルに送る。したがって、分裂全射 $\Fe R\to R^q$ が得られる。
+逆に、任意の全射 $\Fe R\to R^r$ に対し、終域側で $R$ の極大イデアルを法として還元する。
+命題~\ref{prop:p-compatible} により $\Fe\pp$ は零に写され、$\Fe(t^qR)=t\Fe R$ も同様である。
+したがって次の全射が得られる。
+\[
+ \Fe\bigl(R/(\pp+t^qR)\bigr)\cong\Fe(A/t^qA)\longrightarrow\Fp^r.
+\]
+左辺の $\Fp$-次元は $q$ であるから、$r\le q$ である。ゆえに $\operatorname{frk}(\Fe R)=q$ かつ $s(R)=0$ である。
+
+$\ia\subsetneq\mathfrak b$ を $\mm R$-準素イデアルとする。
+補題~\ref{lem:complete} により、完備化 $T=\widehat R$ は $F$ 有限弱 $F$ 正則完備局所整域である。
+その補題の証明は系~\ref{cor:properties} ならびに定理~\ref{thm:weak} および~\ref{thm:generic} を用い、本節の結果は一切用いない。
+完備化は忠実平坦であり、有限長さの加群の長さを保つ。
+したがって $\ia T\subsetneq\mathfrak bT$ であり、それぞれの Frobenius 冪による商の長さは変わらない。
+もし二つの重複度が等しければ、完備 $F$ 有限局所整域に対する Hochster--Huneke の長さ判定法（\cite[Corollary 5.6]{PT}、原典は \cite[Theorem 8.17]{HH90}）により $(\ia T)^*=(\mathfrak bT)^*$ が得られ、したがって $\ia T=\mathfrak bT$ となり矛盾する。
+各 $q$ に対して $\ia^{[q]}\subseteq\mathfrak b^{[q]}$ であるから $e_{\mathrm{HK}}(\ia)\ge e_{\mathrm{HK}}(\mathfrak b)$ であり、ゆえに $e_{\mathrm{HK}}(\ia)>e_{\mathrm{HK}}(\mathfrak b)$ である。
+
+$R$ は $F$ 有限局所環であるから、Polstra と Tucker の公式 \cite[Theorem A, Corollary 6.5]{PT} が適用できる。すなわち、$s(R)$ は $\ell_R(R/\ia)<\infty$ を満たすすべてのイデアル $\ia\subsetneq\mathfrak b\subseteq R$ にわたる商 $(e_{\mathrm{HK}}(\ia)-e_{\mathrm{HK}}(\mathfrak b))/\ell_R(\mathfrak b/\ia)$ の下限であり、かつそのようなすべてのイデアル $\ia$ と $(\ia:f)=\mm R$ を満たすすべての元 $f$ にわたる差 $e_{\mathrm{HK}}(\ia)-e_{\mathrm{HK}}(\ia+fR)$ の下限でもある。
+どちらの下限においても大きい方のイデアルは $R$ であってもよく、$e_{\mathrm{HK}}(R)=0$ である。
+二つ目の下限において、$\ia+fR=R$ となるのは $\ia=\mm R$ のときに限り、そのときの差は $e_{\mathrm{HK}}(\mm R)$ であるが、これは $(\mm R)^{[q]}\subseteq(\mm R)^q$ と Hilbert--Samuel 多項式の最高次係数の正性により正である。
+二つ目の下限は $s(R)=0$ であるから、$\ia+fR\ne R$ を満たす組にわたる差の下限は零である。
+そのような組に対してイデアル $\ia\subsetneq\ia+fR$ は $\mm R$-準素イデアルであり、$\ell_R((\ia+fR)/\ia)=1$ である。
+したがって $\mm R$-準素イデアルの組にわたる下限は零である。
+\end{proof}
+
+環 $R$ は完全体 $\Fp$ 上本質的有限型の局所整域である。
+系~\ref{cor:signature} により、$s(R)=0$ であり上記の式に現れる商はすべて正であるから、$\mm R$-準素イデアルのどの組 $\ia\subsetneq\mathfrak b$ も Schwede と Tucker の不等式で等号を達成しない。
+したがって $R$ は \cite[Question 8.37]{ST} に否定的な答えを与える。
+
+\subsection{テスト指数}\label{subsec:test-exponent}
+
+$E$ を標数 $p$ の Noether 整域とする。
+$E$-加群 $U$ に対し $\mathcal F^e(U)=E\otimes_{F^e,E}U$ と書く。ここで $E$ は第 1 因子に右から $q$ 乗写像を通じて作用し、したがって $f\in E$ および $\xi\in U$ に対して $1\otimes f\xi=f^q\otimes\xi$ となる。
+部分加群 $U'\subseteq U$ に対し、$\bar\xi$ を $U/U'$ における $\xi$ の類とするとき、ある $0\ne d\in E$ が存在して十分大きいすべての $e$ に対し $\mathcal F^e(U/U')$ において $d(1\otimes\bar\xi)=0$ を満たすならば、元 $\xi\in U$ は $U$ における $U'$ の \term{tight closure} に属するという。
+$\mathcal F^e(E/\ia)=E/\ia^{[q]}$ であるから、$U=E$ かつ $U'=\ia$ のとき、これは第~\ref{sec:reduction}~節の tight closure $\ia^*$ に一致する。
+$U$ が有限生成 $E$-加群であり、$\xi$ が $U$ の部分加群 $U'$ の $U$ における tight closure に属するとき常に、すべての $e\ge0$ に対し $\mathcal F^e(U/U')$ において $d(1\otimes\bar\xi)=0$ が成り立つならば、元 $0\ne d\in E$ は有限生成加群に対する\term{テスト元}であるという。
+
+$R$ は弱 $F$ 正則であるから、有限生成 $R$-加群のすべての部分加群は tight closure に関して閉じている \cite[Theorem 6.1]{Ho22}。
+したがってすべての $0\ne d\in R$ は有限生成加群に対するテスト元である。
+所属を判定するのに単一の大きい $q$ で足りるかどうかは、$d$ の選び方に依存する。
+Hochster と Huneke \cite[Definition 2.2]{HHtest} に従い、$p$ の冪 $q_0$ が、すべての $q=p^e\ge q_0$ およびすべての $w\in R$ に対して
+\[
+ dw^q\in\ia^{[q]}\ \Longrightarrow\ w\in\ia^*
+\]
+を満たすとき、$q_0$ を $d$ と $R$ のイデアル $\ia$ に対する\term{テスト指数}と呼ぶ。
+
+\begin{corollary}\label{cor:test-exponent}
+$0\ne d\in R$ とする。
+$d$ と $IR$ に対するテスト指数が存在することと、$d\notin\pp$ であることは同値である。
+その場合、$d$ のみに依存し、$R$ のすべてのイデアルに対して通用するテスト指数を選ぶことができる。
+\end{corollary}
+
+\begin{proof}
+$d\in\pp$ のとき、定理~\ref{thm:generic} により各 $q$ に対して $dX^{2q}\in I^{[q]}R[1/t]$ が成り立つ。
+各 $q$ に対し、分母を払うと、$d(t^hX^2)^q\in I^{[q]}R$ を満たす整数 $h\ge0$ が得られる。
+しかし系~\ref{cor:properties}(1) と定理~\ref{thm:weak} により $t^hX^2\notin IR=(IR)^*$ である。
+ゆえに $d$ と $IR$ に対するテスト指数は存在しない。
+
+$d\notin\pp$ のとき、$R/\pp=A$ における $d$ の像を $\epsilon\in A^\times$、$i\ge0$ を用いて $\epsilon t^i$ と書く。
+$e\ge1$ を満たす任意の $q>i$ に対し、補題~\ref{lem:exact-traces} と命題~\ref{prop:p-compatible} により次が成り立つ。
+\[
+ \psi_i\bigl(\Fe(\epsilon^{-1}d)\bigr)\equiv1\pmod\pp .
+\]
+左辺は局所環 $R$ の単元である。
+$R$ のイデアル $\ia$ と元 $w\in R$ に対して $dw^q\in\ia^{[q]}$ ならば、$\epsilon^{-1}$ を掛けて $\psi_i$ を施すことにより、この単元と $w$ の積が $\ia$ に属することが分かる。
+したがって $w\in\ia$ である。
+\end{proof}
+
+イデアル $IR$ と $d\notin\pp$ に対しては、すでに $q_0=1$ がテスト指数である。すなわち、$q$ が $p$ の冪で $dw^q\in I^{[q]}R$ ならば $w\in IR$ である。
+実際、$d$ は $R_\pp$ の単元であるから $w^q\in I^{[q]}R_\pp$ となる。
+これから、$q=1$ ならば直ちに、$q>1$ ならば $\psi_0$ の局所化を施すことによって $w\in IR_\pp$ が得られる。
+$R/IR$ は $R_\pp/IR_\pp=K[X]/(X^3)$ に埋め込まれるから、$w\in IR$ が得られる。
+$R$ のすべてのイデアルに対して通用する $d$ のテスト指数は $1$ であるとは限らない。実際、$d=t^p$、$\ia=tR$、$q=p$ に対しては $d\cdot 1^q\in\ia^{[q]}$ であるが $1\notin\ia$ である。
+
+\subsection{splinter}\label{subsec:splinter}
+
+整域 $E$ が \term{splinter} であるとは、加群有限な任意の整域拡大 $E\subseteq E'$ が $E$-加群の写像として分裂することをいう。
+これは、スペクトル上に全射を誘導する任意の有限 $E$-代数を用いた定義と一致する。
+実際、そのような代数を零イデアルの上にある素イデアルで割ると整域拡大が得られ、商写像とレトラクションを合成すれば求めるレトラクションが得られる。
+
+\begin{corollary}\label{cor:splinter}
+環 $R$ は splinter である。さらに、3 次元局所整域 $R_\pp$ は splinter であるが、弱 $F$ 正則ではない。
+\end{corollary}
+
+\begin{proof}
+$R\subseteq E'$ を加群有限な整域拡大とする。
+商体上で $1$ を $1$ に送る線形形式を選び、有限個の生成元上で分母を払うことにより、$d=\lambda(1)\ne0$ を満たす $R$-線形写像 $\lambda\colon E'\to R$ を得る。
+補題~\ref{lem:delta}(1) により、$e',\ell$ と $\psi(F_*^{e'}d)=\delta^\ell$ を満たす $R$-線形写像 $\psi\colon F_*^{e'}R\to R$ が得られる。
+したがって
+\[
+ \lambda'(g)=\psi\bigl(F_*^{e'}\lambda(g^{p^{e'}})\bigr)\qquad(g\in E')
+\]
+も $R$-線形であり、$\lambda'(1)=\delta^\ell$ を満たす。
+各 $M\ge1$ に対し、命題~\ref{prop:map} の写像を局所化することにより、$\Phi(\Fe\delta^\ell)=1$ を満たす $q$ と $\Phi$ を得る。
+このとき $g\mapsto\Phi(\Fe\lambda'(g^q))$ は、$1$ を $1$ に送る $R$-線形写像 $E'\to R/t^MR$ である。
+
+$E'$ の有限表示において、生成元の中に $1$ を含める。
+レトラクションが存在することと、生成元の像が関係式を満たしかつ $1$ の像が $1$ であることは同値である。
+これは、行列 $\Xi$ と右辺 $\mathbf r$ をもつ $R$ 上の固定された有限連立一次方程式である。
+第 1 段落の写像 $E'\to R/t^MR$ により、$\mathbf r$ の類はすべての $M$ に対して $t^M\operatorname{coker}\Xi$ に属する。
+余核は有限生成であり $t\in\mm R$ であるから、Krull の交差定理によりこの類は零となり、$R$ 上の分裂が得られる。
+
+$R_\pp$ の加群有限な整域拡大に対しては、生成元に $R\setminus\pp$ の元を掛けてモニック方程式の分母を払い、$R$ 上整になるようにする。
+それらが生成する有限 $R$-代数に対する分裂を局所化すればよい。
+$R_\pp$ の次元および弱 $F$ 正則性の不成立は定理~\ref{thm:main} から従う。
+\end{proof}
+
+この証明では $E'$ と連立一次方程式が固定されている一方で、$q$ は $M$ に応じて変化する。
+強 $F$ 正則性が要求する分裂においては始域 $\Fe R$ が $q$ とともに変化するため、単一の有限連立一次方程式を用いることはできない。
+
+\cite[Remark 6.16]{BMP} において Bhatt らは、大域的 $F$ 正則な $F$ 有限正規整スキームは大域的 $+$ 正則であるという同論文の補題~6.14 の逆が成り立つと期待するのは妥当であると述べている。
+境界因子が零であり $\mathbb Q$-Gorenstein でない局所環のスペクトルに対して、この期待は splinter が強 $F$ 正則であるという未解決予想にほかならないことを彼らは指摘している。
+\cite{BMP} の第~6 節の基本仮定は $\operatorname{Spec}R$ に対して成り立つ。すなわち、環 $R$ は標数 $p$ の $F$ 有限 excellent 正規局所整域であり、正則局所環の剰余環として双対複体をもつ。
+命題~\ref{prop:anticanonical} により、$R$ は $\mathbb Q$-Gorenstein でない。
+$R$ は splinter でありかつ強 $F$ 正則ではないから、この予想を反証する。
+予備稿 \cite[Theorem B]{AL} は、各素数 $p$ に対し、弱 $F$ 正則でない 3 次元完備 $F$ 有限正規 Cohen--Macaulay 局所 splinter を報告している。
+本稿では、そのような splinter が弱 $F$ 正則局所環の局所化 $R_\pp$ として現れる。

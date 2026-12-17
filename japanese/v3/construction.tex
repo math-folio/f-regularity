@@ -1,0 +1,334 @@
+\section{次数付き環 \texorpdfstring{$B$}{B} と局所環 \texorpdfstring{$R$}{R}}\label{sec:ring}
+
+離散付値環上の 3 変数多項式環の次数付き部分代数 $B$ の頂点における局所化として、$R$ を定義する。
+$B$ の 6 個の生成元と 4 個の関係式による表示を計算する。
+この表示から、定理~\ref{thm:main} で主張される $R$ の環論的性質、定理~\ref{thm:one-element} のイデアル $I$ と素イデアル $\pp$、および剰余環 $R/IR$ を読み取る。
+系~\ref{cor:properties} と命題~\ref{rem:special-fibre} に現れる「$F$ 有限」「強 $F$ 正則」という用語と記号 $\Fe$ は、第~\ref{sec:reduction}~節の冒頭で定義する。
+
+本稿を通じて $p$ は素数とし、次とおく。
+\[
+ A=\Fp[t]_{(t)},\qquad K=\Fp(t),\qquad S=A[x,y,z],\qquad \SK=K[x,y,z],\qquad \Delta=xyz.
+\]
+$A$ および $K$ を次数 0 に置き、$x,y,z$ に関する全次数によって $S$ および $\SK$ に次数を入れる。
+それらの $d$ 次成分を $S_d$ および $(\SK)_d$ と書く。
+次のように定める。
+\[
+ D_x=y^3-tz^3,\quad D_y=z^3-tx^3,\quad D_z=x^3-ty^3,\qquad J_\sigma=(\sigma,D_\sigma)S\quad(\sigma\in\{x,y,z\}).
+\]
+$x,y,z$ のいずれかを表すのに $\sigma$ を用いる。
+巡回置換は $x\to y\to z\to x$ を意味し、これは $D_x\to D_y\to D_z$ および $J_x\to J_y\to J_z$ を引き起こす。
+
+\begin{definition}\label{def:ring}
+$n\ge0$ に対して $B_n=J_x^n\cap J_y^n\cap J_z^n\cap S_{4n}$ とおき、
+\[
+ B=\bigoplus_{n\ge0}B_n,\qquad \mm=tB+B_+,\qquad R=B_\mm,\qquad \pp=B_+R,\qquad \BK=B[1/t],
+\]
+と定義する。ただし $B_+=\bigoplus_{n\ge1}B_n$ である。
+\end{definition}
+
+$B_nB_m\subset B_{n+m}$ より、環 $B$ は $S$ の $A$-部分代数であり、$B_n$ を次数 $n$ とする次数付き環である。
+等式 $B/B_+=A$ および $B/\mm=\Fp$ より、$B_+$ は素イデアルであり、$\mm$ は極大イデアルである。
+$\operatorname{Spec}B$ の点 $\mm$ を\term{頂点}と呼ぶ。したがって $R$ は頂点における $B$ の局所環である。
+
+\begin{remark}\label{rem:geometry}
+以下の幾何学的記述は証明には用いない。
+標数が $3$ と異なるとき、$K$ の代数閉包における $\lambda^3=t$ の 3 個の根は、座標三角形 $xyz=0$ の各辺上にそれぞれ
+$[0:\lambda:1]$、$[1:0:\lambda]$、$[\lambda:1:0]$ の形の 3 個の点を与える。
+$B[1/t]$ の次数 $n$ 成分は、代数閉包への基底変換後にこれら 9 個の点すべてで位数 $n$ 以上で消える $K$ 上の $4n$ 次斉次多項式から成るが、証明は省略する。
+$B$ の定義は予備草稿 \cite{AL} に着想を得たものであり、その定理~A および定理~B では平面 3 次曲線上の 9 点における射影平面のブローアップが用いられている。
+その草稿の結論は仮定しない。
+\end{remark}
+
+最初の二つの補題は、$A$-加群としての $J_\sigma^n$ と $B_n$ を記述する。
+
+\begin{lemma}\label{lem:monic}
+$n\ge0$ とし、$f\in S$ を $f_\alpha\in A[y,z]$ を用いて $f=\sum_\alpha x^\alpha f_\alpha$ と書く。
+このとき、$f\in J_x^n$ であるための必要十分条件は、すべての $\alpha<n$ に対して $D_x^{n-\alpha}$ が $f_\alpha$ を割り切ることである。
+したがって $S/J_x^n$ は $A$ 上自由であり、$\alpha<n$ かつ $\beta<3(n-\alpha)$ を満たす単項式 $x^\alpha y^\beta z^\gamma$ の像を基底にもつ。
+同様の主張が $\SK$ 上でも成り立つ。
+\end{lemma}
+
+\begin{proof}
+$0\le\alpha\le n$ に対する元 $x^\alpha D_x^{n-\alpha}$ が $J_x^n$ を生成する。
+$f\in J_x^n$ とし、$g_{\alpha'},g\in S$ を用いて $f=\sum_{\alpha'<n}x^{\alpha'}D_x^{n-\alpha'}g_{\alpha'}+x^ng$ と書く。
+$\alpha<n$ に対する $x^\alpha$ の係数は、$\alpha'\le\alpha$ に対する $D_x^{n-\alpha'}$ の倍元の和であり、したがって $D_x^{n-\alpha}$ で割り切れる。
+逆は直ちに従う。
+$D_x$ は $y$ に関してモニックな 3 次多項式なので、$D_x^{n-\alpha}$ による除法は $y$ 次数が $3(n-\alpha)$ 未満の一意な余りを与える。
+これにより基底に関する主張が示される。
+\end{proof}
+
+\begin{lemma}\label{lem:split}
+$n\ge0$ に対して、列
+\begin{equation}\label{eq:split}
+ 0\longrightarrow B_n\longrightarrow S_{4n}\longrightarrow\bigoplus_{\sigma\in\{x,y,z\}}(S/J_\sigma^n)_{4n}\longrightarrow0
+\end{equation}
+は $A$ 上分裂完全であり、$B_n$ は $A$ 上階数 $(7n^2+3n+2)/2$ の自由加群である。さらに、$M\ge1$ に対して次の性質が成り立つ。
+\begin{enumerate}
+\item $f\in S_{4n}$ がすべての $\sigma$ に対して $J_\sigma^n+t^MS$ に属するならば、$f\in B_n+t^MS_{4n}$ である。
+\item $B_n\cap t^MS=t^MB_n$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+定義より核は $B_n$ である。
+直和への全射性を示すには、両方の加群が $A$ 上有限階数の自由加群であるから、Nakayama の補題により $t$ を法として示せば十分である。
+$t$ を法とすると $D_x\equiv y^3$ であるから、補題~\ref{lem:monic} の基底はまさに $J_x^n$ の還元に入らない単項式から成る。
+この写像は対応する単項式座標への射影である。
+$\alpha+\beta+\gamma=4n$ のとき、条件 $\beta<3(n-\alpha)$ は $\gamma>n+2\alpha$ と同値である。
+したがって三つの基底単項式の集合はそれぞれ次で特徴づけられる。
+\[
+ \alpha<n,\ \gamma>n+2\alpha;\qquad
+ \beta<n,\ \alpha>n+2\beta;\qquad
+ \gamma<n,\ \beta>n+2\gamma.
+\]
+最初の二つの条件がともに成り立つならば $\alpha<n<\alpha$ となる。
+対称性より、これら三つの集合はどの二つも互いに素である。
+よって直和の各基底ベクトルは一つの単項式に持ち上げることができ、$t$ を法とした全射性が従う。
+終域が自由なので、この列は分裂する。
+
+$S/J_x^n$ の $4n$ 次基底の元の個数は $\sum_{\alpha<n}3(n-\alpha)=3n(n+1)/2$ である。
+実際、$\alpha+\beta\le3n-2\alpha-1<4n$ であるから $z$ の指数は非負である。
+ゆえに次を得る。
+\[
+ \rank_AB_n=\binom{4n+2}2-\frac{9n(n+1)}2=\frac{7n^2+3n+2}2.
+\]
+
+(1) $f$ の像は $t^M\bigl(\bigoplus_\sigma(S/J_\sigma^n)_{4n}\bigr)$ に属する。
+全射性よりそれはある $f'\in S_{4n}$ に対する $t^Mf'$ の像であるから、$f-t^Mf'\in B_n$ となる。
+
+(2) 分裂により $S_{4n}=B_n\oplus C$ と書ける。
+$s\in S_{4n}$ に対し $b=t^Ms\in B_n$ ならば、$C$ 成分 $s_C$ は $t^Ms_C=0$ を満たす。
+$C$ は捩れをもたないので $s_C=0$ であり、したがって $b\in t^MB_n$ である。
+\end{proof}
+
+次の 6 個の 4 次斉次式を考える。
+\begin{equation}\label{eq:generators}
+\begin{gathered}
+ a=x\Delta,\qquad b=y\Delta,\qquad c=z\Delta,\\
+ X=x(z^3-tx^3+t^2y^3),\qquad Y=y(x^3-ty^3+t^2z^3),\qquad Z=z(y^3-tz^3+t^2x^3).
+\end{gathered}
+\end{equation}
+巡回置換は $a\to b\to c$ および $X\to Y\to Z$ を引き起こす。$\eta=1+t^3\in A^\times$ とおく。
+
+\begin{proposition}\label{prop:structure}
+\eqref{eq:generators} の 6 個の元は次の性質をもつ。
+\begin{enumerate}
+\item $a,b,c,X,Y,Z\in B_1$ であり、次の関係式が成り立つ。
+\begin{gather}
+ Za+tXc=\eta b^2,\qquad Xb+tYa=\eta c^2,\qquad Yc+tZb=\eta a^2,\label{eq:quadratic}\\
+ XYZ+t(X^2a+Y^2b+Z^2c)=\eta^2abc.\label{eq:cubic}
+\end{gather}
+\item $\mathcal E=\{1,a,b,c,ab,bc,ca\}$ とおく。
+各 $n\ge0$ に対して、$e\in\mathcal E$ かつ $\deg e+i+j+l=n$ を満たす積 $eX^iY^jZ^l$ は $B_n$ の $A$ 基底をなす。
+\item 元 $a,b,c,X,Y,Z$ は $A$-代数として $B$ を生成する。
+\eqref{eq:quadratic} および \eqref{eq:cubic} の 4 個の関係式は関係式イデアルを生成する。
+\item 元 $X,Y,Z$ は $A$ 上代数的独立であり、$B$ は $A[X,Y,Z]$ 上、$\mathcal E$ を基底とする自由加群である。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) $a,b,c$ はそれぞれ $x,y,z$ のすべてで割り切れるから、すべての $J_\sigma$ に属する。
+$x$ は $X$ を割り切るので $X\in J_x$ である。
+また $X\equiv xD_y\pmod y$ および $X\equiv-txD_z\pmod z$ なので、$X\in J_y\cap J_z$ である。
+巡回置換により $Y,Z$ に対する主張も従う。
+
+$Za+tXc=x^2yz^2\bigl((y^3-tz^3+t^2x^3)+t(z^3-tx^3+t^2y^3)\bigr)=(1+t^3)x^2y^4z^2=\eta b^2$ である。
+巡回置換により残りの 2 個の 2 次関係式が得られる。
+3 次関係式については、次のように定める。
+\[
+ \Theta=\begin{pmatrix}Z&-\eta b&tX\\ tY&X&-\eta c\\ -\eta a&tZ&Y\end{pmatrix}.
+\]
+このとき \eqref{eq:quadratic} は $\Theta\,(a,b,c)^{\mathrm T}=0$ を意味する。
+$B$ は整域であり $a\ne0$ なので、$\det\Theta=0$ である。
+展開すると
+\[
+ \begin{aligned}\det\Theta&=(1+t^3)XYZ+t\eta(X^2a+Y^2b+Z^2c)-\eta^3abc\\&=\eta\bigl(XYZ+t(X^2a+Y^2b+Z^2c)-\eta^2abc\bigr),\end{aligned}
+\]
+となり、\eqref{eq:cubic} が示される。
+
+(2) 基底の候補となる元の個数は次の通りである。
+\[
+ \binom{n+2}2+3\binom{n+1}2+3\binom n2=\frac{7n^2+3n+2}2=\rank_AB_n.
+\]
+補題~\ref{lem:split} より、$B_n/tB_n\to S_{4n}/tS_{4n}$ は単射である。
+したがって Nakayama の補題により、これらの積の $t$ を法とする像が $\Fp$ 上線形独立であることを示せば十分である。
+$t$ を法とすると
+\[
+ X\equiv xz^3,\quad Y\equiv x^3y,\quad Z\equiv y^3z,\quad a=x^2yz,\quad b=xy^2z,\quad c=xyz^2,
+\]
+であるから、これらの積はすべて単項式になる。
+次数 $\alpha+\beta+\gamma=4n$ の $x^\alpha y^\beta z^\gamma$ に整数 $3\alpha+\beta-3n$ を対応させる。
+この関数は積に関して加法的である。
+その値は $X$ と $Z$ では 0、$Y$ では $7$ であり、$a,b,c$ ではそれぞれ $4,2,1$ である。
+したがって $1,a,b,c,ab,bc,ca$ における $7$ を法とする剰余は $0,4,2,1,6,3,5$ となり、すべて相異なる。
+よって $e$ の選び方が異なれば異なる単項式が得られる。
+$e$ を固定したとき、$xz^3,x^3y,y^3z$ の指数ベクトル $(1,0,3),(3,1,0),(0,3,1)$ の整数行列式が $28\ne0$ であるから、異なる三つ組 $(i,j,l)$ も異なる単項式を与える。
+
+(3) (2) より 6 個の元は $B$ を生成する。
+6 変数多項式環を 4 個の関係式で割った環を $\mathcal Q$ とする。
+\eqref{eq:quadratic} を用いて因子 $a^2,b^2$ または $c^2$ を置き換えると、$a,b,c$ に関する全次数は 1 下がる。
+\eqref{eq:cubic} を用いて因子 $abc$ を置き換えると、それは 2 以上下がる。
+したがって (2) の積は $\mathcal Q$ の次数 $n$ 部分を生成する。
+それらの像は $B_n$ の基底をなすから、$\mathcal Q\to B$ は同型である。
+
+(4) これは (2) から直ちに従う。
+\end{proof}
+
+\begin{corollary}\label{cor:properties}
+$\delta=abc=\Delta^4$、$u=X-Y$、$v=Y-Z$、および $I=(a,b,c,u,v)B$ とおく。
+\begin{enumerate}
+\item $B/I\cong A[X]/(X^3)$ であり、これは局所環である。
+したがって $R/IR\cong A[X]/(X^3)$ である。
+$E=\BK$、$R[1/t]$、$R_\pp$ のいずれに対しても $E/IE\cong K[X]/(X^3)$ である。
+\item $B[1/\delta]=A[a^{\pm1},b^{\pm1},c^{\pm1}]$。
+\item 環 $R$ は $\Fp$ 上本質的有限型の Noether 局所整域である。
+それは $F$ 有限、excellent、かつ Cohen--Macaulay である。
+$\dim R=4$、$\dim R_\pp=3$ であり、$R$ の埋め込み次元は $7$ である。
+また $t\notin\pp$ である。
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) $a=b=c=0$ と置くと \eqref{eq:quadratic} は自明になり、\eqref{eq:cubic} は $XYZ=0$ に帰着する。
+したがって $B/(a,b,c)=A[X,Y,Z]/(XYZ)$ である。
+$X=Y=Z$ と置くと $B/I=A[X]/(X^3)$ を得る。
+$X$ は冪零なので、後者の環は $\mm$ の像である $(t,X)$ を極大イデアルにもつ局所環である。
+ゆえに $R/IR=(B/I)_\mm=B/I$ である。
+$t$ を可逆化すると $K[X]/(X^3)$ を得る。
+$\pp$ の像は $(X)$ であり、$(X)$ に属さないすべての元は $A$ 内に非零の定数項をもつ。
+したがって $(X)$ で局所化しても同様に $K[X]/(X^3)$ を得る。
+
+(2) $\delta=\Delta^4$ より $B[1/\delta]\subset S[1/\Delta]$ である。
+$B[1/\delta]$ に現れる斉次次数はすべて 4 の倍数なので、この環は $\alpha+\beta+\gamma\in4\mathbb Z$ を満たす Laurent 単項式 $x^\alpha y^\beta z^\gamma$ の $A$-線形包に含まれる。
+$a,b,c$ の指数ベクトル $(2,1,1),(1,2,1),(1,1,2)$ の行列式は $4$ である。
+成分の和が 4 で割り切れる指数三つ組のなす格子も $\mathbb Z^3$ において指数 $4$ をもつ。
+二つの格子は一致するので、これらの Laurent 単項式はすべて $a,b,c$ の Laurent 単項式である。
+逆の包含関係は $a^{-1}=bc/\delta$ およびその巡回置換から従う。
+
+(3) $B$ は有限生成 $A$-代数かつ整域であるから、$R$ は $\Fp$ 上本質的有限型の Noether 局所整域である。
+完全体 $\Fp$ 上有限型の環およびその局所化は $F$ 有限であり、かつ excellent である（\cite[Tags 07QU and 07QW]{Stacks}、Kunz \cite[Theorem 2.5]{Kunz} も参照）。
+命題~\ref{prop:structure}(4) より、$B$ は正則環 $A[X,Y,Z]$ 上有限階数の自由加群であり、したがって Cohen--Macaulay である。
+拡大 $A[X,Y,Z]\subset B$ は整かつ平坦である。
+上昇定理と下降定理が成り立ち、比較不能定理と下降定理により $B$ の各素イデアルはその $A[X,Y,Z]$ への縮小と同じ高さをもつ。
+$\mm$ と $B_+$ の縮小はそれぞれ $(t,X,Y,Z)$ と $(X,Y,Z)$ であるから、$\dim R=4$ かつ $\dim R_\pp=3$ である。
+$B_+\cap A=0$ なので $t\notin\pp$ である。
+最後に、$R$ は $\Fp[t,a,b,c,X,Y,Z]$ の $(t,a,b,c,X,Y,Z)$ における局所化を 4 個の関係式で割った剰余環であり、それらはいずれも極大イデアルの平方に含まれる。
+したがって埋め込み次元は $7$ である。
+\end{proof}
+
+$A$ 上の $B$ の特殊ファイバーは半群環である。
+次の命題は定理~\ref{thm:main} および定理~\ref{thm:one-element} の証明には用いない。
+この命題は $R/tR$ が強 $F$ 正則であることを示す。
+元 $t$ は整域 $R$ の非零因子であり、定理~\ref{thm:main} より $R$ は強 $F$ 正則ではない。
+したがって強 $F$ 正則性は $R/tR$ から $R$ へ変形しない。
+Singh \cite[Theorem 1.1]{Si} は、標数 $p>2$ の体上有限生成な 3 次元 $\mathbb N$-次数付き環 $E$ とその元 $t$ であって、$E/tE$ は $F$ 正則であるが $E$ は $F$ 正則でない例を与えている。
+
+\needspace{7\baselineskip}
+\begin{proposition}\label{rem:special-fibre}
+環 $B/tB$ は、次を満たす単項式 $x^\alpha y^\beta z^\gamma$ によって張られる $\Fp[x,y,z]$ の部分環 $D$ に同型である。
+\[
+ \alpha+\beta+\gamma=4n,\qquad 3\alpha+\beta\ge3n,\quad 3\beta+\gamma\ge3n,\quad 3\gamma+\alpha\ge3n\qquad(n\ge0).
+\]
+環 $B/tB$ および $R/tR$ は強 $F$ 正則である。
+\end{proposition}
+
+\begin{proof}
+同型は補題~\ref{lem:split} とその証明中の $t$ を法とする計算から従う。
+環 $D$ は有理多面錐と格子の共通部分として得られる正規アフィン半群環である（一般論については \cite{Ho72,HH89} を参照）。
+強 $F$ 正則性の直接証明を与える。
+
+$0\ne f\in D$ に対し、$f$ に非零係数で現れる単項式を一つ選び、その指数ベクトルを $a=(a_1,a_2,a_3)$、全次数を $|a|=4n$ とする。
+$q=p^e$ を、$3|a|$ より大きく、かつ $f$ に現れる各変数のどの指数よりも大きくとる。
+$\Fe D$ の元に対し、まず全次数が $4q$ を法として $4n$ と合同な項のみを残す。
+次に、指数 $qb+a$ の係数を指数 $b$ に移し、他のすべての項を 0 に送る Frobenius 基底射影を適用する。
+$D$ の単項式の全次数は 4 で割り切れるので、最初の操作は $D$ の元の $q$ 乗倍と可換である。
+合成写像は $D$-線形である。
+
+残る指数 $qb+a$ に対し、次数の合同条件から $|b|=4m$ となる。
+上記の不等式を $qb+a$ に適用すると、各巡回添字 $i$ に対して次を得る。
+\[
+ q(3b_i+b_{i+1}-3m)\ \ge\ 3n-(3a_i+a_{i+1})\ >\ -q.
+\]
+左辺は $q$ の倍数なので $3b_i+b_{i+1}\ge3m$ である。
+したがって像は $D$ に含まれる。
+$f$ の項のうち射影で残るのは選んだ項のみである。
+その係数の逆数を掛けることで $\Fe f$ は $1$ に送られる。
+ゆえに $B/tB$ は強 $F$ 正則である。
+強 $F$ 正則性は局所化で保たれるので、頂点における $B/tB$ の局所化 $R/tR$ もまた強 $F$ 正則である。
+\end{proof}
+
+\section{弱 \texorpdfstring{$F$}{F} 正則性の判定条件}\label{sec:reduction}
+
+本節では、$R$ の弱 $F$ 正則性を、すべての $\ell$ および $M$ に対して、任意に大きい $q=p^e$ と、$\Fe\delta^\ell$ を $1$ に送る $B$-線形写像 $\Fe B\to B/t^MB$ が存在することに帰着する（命題~\ref{prop:criterion}）。
+第~\ref{sec:interpolation}~節と第~\ref{sec:frobenius}~節でこれらの写像を構成する。
+
+まず定義を固定する。
+$E$ を標数 $p$ の Noether 整域とし、以下 $q=p^e$ と書く。
+イデアル $\ia\subset E$ に対し、その \term{Frobenius 冪} を $\ia^{[q]}=(f^q:f\in\ia)$ と定める。
+Hochster と Huneke \cite{HH90} に従い、ある $0\ne d\in E$ が存在して十分大きいすべての $q$ に対して $dw^q\in\ia^{[q]}$ が成り立つとき、元 $w\in E$ は $\ia$ の \term{tight closure} $\ia^*$ に属するという。
+すべてのイデアル $\ia$ に対して $\ia^*=\ia$ が成り立つとき環 $E$ は \term{弱 $F$ 正則} であるといい、$E$ のすべての局所化が弱 $F$ 正則であるとき \term{$F$ 正則} であるという。
+
+$E$ の加法群に $E$-作用 $r\cdot\Fe h=\Fe(r^qh)$ を入れたものを $\Fe E$ と書き、ある $e\ge1$ に対して $\Fe E$ が有限生成 $E$-加群となるとき $E$ を \term{$F$ 有限} と呼ぶ。
+すべての $0\ne d\in E$ に対してある $e\ge1$ が存在し、$E$-線形写像 $E\to\Fe E$、$1\mapsto\Fe d$ が純であるとき、すなわち任意の $E$-加群とテンソル積をとっても単射のままであるとき、環 $E$ は \term{強 $F$ 正則} であるという \cite[\S1]{AHP}。
+$E$ が $F$ 有限ならば、この写像の余核は有限表示なので、純であることは $\Fe d$ を $1$ に送る $E$-線形写像 $\Fe E\to E$ が存在することと同値である。
+強 $F$ 正則性は局所化で保たれ、弱 $F$ 正則性を含意する。
+
+以下の事実は特に断りなく用いる。
+\begin{enumerate}
+\item $E$-線形写像 $\psi\colon\Fe E\to E'$ は $f,h\in E$ に対して $\psi\bigl(\Fe(f^qh)\bigr)=f\,\psi(\Fe h)$ を満たす。
+したがって $\psi\bigl(\Fe(\ia^{[q]})\bigr)\subset\ia E'$ である。
+\item 積閉集合 $W\subset E$ に対し、$s^{-1}\cdot\Fe h\mapsto\Fe(h/s^q)$ により $W^{-1}(\Fe E)\cong\Fe(W^{-1}E)$ が成り立つ。
+\item $w\in\ia^*$ ならば、局所化 $W^{-1}E$ において $w\in(\ia W^{-1}E)^*$ である。
+\end{enumerate}
+
+\begin{lemma}\label{lem:delta}
+$E$ を $B$ の局所化とする。
+\begin{enumerate}
+\item すべての $0\ne d_0\in E$ に対して、$e'\ge1$、$\ell\ge1$、および $\psi(F^{e'}_*d_0)=\delta^\ell$ を満たす $E$-線形写像 $\psi\colon F^{e'}_*E\to E$ が存在する。
+\item $\ia\subset E$ をイデアルとし、$w\in\ia^*$ とする。
+このとき、ある $\ell\ge1$ および $q_0$ が存在して、すべての $q\ge q_0$ に対して $\delta^\ell w^q\in\ia^{[q]}$ が成り立つ。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) 系~\ref{cor:properties}(2) より、$B[1/\delta]$ は多項式環 $P=\Fp[t,a,b,c]$ の局所化であるから、ある積閉集合 $W\subset P$ に対して $E[1/\delta]=W^{-1}P$ である。
+$0\ne f\in P$ と $s\in W$ を用いて $d_0=f/s$ と書く。
+$q'=p^{e'}$ を $f$ に現れる各変数のどの指数よりも大きく選ぶ。
+$\Fp$ は完全体なので、$F^{e'}_*P$ は $P$ 上自由であり、各指数が $q'$ 未満の単項式 $\nu$ に対する $F^{e'}_*\nu$ を基底にもつ。
+$f$ に係数 $\kappa_0\ne0$ で現れる単項式 $\nu_0$ を一つ選ぶ。
+$\pi\colon F^{e'}_*P\to P$ を、$F^{e'}_*\nu_0$ の係数を取り出して $\kappa_0$ で割る写像とする。
+このとき $\pi(F^{e'}_*f)=1$ である。
+$\pi$ を局所化し、$\psi_0(F^{e'}_*h)=\pi(F^{e'}_*(sh))$ と定める。
+こうして得られる線形写像 $\psi_0\colon F^{e'}_*E[1/\delta]\to E[1/\delta]$ は $\psi_0(F^{e'}_*d_0)=1$ を満たす。
+
+$E$ は $F$ 有限なので $F^{e'}_*E$ は有限表示であり、次が成り立つ。
+\[
+ \Hom_{E[1/\delta]}\bigl(F^{e'}_*E[1/\delta],E[1/\delta]\bigr)=\Hom_E(F^{e'}_*E,E)[1/\delta].
+\]
+したがってある $\ell\ge1$ と $\psi\in\Hom_E(F^{e'}_*E,E)$ に対して、局所化後に $\psi=\delta^\ell\psi_0$ となる。
+このとき $E[1/\delta]$ において $\psi(F^{e'}_*d_0)=\delta^\ell$ であり、ゆえに整域 $E$ においても成り立つ。
+
+(2) $0\ne d_0\in E$ と $q_0$ を、$q\ge q_0$ に対して $d_0w^q\in\ia^{[q]}$ が成り立つように選び、(1) のように $e'$、$\ell$、$\psi$ をとって $q'=p^{e'}$ とおく。
+$q\ge q_0$ に対して $d_0w^{q'q}\in\ia^{[q'q]}$ に $\psi$ を適用する。
+左辺は $\psi\bigl(F^{e'}_*(d_0(w^q)^{q'})\bigr)=w^q\delta^\ell$ を与え、右辺は $\ia^{[q]}$ の中に写る。
+\end{proof}
+
+\begin{proposition}\label{prop:criterion}
+すべての $\ell,M\ge1$ とすべての $q_0$ に対して、$q=p^e\ge q_0$ と $\Phi(\Fe\delta^\ell)=1$ を満たす $B$-線形写像 $\Phi\colon\Fe B\to B/t^MB$ が存在すると仮定する。
+このとき $R$ は弱 $F$ 正則である。
+\end{proposition}
+
+\begin{proof}
+$\ia\subset R$ をイデアルとし、$w\in\ia^*$ とする。
+補題~\ref{lem:delta}(2) のように $\ell$ と $q_0$ を選ぶ。
+任意の $M\ge1$ を固定し、仮定のように $q\ge q_0$ と $\Phi$ を選ぶ。
+$\Phi$ を $\mm$ で局所化すると、$\Phi_\mm(\Fe\delta^\ell)=1$ を満たす $R$-線形写像 $\Phi_\mm\colon\Fe R\to R/t^MR$ が得られる。
+$\delta^\ell w^q\in\ia^{[q]}$ に $\Phi_\mm$ を適用すると $w\in\ia+t^MR$ を得る。
+$M$ は任意であり、$t$ は $R$ の極大イデアルに属するので、$R/\ia$ に Krull の交叉定理を適用すると $w\in\ia$ が得られる。
+\end{proof}
+
+\begin{remark}
+命題~\ref{prop:criterion} は $q$ が $M$ に依存することを許容している。
+$\delta\in\pp$ であるから、命題~\ref{prop:p-compatible} により、$\Fe\delta^\ell$ を $1$ に送る $R$-線形写像 $\Fe R\to R$ は存在しない。
+第~\ref{sec:frobenius}~節では $Mq\le\Gamma_H$ を保証するために、$M$ に応じて $q$ を十分大きく選ぶ。
+\end{remark}

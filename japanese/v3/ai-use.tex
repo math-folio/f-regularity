@@ -1,0 +1,30 @@
+\section{AI の使用}\label{sec:ai}
+
+本稿は AI システムを用いて作成し、用いたシステムを著者に含めた。
+本節では、各著者の役割と検証の範囲を述べる。
+
+\emph{発見。}
+2026年12月9日、Tomoya Kobayashi は ChatGPT-6 Pro に、弱 $F$ 正則性と強 $F$ 正則性が同値かどうかを解決するよう依頼した。
+ChatGPT-6 Pro はその会話の中で定理~\ref{thm:main} の反例を発見した。
+
+\emph{形式化と執筆。}
+GPT-6.2 Astra および GPT-6.3 Astra は原稿の執筆と改訂を行い、結果を Lean~4 で形式化した。
+Lean における論証は記述された証明と異なる場合がある。
+付録~\ref{app:lean} では、Lean に対応する記述がある本稿の結果を列挙し、何を検証し、何を検証していないかを明記する。
+
+\emph{本版。}
+Claude Fable 5.2 は本版で記述の構成を組み直した。
+要旨と序論を書き直し、第~\ref{sec:ring}--\ref{sec:affine}~節の構成と表現を改め、参照できた出典について番号付きの引用を照合した。
+また、命題~\ref{rem:special-fibre} および~\ref{prop:anticanonical} ならびに命題~\ref{prop:denominator} の最初の主張を番号付きの結果として記述し、命題~\ref{prop:anticanonical} の主張と証明を拡張し、Lean のソースコードを読んだうえで付録~\ref{app:lean} を書き直した。
+
+\emph{人間の著者。}
+Tomoya Kobayashi は問題を提起し、作業を指揮した。
+
+\emph{現状。}
+本稿は専門家による査読を経ていない。
+本稿のどの結果についても優先権を主張しない。
+ある結果が先行研究に現れている場合、その功績はその研究に帰属する。
+
+\emph{記録。}
+リポジトリ \url{https://github.com/math-folio/f-regularity} には、Lean のソースコードと検証記録が収められている。
+その README には、反例が発見された会話へのリンクがある。
