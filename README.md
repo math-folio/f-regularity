@@ -1,36 +1,50 @@
-**English** · [日本語](README.ja.md)
+[English](README.md) · [日本語](README.ja.md)
 
 # Weakly F-regular local domains that are not strongly F-regular
 
-**Claude Fable 5.2, ChatGPT-6 Pro, GPT-6.2 Astra, GPT-6.3 Astra, and Tomoya Kobayashi** · December 14, 2026; revised December 17, 2026
+**Claude Fable 5.2, ChatGPT-6 Pro, GPT-6.2 Astra, GPT-6.3 Astra, and Tomoya Kobayashi** · December 14, 2026 · Revised December 17, 2026
 
-[Read the paper](english/f-regularity-en.pdf) · [English TeX](english/main.tex) · [Japanese PDF](japanese/f-regularity.pdf) (December 15 version, not yet updated to version 3; numbering differs) · [Main theorem in Lean](formalization/FRegularity/FRegPaperMain.lean#L235)
+[English PDF · v3](english/f-regularity-en.pdf) · [English TeX](english/main.tex) · [Japanese PDF · v2](japanese/f-regularity.pdf) · [Japanese TeX](japanese/f-regularity.tex) · [Main theorem in Lean](formalization/FRegularity/FRegPaperMain.lean#L235)
 
-**If every ideal of a ring is tightly closed, can inverting just one element change that?** Yes, in every prime characteristic. Our example is weakly F-regular and fails to be strongly F-regular. Its dimension is four, the [smallest possible for such an F-finite ring](english/introduction.tex#L32). On December 9, 2026, we asked ChatGPT-6 Pro to settle whether weak and strong F-regularity are equivalent, and it did.
+**Does weak F-regularity survive localization? Does it imply strong F-regularity?**
+
+For every prime characteristic, we construct a ring that answers both of Hochster’s questions in the negative. Every ideal is tightly closed. Yet after we invert a single element $t$, one explicit ideal acquires a larger tight closure. The difference is exactly one dimension. In a quotient with basis $1,X,X^2$, passing to the quotient by the tight closure kills just the class of $X^2$.
+
+By a theorem of Williams, [dimension four is the first possible case](english/introduction.tex#L32) for an F-finite counterexample. On December 9, 2026, Tomoya Kobayashi asked ChatGPT-6 Pro to settle whether weak and strong F-regularity are equivalent. It found a counterexample in that very dimension.
 
 A single construction gives negative answers to [Hochster’s Questions 2–6](https://sites.lsa.umich.edu/hochster/wp-content/uploads/sites/1337/2024/10/tcms.pdf#page=18) in positive characteristic and [Brenner’s Problems 8.1–8.3](https://arxiv.org/pdf/0901.3051v1#page=19). Hochster’s Question 2 and Brenner’s Problem 8.1 ask the same question. The tables below group equivalent formulations and distinguish results about the local ring from those about its completion and its affine model.
 
-**Use of AI.** ChatGPT-6 Pro found the counterexample in Theorem A during [this conversation](https://chatgpt.com/share/6b209aa3-e17c-83ec-9667-2e6fddfc0612). GPT-6.2 Astra and GPT-6.3 Astra formalized the proofs in Lean 4 and wrote and revised the paper. Claude Fable 5.2 reorganized the exposition for version 3; Section 11 of the paper describes the use of AI. The manuscript has not undergone expert peer review. We do not claim priority for any result in it. If a result appears in earlier work, the credit belongs to that work.
+**Use of AI.** ChatGPT-6 Pro found the counterexample in Theorem A during [this conversation](https://chatgpt.com/share/6b209aa3-e17c-83ec-9667-2e6fddfc0612). GPT-6.2 Astra and GPT-6.3 Astra formalized proofs in Lean 4 and wrote and revised the paper. Claude Fable 5.2 reorganized the exposition for version 3. [Section 11](english/ai-use.tex) describes each author’s role. [Appendix A](english/appendices.tex) explains what was checked in Lean. The manuscript has not undergone expert peer review. We do not claim priority for any result in it. If a result appears in earlier work, the credit belongs to that work.
+
+> Both READMEs follow the English third edition. The Japanese manuscript is the December 15 second edition, with different section and theorem numbers.
 
 ## What changes when we invert one element?
 
 Fix a prime $p$. [Theorem A](english/introduction.tex#L52) constructs a four-dimensional excellent, F-finite Cohen–Macaulay local domain $R$ of embedding dimension seven, essentially of finite type over $\mathbb F_p$. It is **weakly F-regular**, meaning $J^\ast=J$ for every ideal $J$, where $J^\ast$ denotes tight closure.
 
-Put $R_t=R[1/t]$ and $K=\mathbb F_p(t)$. For one explicit ideal $I$, the order of the two operations matters.
+Put $R_t=R[1/t]$ and $K=\mathbb F_p(t)$. [Theorem B](english/introduction.tex#L88) compares the two orders of operations for the ideal $I=(a,b,c,X-Y,Y-Z)R$ from the [construction](english/introduction.tex#L65).
 
 $$
 I^\ast R_t=IR_t\ \subsetneq\ (IR_t)^\ast=IR_t+X^2R_t.
 $$
 
-The quotient $R_t/IR_t$ has basis $1,X,X^2$ over $K$. Passing to $R_t/(IR_t)^\ast$ kills exactly the class of $X^2$. The same calculation works at a height-three prime $\mathfrak p$ of $R$.
+The quotient $R_t/IR_t$ has basis $1,X,X^2$ over $K$. The kernel of the natural map to $R_t/(IR_t)^\ast$ is the one-dimensional $K$-subspace spanned by the class of $X^2$. The same calculation works at a height-three prime $\mathfrak p$ of $R$.
 
-[Why does this happen?](english/introduction.tex#L103) For each Frobenius power $q=p^e$, a fixed nonzero $\delta$ satisfies $t^{s_q}\delta X^{2q}\in I^{[q]}$ for some $s_q$. In $R_t$ we can cancel a different power of $t$ for each $q$. In $R$, no fixed $N$ gives $t^N X^2\in I^\ast$. In fact the [least exponent in the graded construction](english/generic.tex#L259) grows at least as fast as a positive multiple of $q^{3/2}$.
+[Why does this happen?](english/introduction.tex#L103) Fix the nonzero element $\delta=abc$. For each Frobenius power $q=p^e$, let $s_q$ be the least nonnegative integer such that
+
+$$
+t^{s_q}\delta X^{2q}\in I^{[q]}.
+$$
+
+In $R_t$ we can cancel a different power of $t$ for each $q$. In $R$, using the same multiplier $\delta$ for a fixed $t^hX^2$ would require $s_q\le hq$ for all large $q$. [Proposition 7.2](english/generic.tex#L259) shows that $s_q$ grows at least as fast as a positive multiple of $q^{3/2}$.
+
+[Why is every ideal of $R$ tightly closed?](english/introduction.tex#L267) The proof works modulo $t^M$ for each $M$. If $w\in J^\ast$, choosing a Frobenius power and a map separately for each $M$ gives $w\in J+t^MR$. Krull’s intersection theorem then gives $w\in J$.
 
 ## Which questions does this answer?
 
-[Brenner and Monsky, p. 572](https://annals.math.princeton.edu/wp-content/uploads/annals-v171-n1-p15-p.pdf#page=4), gave a counterexample to localization in characteristic two. They asked about two restrictions separately. Our counterexample meets both restrictions at once. Every ideal is tightly closed to begin with, and only one element is inverted.
+[Brenner and Monsky, p. 572](https://annals.math.princeton.edu/wp-content/uploads/annals-v171-n1-p15-p.pdf#page=4) gave a counterexample to localization in characteristic two. They asked about two restrictions separately. Our counterexample meets both restrictions at once. Every ideal is tightly closed to begin with, and only one element is inverted.
 
-### The local ring and its localizations
+### The local ring and its localizations · [Theorem C](english/introduction.tex#L134)
 
 | Question and source | What happens here |
 | --- | --- |
@@ -44,7 +58,7 @@ The quotient $R_t/IR_t$ has basis $1,X,X^2$ over $K$. Passing to $R_t/(IR_t)^\as
 
 The question whether **F-regularity** implies **strong F-regularity** remains outside the scope of this example. F-regularity requires weak F-regularity at every localization. See [§1.4](english/introduction.tex#L243).
 
-### The completion
+### The completion · [Theorem D](english/introduction.tex#L163)
 
 Let $T=\widehat R$ with maximal ideal $\mathfrak n$. It is still weakly F-regular. The ideal $L=IT$ is primary and $\dim T/L=1$.
 
@@ -55,16 +69,16 @@ Let $T=\widehat R$ with maximal ideal $\mathfrak n$. It is still weakly F-regula
 | Can finitely generated submodules detect tight closure in an Artinian module? [Lyubeznik–Smith, Conj. 8.1](https://sites.lsa.umich.edu/kesmith/wp-content/uploads/sites/1309/2024/07/finaltest.pdf#page=28) | Set $D=T/L$. [Proposition 9.4](english/sec-completion.tex#L113) puts the nonzero class of $X^2/t$ in the tight closure of zero in $D[1/t]/D$. In each finitely generated submodule, the tight closure of zero is zero. |
 | Can a fixed pair of $\mathfrak n$-primary ideals recover the F-signature or all splitting numbers? [Polstra–Tucker, Q7.2 and Q7.3](https://arxiv.org/pdf/1608.02678v2#page=30) | [Corollary 9.2](english/sec-completion.tex#L53) rules out both proposed formulas. Every strict pair has positive Hilbert–Kunz difference, whereas $s(T)=0$. |
 
-### The affine model
+### The affine model · [Theorem E](english/introduction.tex#L195)
 
 Use $k[t]$ as the coefficient ring in the same construction, with $k$ a perfect field of characteristic $p$. Write $C$ for the resulting algebra.
 
 | Question and source | What happens here |
 | --- | --- |
 | Is the weakly F-regular locus open? [Hochster Q6](https://sites.lsa.umich.edu/hochster/wp-content/uploads/sites/1337/2024/10/tcms.pdf#page=18) | Along a line, [only the origin](english/sec-affine.tex#L95) is weakly F-regular. Openness fails even on closed points over an algebraically closed field. |
-| Do tight closure and plus closure agree in a domain of finite type over a finite field? [Brenner 8.3](https://arxiv.org/pdf/0901.3051v1#page=20) | Take $k=\mathbb F_p$ and extend the ideal to $J$ in $C[1/t]$. [Theorem 10.3](english/sec-affine.tex#L139) gives $X^2\in J^\ast\setminus J^+$. No module-finite domain extension puts $X^2$ in the extended ideal. |
+| Do tight closure and plus closure agree in a domain of finite type over a finite field? [Brenner 8.3](https://arxiv.org/pdf/0901.3051v1#page=20) | Take $k=\mathbb F_p$ and put $J=(a,b,c,X-Y,Y-Z)C[1/t]$. [Theorem 10.3](english/sec-affine.tex#L139) gives $X^2\in J^\ast\setminus J^+$. No module-finite domain extension puts $X^2$ in the extended ideal. |
 
-**Related examples.** [Hexagon 2611.00204v1, Theorems B and C](https://hexagonmath.org/pdf/2611.00204v1#page=2), also reports a three-dimensional splinter and a ring with unequal test ideals. Here the test ideals differ in a Cohen–Macaulay ring with residue field $\mathbb F_p$ and $\tau_{\mathrm{fg}}(R)=R$. [Trung–Truong, Theorem A(1)](https://arxiv.org/pdf/2611.12008v1#page=2), report superlinear annihilation in characteristic two with a two-dimensional quotient. Here the quotient has dimension one in every prime characteristic.
+**Related examples.** [Hexagon 2611.00204v1, Theorems B and C](https://hexagonmath.org/pdf/2611.00204v1#page=2) also reports a three-dimensional splinter and a ring with unequal test ideals. Here the test ideals differ in a Cohen–Macaulay ring with residue field $\mathbb F_p$ and $\tau_{\mathrm{fg}}(R)=R$. [Trung–Truong, Theorem A(1)](https://arxiv.org/pdf/2611.12008v1#page=2) report superlinear annihilation in characteristic two with a two-dimensional quotient. Here the quotient has dimension one in every prime characteristic.
 
 ## From the paper to Lean
 
@@ -108,7 +122,7 @@ Each edition has one root file that loads the sections in order. The [English ro
 
 ## Revision history
 
-**December 17, 2026.** Version 3 reorganizes the exposition. The main theorem is split into Theorems A and B, the applications are stated as Theorems C–E in a rewritten introduction, Sections 7 and 8 are merged so that Sections 9–11 become Sections 8–10, and the new [Section 11](english/ai-use.tex) describes the use of AI; Claude Fable 5.2 is added as an author. Three statements that version 2 gave in a remark or in running text are now numbered results: Proposition 2.7, the first assertion of Proposition 7.2, and Proposition 8.5, which additionally states that $R$ is not $\mathbb Q$-Gorenstein at each point where the anticanonical algebra is not Noetherian. The mathematical content of the other results is unchanged. Appendix A was rewritten and now lists the Lean declarations result by result. This is the source prepared for Hexagon version 3.
+**December 17, 2026.** Version 3 splits the former Theorem 1.2 into Theorems A and B and presents the applications as Theorems C–E. Former Sections 7 and 8 now form Section 7, and Sections 9–11 become Sections 8–10. Claude Fable 5.2 joins the author list. [Section 11](english/ai-use.tex) describes the use of AI. Propositions 2.7 and 8.5 and the first assertion of Proposition 7.2 were previously unnumbered. Proposition 8.5 now also shows that at every point of the punctured spectrum where the anticanonical algebra is non-Noetherian, the local ring is not $\mathbb Q$-Gorenstein. The other results are unchanged. Appendix A now matches results with Lean declarations. This is the source prepared for Hexagon version 3.
 
 **December 15, 2026.** §1.4 (in version 3, [§11](english/ai-use.tex#L23-L25)) and the Japanese edition now state that we do not claim priority for any result in the paper. This is the source of Hexagon version 2.
 
