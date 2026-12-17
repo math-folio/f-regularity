@@ -14,7 +14,7 @@
 % write \paperbox{<env>}{<kind>} after its \newtheorem
 % (kinds: main, result, definition, question, remark, proof).
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{paperstyle}[2026/12/16 v1.3 reading layout]
+\ProvidesPackage{paperstyle}[2026/12/17 v1.4 reading layout]
 
 \RequirePackage{xcolor}
 \RequirePackage[most]{tcolorbox}
@@ -60,9 +60,47 @@
   \titlespacing*{\section}{0pt}{3.2ex plus 1ex minus .2ex}{1.6ex plus .2ex}
   \titlespacing*{\subsection}{0pt}{2.6ex plus 1ex minus .2ex}{1.2ex plus .2ex}\fi}
 
+% ---------- vertical spacing ----------
+% Measured from baselines, as amsthm does: \paper@sep is amsthm's \topsep at
+% 11pt (9pt plus 3pt minus 5pt) expressed in \baselineskip, so that it scales
+% with jlreq too.  The balanced skips of tcolorbox keep the normal interline
+% glue around a box (the plain skips cut it and glue the box to the text).
+% Inside a box the first baseline sits .7\baselineskip below the top and the
+% last one .3\baselineskip above the bottom, whatever the letters are, and the
+% skip a display, a list or the theorem itself leaves at the end is removed.
+% A proof sits closer to the boxed statement right above it: \paper@proofsep.
+\def\paper@sep{.65\baselineskip plus .2\baselineskip minus .35\baselineskip}
+\def\paper@proofsep{.4\baselineskip plus .15\baselineskip minus .1\baselineskip}
+\def\paper@top{\ifvmode\prevdepth=.3\baselineskip\fi}
+\def\paper@trim{%
+  \ifnum\lastnodetype=11 \unskip\expandafter\paper@trim\else
+  \ifnum\lastnodetype=12 \unkern\expandafter\expandafter\expandafter\paper@trim\else
+  \ifnum\lastnodetype=13 \unpenalty
+    \expandafter\expandafter\expandafter\expandafter\expandafter\expandafter
+    \expandafter\paper@trim\fi\fi\fi}
+\def\paper@bottom{\par\ifvmode\paper@trim
+  \ifdim\prevdepth>-1000\p@\ifdim\prevdepth<.3\baselineskip
+    \kern\dimexpr.3\baselineskip-\prevdepth\relax\fi\fi\fi}
+% A proof starts \paper@proofsep below the text above it.  Every box records
+% the skip it leaves below itself; a proof that finds exactly that skip right
+% before it (nothing in between) replaces it by \paper@proofsep.
+\let\paper@boxend\relax
+\def\paper@markend{\xdef\paper@boxend{\the\lastskip}}
+\def\paper@proofstart{\par\ifvmode\ifnum\lastnodetype=11
+  \edef\paper@tmp{\the\lastskip}\ifx\paper@tmp\paper@boxend
+    \vskip-\lastskip\vskip\glueexpr\paper@proofsep-\parskip\relax\fi\fi\fi
+  \global\let\paper@boxend\relax}
+\tcbset{paper@before pre/.code={\expandafter\def\expandafter\kvtcb@beforebox
+    \expandafter{\expandafter#1\kvtcb@beforebox}},
+  paper@after app/.code={\expandafter\def\expandafter\kvtcb@afterbox
+    \expandafter{\kvtcb@afterbox#1}},
+  paper@space/.style={beforeafter skip balanced=\paper@sep,
+    paper@after app=\paper@markend,
+    before upper*=\paper@top,after upper*=\paper@bottom}}
+
 % ---------- box kinds ----------
-\tcbset{paper@common/.style={enhanced,breakable,before skip=1.1ex plus .3ex,
-  after skip=1.1ex plus .3ex,left=6pt,right=6pt,top=3pt,bottom=3pt,
+\tcbset{paper@common/.style={enhanced,breakable,paper@space,
+  left=6pt,right=6pt,top=3pt,bottom=3pt,
   boxrule=0pt,arc=1.5pt,outer arc=1.5pt}}
 \tcbset{paper@main/.style={paper@common,colback=paper@main@back,
   borderline west={2.4pt}{0pt}{paper@main@rule},
@@ -73,9 +111,10 @@
   borderline west={1.8pt}{0pt}{paper@definition@rule}}}
 \tcbset{paper@question/.style={paper@common,colback=paper@question@back,
   borderline west={1.8pt}{0pt}{paper@question@rule}}}
-\tcbset{paper@remark/.style={blanker,breakable,before skip=.9ex,after skip=.9ex,
+\tcbset{paper@remark/.style={blanker,breakable,paper@space,
   left=7pt,borderline west={.6pt}{0pt}{paper@remark@rule}}}
-\tcbset{paper@proof/.style={blanker,breakable,before skip=.9ex,after skip=1.2ex,
+\tcbset{paper@proof/.style={blanker,breakable,paper@space,
+  before skip balanced=\paper@proofsep,paper@before pre=\paper@proofstart,
   left=9pt,borderline west={.8pt}{0pt}{paper@proof@rule}}}
 
 % \paperbox{env}{kind}: wrap an existing environment in the box of that kind.

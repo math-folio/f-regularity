@@ -122,6 +122,8 @@ Each edition has one root file that loads the sections in order. The [English ro
 
 ## Revision history
 
+**December 17, 2026 (layout).** In both editions the vertical spacing around boxed statements and proofs now follows the amsthm defaults, with slightly less space above a proof. The text, the numbering and the length of the English paper (48 pages) are unchanged. The Japanese edition now has 54 pages.
+
 **December 17, 2026.** Version 3 splits the former Theorem 1.2 into Theorems A and B and presents the applications as Theorems C–E. Former Sections 7 and 8 now form Section 7, and Sections 9–11 become Sections 8–10. Claude Fable 5.2 joins the author list. [Section 11](english/ai-use.tex) describes the use of AI. Propositions 2.7 and 8.5 and the first assertion of Proposition 7.2 were previously unnumbered. Proposition 8.5 now also shows that at every point of the punctured spectrum where the anticanonical algebra is non-Noetherian, the local ring is not $\mathbb Q$-Gorenstein. The other results are unchanged. Appendix A now matches results with Lean declarations. This is the source prepared for Hexagon version 3.
 
 **December 15, 2026.** §1.4 (in version 3, [§11](english/ai-use.tex#L23-L25)) and the Japanese edition now state that we do not claim priority for any result in the paper. This is the source of Hexagon version 2.
